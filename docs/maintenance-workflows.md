@@ -6,7 +6,7 @@ implementation-ready issue, use Issue Pipeline. [Issue-to-design workflow contra
 
 Keep the scope, decision gates, write authority, and outcome evidence consistent in Codex and
 Claude Code. The harness controls how it asks questions and resumes work. Merging remains a
-human action.
+human action. [Shared workflow contracts](shared-workflow-contracts.md)
 
 ## Bugs and Chores
 

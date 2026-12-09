@@ -8,6 +8,9 @@ Start at the first stage the project still needs. An issue with a verified scope
 decisions can go straight to Issue Pipeline. A built feature can go straight to Design Pass
 with a verified revision and enough context to identify the user journeys.
 
+The [shared workflow contracts](shared-workflow-contracts.md) cover write authority,
+verification, and recovery across both harnesses.
+
 ## Shape Issue
 
 Start with one issue number or URL, or a raw description. For an existing issue, read the
