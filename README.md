@@ -11,6 +11,10 @@ The guided setup will help you choose workflows, supply your repository's conven
 
 See the [issue-to-design workflow contracts](docs/issue-to-design.md), [maintenance workflow contracts](docs/maintenance-workflows.md), and [shared workflow contracts](docs/shared-workflow-contracts.md).
 
+## Project setup
+
+The [project profile](docs/project-profile.md) records the choices for guided setup in both harnesses. See the [fictional tool-library example](examples/tool-library/project-profile.toml).
+
 ## Verification
 
 Workflows use focused local checks chosen by the project. The project owns broader verification through its CI or named manual checks. For example, a UI fix might run the affected component tests locally while CI checks the rest of the app.
