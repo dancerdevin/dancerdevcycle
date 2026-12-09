@@ -1,0 +1,22 @@
+# Fictional project. Guidance and hook paths are relative to its checkout.
+version = 1
+workflows = ["shape-issue", "issue-preflight", "issue-pipeline"]
+
+[repository]
+slug = "example-tool-library/lending-catalog"
+base_branch = "main"
+
+[github]
+claims = "assignment"
+
+[guidance]
+project = "AGENTS.md"
+
+[harnesses.codex]
+modes = ["interactive"]
+
+[harnesses.claude_code]
+modes = ["interactive", "background-handoff"]
+
+[hooks]
+focused = "docs/Focused checks.md"
