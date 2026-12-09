@@ -9,7 +9,7 @@ The guided setup will help you choose workflows, supply your repository's conven
 - **Issue to design review** · Shape Issue, Issue Preflight, Issue Pipeline, and Design Pass take a request through decisions, readiness, implementation, and a review of the built experience.
 - **Maintenance** · Bugs and Chores handles a batch of ready issues. Surface Bugs audits merged changes for regressions. Cluster Review and Fix reviews related open pull requests and applies authorized repairs.
 
-See the [issue-to-design workflow contracts](docs/issue-to-design.md).
+See the [issue-to-design workflow contracts](docs/issue-to-design.md) and [maintenance workflow contracts](docs/maintenance-workflows.md).
 
 ## Verification
 
