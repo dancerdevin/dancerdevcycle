@@ -1,0 +1,16 @@
+# dancerdevcycle
+
+dancerdevcycle is a versioned source kit for creating project-owned development workflows for Codex and Claude Code. The kit is in development.
+
+The guided setup will help you choose workflows, supply your repository's conventions, and review the resulting files before adding them to your project. Your project owns those files and can adapt them as it changes. The kit's source, docs, and examples should give you everything you need to use and improve it.
+
+## Workflows
+
+- **Issue to design review** · Shape Issue, Issue Preflight, Issue Pipeline, and Design Pass take a request through decisions, readiness, implementation, and a review of the built experience.
+- **Maintenance** · Bugs and Chores handles a batch of ready issues. Surface Bugs audits merged changes for regressions. Cluster Review and Fix reviews related open pull requests and applies authorized repairs.
+
+## Verification
+
+Workflows use focused local checks chosen by the project. The project owns broader verification through its CI or named manual checks. For example, a UI fix might run the affected component tests locally while CI checks the rest of the app.
+
+Track the work toward the first version in the [v0.1 tracker](https://github.com/dancerdevin/dancerdevcycle/issues/1).
