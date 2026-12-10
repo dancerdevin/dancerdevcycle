@@ -41,10 +41,10 @@ they need and can run with the project guidance alone.
 
 ## Render and review the pilot
 
-1. In a disposable checkout, prepare a version 1 profile for Shape Issue. Start
-   with the [fictional tool-library profile](../examples/tool-library/project-profile.toml),
-   select only `shape-issue`, and include the project guidance file it names or use a
-   path that exists in the checkout. A local preview can use a fictional repository.
+1. Create the [disposable tool-library checkout](../examples/tool-library/README.md#create-or-reset-a-checkout)
+   and use its version 1 profile. To preview in a different checkout instead,
+   prepare a profile that selects `shape-issue` and resolve any declared project
+   guidance path in that checkout. A local preview can use a fictional repository.
 2. Copy the three source files to their output paths in the disposable checkout,
    creating parent directories as needed. Substitute the tokens using the mapping
    above. Keep each entry's Markdown link relative to its own file.

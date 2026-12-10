@@ -77,6 +77,22 @@ requirements where the workflow calls for them. For example, a project can set
 `harnesses.codex.roles.reviewer` to `"default"` and `harnesses.claude_code.roles.reviewer`
 to a project-defined `"catalog-reviewer"`.
 
+### Example harness settings
+
+For a configured preview, add these tables to a profile that leaves the
+Claude Code settings at their defaults. The pilot renders the coordinator
+reference and both modes in order. Before a live run, use a coordinator
+configured in Claude Code and confirm that the harness supports the
+background handoff mode.
+
+```toml
+[harnesses.claude_code]
+modes = ["interactive", "background-handoff"]
+
+[harnesses.claude_code.roles]
+coordinator = "catalog-coordinator"
+```
+
 ## Project-owned hooks and optional capabilities
 
 Use the optional `[hooks]` table to point to project-owned entry files. Each value is a
