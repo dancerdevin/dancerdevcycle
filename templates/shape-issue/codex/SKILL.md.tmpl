@@ -1,0 +1,21 @@
+---
+name: shape-issue
+description: Shape one issue or raw request into agreed user outcomes, scope, and decisions before Issue Preflight.
+---
+
+Read the [project's Shape Issue instructions](../../../docs/workflows/shape-issue.md)
+from this skill's repository before acting. Use those instructions for the entire
+run, including decision gates and GitHub publication.
+
+- Codex coordinator **{{CODEX_COORDINATOR}}**
+- Supported modes **{{CODEX_MODES}}**
+
+With `default`, use this session's default agent and model selection. Resolve any
+named coordinator through the project's Codex setup. If that reference is
+unavailable, report it and pause the work that needs it.
+
+Use a configured mode the session supports. In `interactive` mode, ask questions
+and record answers in the session. If the session cannot ask directly, use the
+shared handoff when `background-handoff` is configured and continuation is
+available. If no supported mode can advance a decision, report it and leave the
+affected work paused.

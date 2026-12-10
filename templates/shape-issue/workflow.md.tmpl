@@ -1,0 +1,81 @@
+# Shape Issue
+
+Shape one request from an issue number, a GitHub issue URL, or a raw description.
+The outcome is an agreed problem, scope, and decision record for Issue Preflight.
+
+## Project
+
+- GitHub repository **{{REPOSITORY_SLUG}}**
+- Base branch **{{BASE_BRANCH}}**
+{{PROJECT_GUIDANCE_LINE}}
+
+Follow the project's contributor instructions. Resolve guidance paths from the
+repository root. Check the Git remote against the configured repository before using
+the checkout as evidence, and verify that an issue number or URL refers to the intended
+repository and issue. Read current behavior at the verified base commit. Record that
+commit and flag any gaps in source or issue access.
+
+## Understand the request
+
+For an existing issue, read the full discussion and the latest approved shaping
+record if present. Inspect related open and closed issues and PRs and the relevant
+product entry points. For a raw request, check for a covering issue before proposing
+a new one. If a covering issue exists, explain what it covers and what new context
+could be attributed to it.
+
+Identify who is affected, their task, the obstacles today, and the outcome they
+need. Compare the current and proposed journeys, including failures and recovery
+that affect what people can do. Keep verified behavior, assumptions, and decisions
+distinct. Leave readiness, work splitting, and implementation planning to Issue
+Preflight.
+
+## Settle decisions and retain the draft
+
+Confirm the problem and scope with the user. Present concrete options and tradeoffs
+for product or policy questions, and record each answer and its reason. For a
+deferred question, record who owns it, when the answer is needed, and which work
+depends on it. Pause that work until the decision is available.
+
+Keep a working draft with the problem, intended outcome, boundaries, journeys,
+decisions, constraints, and open questions. Keep it in the session or an authorized
+private project location and retain a reference for continuation. If the session
+cannot ask the user, return the questions and options, the draft reference or
+essential context, verified repository, issue and source, and the pending action
+to a foreground session when supported. Resume with the recorded answer and recheck
+the retained target and source. If continuation is unavailable, leave the affected
+work paused and report what is needed to resume.
+
+## Publish the approved record
+
+Shaping starts as a draft. A draft-only, advisory, or local-only run leaves GitHub
+unchanged. For publication, show the exact destination and proposed content,
+including any metadata changes. The user can approve a decision comment on an
+existing issue, a new issue with its decision record, or attribution on a verified
+covering issue. Carry forward approval that covers the exact effect. Ask again
+when the destination or material content changes.
+
+Use a dated issue comment beginning with `<!-- shape-issue -->` for the approved
+shaping record. Include decisions and reasons, constraints the plan must honor,
+and unresolved questions with their dependencies. Preview the issue body and
+the comment together for a new issue. Bind the comment to the verified issue
+created by that approved operation. For a private handoff, share the draft reference
+and use a project-accessible location for approved decisions when authorized.
+
+Before each write, verify the actor, target, relevant source and permission. Record
+the run and attempt, the approval, the pre-write state, and the exact effect.
+Confirm each effect by reading back its ID, target, actor, and approved content
+or fields as applicable. Keep issue creation and its decision comment as separate
+effects, so a confirmed issue survives a pending comment.
+
+If acknowledgement is uncertain, reconcile the exact effect using the returned ID
+or a unique match to the original intent on the verified target. A search miss,
+incomplete read, or ambiguous result leaves the effect unknown. Retry at most once
+after affirmative evidence that the original attempt ended without applying the
+effect, and only with the same authority, target, and relevant source. Respect a
+permission or policy refusal. Retain the original attempt and report any pending
+or unknown effect for recovery.
+
+Hand off the repository-qualified issue, the latest approved shaping record or
+private draft reference, and open questions or publication steps. Give links to
+confirmed issues or comments. Label any unresolved effect independently so Issue
+Preflight can tell which decisions and publications are available.
