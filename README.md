@@ -15,6 +15,7 @@ See the [issue-to-design workflow contracts](docs/issue-to-design.md), [maintena
 
 The [project profile](docs/project-profile.md) records the choices for guided setup in both harnesses. See the [fictional tool-library example](examples/tool-library/project-profile.toml).
 The [Git source contract](docs/git-source.md) covers pinned revisions, owned worktrees, and PR unions.
+The [GitHub operations contract](docs/github-operations.md) covers shared handoffs and interrupted writes.
 
 ## Verification
 
