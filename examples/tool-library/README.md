@@ -71,7 +71,6 @@ setup and cleanup procedure under the fixture's `docs/`, declare it as
 `docs/Focused checks.md`. Keep the catalog smoke check independent of that
 procedure. Follow the [database isolation contract](../../docs/verification.md#isolate-optional-database-resources).
 
-A browser exercise can add a small, local catalog view using `data/catalog.csv`.
-Add a setup and capture procedure under `docs/`, point `hooks.browser` to it,
-and enable `design-pass` in the profile used for that exercise. Follow the
-[Design Pass capture contract](../../docs/design-pass-capture.md).
+The [Design Pass browser exercise](../../docs/phase-4-design-pass.md#reproduce-the-browser-exercise)
+adds the optional local catalog view, browser setup, and capture procedure to
+a scratch checkout. Follow the [Design Pass capture contract](../../docs/design-pass-capture.md).

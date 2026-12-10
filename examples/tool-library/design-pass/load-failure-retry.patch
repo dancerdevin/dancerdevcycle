@@ -1,0 +1,121 @@
+diff --git a/app.py b/app.py
+index 4fb1b64cfb07ec04417d20df45f425c9977eeb87..7b7f42feb577cf22222270d6d1d0eba69de91247 100644
+--- a/app.py
++++ b/app.py
+@@ -14,7 +14,7 @@ PAGE = """<!doctype html>
+ <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+-  <title>Tools available to lend</title>
++  <title>{heading}</title>
+   <style>
+     body {
+       margin: 0;
+@@ -46,7 +46,7 @@ PAGE = """<!doctype html>
+ </head>
+ <body>
+   <main>
+-    <h1>Tools available to lend</h1>
++    <h1>{heading}</h1>
+     {content}
+   </main>
+ </body>
+@@ -81,11 +81,13 @@ class LendableToolsHandler(BaseHTTPRequestHandler):
+             return
+
+         status = HTTPStatus.OK
++        heading = "Tools available to lend"
+         try:
+             names = lendable_names(self.catalog_path)
+         except (OSError, ValueError, csv.Error):
+             status = HTTPStatus.SERVICE_UNAVAILABLE
+-            content = "<p>The tool catalog could not be loaded.</p>"
++            heading = "Tool catalog unavailable"
++            content = '<p>The tool catalog could not be loaded. <a href="/">Try again</a></p>'
+         else:
+             if names:
+                 items = "".join(f"<li>{escape(name)}</li>" for name in names)
+@@ -93,7 +95,7 @@ class LendableToolsHandler(BaseHTTPRequestHandler):
+             else:
+                 content = "<p>No tools are available to lend.</p>"
+
+-        body = PAGE.replace("{content}", content).encode("utf-8")
++        body = PAGE.replace("{heading}", heading).replace("{content}", content).encode("utf-8")
+         self.send_response(status)
+         self.send_header("Content-Type", "text/html; charset=utf-8")
+         self.send_header("Content-Length", str(len(body)))
+diff --git a/checks/lendable_view.py b/checks/lendable_view.py
+index 182e5d1fd28f8ac619c9491d0e24659f9558a6ee..e8f19d02b24dcafb0f2c6444370c3a70763cd721 100644
+--- a/checks/lendable_view.py
++++ b/checks/lendable_view.py
+@@ -29,21 +29,31 @@ class Page(HTMLParser):
+         super().__init__()
+         self.items = []
+         self.item_parts = None
++        self.links = []
++        self.link = None
+         self.feed(source)
+         self.close()
+
+     def handle_starttag(self, tag, attrs):
+         if tag == "li":
+             self.item_parts = []
++        if tag == "a":
++            self.link = (dict(attrs).get("href"), [])
+
+     def handle_data(self, data):
+         if self.item_parts is not None:
+             self.item_parts.append(data)
++        if self.link is not None:
++            self.link[1].append(data)
+
+     def handle_endtag(self, tag):
+         if tag == "li":
+             self.items.append("".join(self.item_parts))
+             self.item_parts = None
++        if tag == "a" and self.link is not None:
++            href, text = self.link
++            self.links.append((href, "".join(text)))
++            self.link = None
+
+
+ def write_catalog(path, rows):
+@@ -137,6 +147,8 @@ class LendableViewChecks(unittest.TestCase):
+
+         self.assertEqual(status, 200)
+         self.assertEqual(Page(body).items, [])
++        self.assertEqual(Page(body).links, [])
++        self.assertIn("<h1>Tools available to lend</h1>", body)
+         self.assertIn(EMPTY_MESSAGE, body)
+         self.assertNotIn(FAILURE_MESSAGE, body)
+
+@@ -144,12 +156,19 @@ class LendableViewChecks(unittest.TestCase):
+         with TemporaryDirectory() as temp:
+             catalog = Path(temp) / "catalog.csv"
+             with running_app(catalog) as url:
+-                self.assert_catalog_failure(url)
++                body = self.assert_catalog_failure(url)
++                self.assertIn("<h1>Tool catalog unavailable</h1>", body)
++                self.assertIn("<title>Tool catalog unavailable</title>", body)
++                self.assertEqual(Page(body).links, [("/", "Try again")])
++                retry_path, _ = Page(body).links[0]
++                self.assertEqual(request(url, path=retry_path)[0], 503)
+                 write_catalog(catalog, NORMAL_ROWS)
+-                status, body = request(url)
++                status, body = request(url, path=retry_path)
+
+         self.assertEqual(status, 200)
+         self.assertEqual(Page(body).items, NORMAL_NAMES)
++        self.assertEqual(Page(body).links, [])
++        self.assertIn("<h1>Tools available to lend</h1>", body)
+         self.assertNotIn(EMPTY_MESSAGE, body)
+         self.assertNotIn(FAILURE_MESSAGE, body)
+
+@@ -180,6 +199,7 @@ class LendableViewChecks(unittest.TestCase):
+         self.assertNotIn(EMPTY_MESSAGE, body)
+         self.assertNotIn("Earlier Tool", body)
+         self.assertEqual(Page(body).items, [])
++        return body
+
+
+ if __name__ == "__main__":
