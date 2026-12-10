@@ -1,0 +1,138 @@
+# Design Pass
+
+Review a built experience from the user's side. Report findings from verified captures
+and a fresh read, then verify approved local fixes with a before and after comparison.
+
+## Project
+
+- GitHub repository **{{REPOSITORY_SLUG}}**
+- Base branch **{{BASE_BRANCH}}**
+- Branch prefix **{{BRANCH_PREFIX}}**
+{{PROJECT_GUIDANCE_LINE}}
+{{DESIGN_GUIDANCE_LINE}}
+{{TESTING_GUIDANCE_LINE}}
+{{BROWSER_HOOK_LINE}}
+{{FOCUSED_HOOK_LINE}}
+{{HOSTED_HOOK_LINE}}
+{{MANUAL_HOOK_LINE}}
+{{DATABASE_HOOK_LINE}}
+
+Read the project's contributor and applicable design guidance. Resolve guidance and
+procedure paths from the repository root and preserve each as a single argument. Record
+which design and terminology rules apply, including when the project supplies none.
+
+## Select the review
+
+Start with an Issue Pipeline handoff, an explicit branch, PR or commit, or a released
+revision for a retrospective review. Bind the checkout's common Git directory and
+selected fetch remote to the configured repository. Verify the base and reviewed commit
+as full Git object IDs. For a PR, verify its repository, target branch, head repository,
+ref and commit, and fetch the pinned commit through the verified source. Record any gap
+that prevents establishing provenance. Recheck refs when subsequent work needs a current
+head. Keep earlier evidence attached to the original commit if a ref moves.
+
+Confirm the audience, jobs to accomplish, states, and latest approved shaping decisions
+and constraints. A retrospective review can first survey recurring patterns across an
+area and then review individual user journeys at the released revision. A pattern
+sweep proposes design or terminology decisions. Record approved patterns only through
+an authorized project route. Apply journey fixes through the approval and recheck below.
+
+## Capture the pinned experience
+
+Read and follow the project's browser procedure for the app, readiness, build
+verification, fixtures, personas, supported browser conditions, and resource lifecycle.
+Use the project's approved environment and fixture access for the selected source.
+If the browser procedure is absent, mark capture unsupported, identify the missing
+capability and affected cases, and leave dependent findings unverified. If a configured
+procedure or fixture cannot be used, report it as unavailable with the specific blocker.
+
+If the attempt creates a worktree, record its common Git directory, registration and
+administrative identity, directory identity, starting commit and branch or detached
+state. Keep the ownership record and attempt ID outside the worktree and mark the
+worktree with the attempt identity. Register the build and browser consumers before
+they begin. Retain enough identity to detect replaced checkouts and services.
+
+Before capture, record repository, full served revision, attempt ID and the selected
+cases and required checkpoints. Each case identifies a scenario, persona, fixture or
+starting state, task and browser condition. Confirm that the pinned revision is actually
+serving the browser throughout the case. A healthy URL or checkout alone supplies
+partial evidence. Capture the relevant screens, interactions and states at the applicable
+widths and zoom conditions. Record observed viewport in CSS pixels and actual browser
+zoom separately. Treat reduced viewport as viewport reflow evidence and report any
+required zoom case it could not establish.
+
+Use private, attempt-specific storage. Verify that the artifacts are readable and
+support the recorded checkpoints, source and observed condition before marking a case
+captured. Mark a case unsupported when the project cannot exercise it, unavailable when
+the setup cannot be used, or incomplete when a required source, condition, checkpoint
+or artifact is unconfirmed. Review verified independent cases and pause findings that
+depend on a gap. On interruption, reconcile the original attempt. Reuse only verified
+completed cases and give any recapture a fresh attempt and destination. Report recapture
+outcomes from that attempt and keep earlier captures bound to their original source.
+
+## Read cold and present findings
+
+Give a fresh agent or separate fresh session only the persona, task, verified completed
+captures, and the labels needed to read them. Keep the issue, diff, expected behavior,
+intended design, prior findings, and internal records out of that context. Deliver the
+brief and artifacts privately. Report a missing cold read if a fresh context or private
+delivery is unavailable.
+
+Compare what the reader understood with the job and the project's guidance. Give each
+finding a stable reference, affected journey and case, user effect, and concrete remedy.
+Report coverage gaps. Ask the user to approve specific fixes and any changes to product
+behavior, standards or terminology. Retain the report when fixes are declined. When the
+session cannot ask directly, hand off the findings, choices, verified source, private
+evidence reference, and affected work to a foreground session when supported. Recheck
+source and authority when resuming, and leave dependent work paused until answered.
+
+## Apply approved fixes and recheck
+
+Apply only the approved fixes on the authorized source in an isolated owned worktree.
+For a new branch tied to an issue, use `<prefix><issue-number>-<slug>` with the
+configured prefix, the verified positive issue number, and a nonempty lowercase slug
+of letters, digits, and hyphens. Use the reviewed issue or a separately authorized
+follow-up issue that covers the fix. For a retrospective fix without an issue, use a
+branch name from the project's documented non-issue convention or a name the user
+authorizes. If neither is available, ask for a name before creating the branch. Validate
+any new branch name and check local refs and the intended remote for an existing branch.
+Start a retrospective fix branch at the reviewed revision. Use the same worktree ownership
+records for the fix, and register build, browser and check consumers before use. Revalidate
+identity and ownership before resuming work.
+
+Have an independent reviewer check the changed code, exact candidate and approved scope.
+Give in-scope blockers one repair round and independently review the revised candidate.
+If review is unavailable, a blocker remains, or a fix would exceed approval, stop the
+fix pass, retain the work, and report the fix as unverified. Pause for a new decision
+if scope needs to change.
+
+Run the project-selected focused checks and required guards on the accepted candidate.
+Record check scope, exact source, attempt, producer status and observed results. A missing or failed selector leaves affected scope
+unverified. Use project-approved database isolation if a check requires it, with
+attempt-specific identity, ownership and consumer records. Broader verification stays
+with the project's hosted CI or named manual checks. Record required hosted attempts for
+the exact PR and revision, and applicable manual checks and outstanding operator actions.
+
+After review accepts the fix, verify the fixed build and recapture affected cases in a
+fresh after attempt using the same persona, fixture, task, checkpoints and browser
+conditions. Record each match by finding, before and after revision, attempt IDs, and
+case. Report environment differences, missing or noncomparable sides, and verification gaps. A new case without a baseline can
+be reviewed on its own. Report the approved fixes, independent review and verification
+disposition, and outstanding work without exposing private captures or raw records.
+Keep review or verification incomplete while required evidence is missing.
+
+Use the project's authorized publication route for any push, PR, comment, or follow-up.
+Approval of a local fix covers applying and rechecking it. For any separately authorized
+GitHub effect, verify the actor, bound target, exact source and expected state. Record
+the attempt and exact effect, then read back the intended ref, PR or issue record. On
+uncertain acknowledgment, reconcile by returned ID or unique evidence of the original
+intent. Retry at most once after affirmative evidence of terminal non-application and
+while the same authority, target and source apply. Incomplete or ambiguous evidence
+leaves the effect unknown. Respect policy refusals and leave merging to the maintainer.
+Share the revision, findings disposition and unresolved checks through the approved
+handoff so another clone can locate the evidence it is allowed to use.
+
+Record cleanup separately for browser, services, worktrees, and databases. Verify the
+original resource identity, ownership and consumer release before cleanup. Confirm the
+effect with the project procedure and preserve resources whose ownership or liveness
+remains uncertain.

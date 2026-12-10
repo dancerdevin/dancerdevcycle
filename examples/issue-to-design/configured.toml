@@ -1,0 +1,44 @@
+# Fictional render preview. The named roles and paths are substitution inputs.
+version = 1
+workflows = ["shape-issue", "issue-preflight", "issue-pipeline", "design-pass"]
+
+[repository]
+slug = "example-tool-library/lending-catalog"
+base_branch = "release/catalog"
+branch_prefix = "work/issue-"
+
+[github]
+claims = "assignment"
+
+[github.labels]
+deferred = "needs design"
+
+[guidance]
+project = "docs/Project guidance.md"
+testing = "docs/Testing guidance.md"
+design = "docs/Design guidance.md"
+
+[hooks]
+focused = "docs/Focused checks.md"
+hosted = "docs/Hosted checks.md"
+manual = "docs/Manual checks.md"
+database = "docs/Database setup.md"
+browser = "docs/Build and browser.md"
+
+[harnesses.codex]
+modes = ["interactive", "background-handoff"]
+
+[harnesses.codex.roles]
+coordinator = "catalog-coordinator"
+implementer = "catalog-implementer"
+reviewer = "catalog-reviewer"
+fresh_reader = "catalog-fresh-reader"
+
+[harnesses.claude_code]
+modes = ["background-handoff", "interactive"]
+
+[harnesses.claude_code.roles]
+coordinator = "claude-catalog-coordinator"
+implementer = "claude-catalog-implementer"
+reviewer = "claude-catalog-reviewer"
+fresh_reader = "claude-catalog-fresh-reader"

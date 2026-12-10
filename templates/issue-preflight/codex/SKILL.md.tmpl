@@ -1,0 +1,23 @@
+---
+name: issue-preflight
+description: Assess the readiness of one existing issue, verify what remains, and recommend keeping it, sequencing sub-issues, or closing it.
+---
+
+Read the [project's Issue Preflight instructions](../../../docs/workflows/issue-preflight.md)
+from this skill's repository before acting. Follow them for decisions,
+verification, handoff, and any authorized effects.
+
+- Codex coordinator **{{CODEX_COORDINATOR}}**
+- Supported modes **{{CODEX_MODES}}**
+
+With `default`, use the harness's default agent and model selection for that role.
+Resolve named roles through the project's Codex setup. An unresolved reference
+leaves that role unavailable. Pause if the coordinator is unavailable.
+
+Use a configured mode the session supports. In `interactive` mode, ask for
+decisions in the current Codex conversation. In a configured `background-handoff`
+run, return the shared continuation to the Codex launcher. With `codex exec`,
+return it in the result and retain the exact session ID if the launcher uses
+`codex exec resume`. The foreground session or resumed run takes the recorded
+answer and rechecks the retained target, source and any ownership. If the question
+cannot be asked or handed back, leave the affected work paused and say what it needs.

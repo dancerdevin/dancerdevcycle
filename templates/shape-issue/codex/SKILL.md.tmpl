@@ -14,8 +14,10 @@ With `default`, use this session's default agent and model selection. Resolve an
 named coordinator through the project's Codex setup. If that reference is
 unavailable, report it and pause the work that needs it.
 
-Use a configured mode the session supports. In `interactive` mode, ask questions
-and record answers in the session. If the session cannot ask directly, use the
-shared handoff when `background-handoff` is configured and continuation is
-available. If no supported mode can advance a decision, report it and leave the
-affected work paused.
+Use a configured mode the session supports. In `interactive` mode, ask for
+decisions in the current Codex conversation. In a configured `background-handoff`
+run, return the shared continuation to the Codex launcher. With `codex exec`,
+return it in the result and retain the exact session ID if the launcher uses
+`codex exec resume`. The foreground session or resumed run takes the recorded
+answer and rechecks the retained target, source and any ownership. If the question
+cannot be asked or handed back, leave the affected work paused and say what it needs.

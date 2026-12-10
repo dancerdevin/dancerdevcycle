@@ -1,0 +1,147 @@
+# Issue Pipeline
+
+Take one implementation-ready issue through planning, focused verification, and independent
+review. Hand off the reviewed revision locally or publish a PR when authorized.
+
+## Project
+
+- GitHub repository **{{REPOSITORY_SLUG}}**
+- Base branch **{{BASE_BRANCH}}**
+- Branch prefix **{{BRANCH_PREFIX}}**
+- Claim convention **{{CLAIMS}}**
+{{PROJECT_GUIDANCE_LINE}}
+{{TESTING_GUIDANCE_LINE}}
+{{FOCUSED_HOOK_LINE}}
+{{HOSTED_HOOK_LINE}}
+{{MANUAL_HOOK_LINE}}
+{{DATABASE_HOOK_LINE}}
+
+Follow the project's contributor rules and read the configured guidance and procedures as
+they apply. Resolve paths from the repository root and preserve each as a single argument.
+The project selects applicable checks and guards, test environments, and CI or operator-run
+requirements.
+
+## Establish readiness and pin source
+
+Bind the checkout's common Git directory and selected fetch remote to the configured
+GitHub repository. Resolve the exact issue, read its discussion, latest approved dated
+`<!-- shape-issue -->` decisions, and any Preflight scope and evidence. Read dependencies
+and related open and closed work. Record the full commit ID of the fetched and verified
+base. Confirm the issue still applies to that source, is cohesive and ready, and is eligible
+under the project's convention. Check current assignees and linked work before relying on
+eligibility. An advisory run reports its assessment.
+A local-only run checks eligibility through reads and leaves remote state unchanged.
+
+Carry forward approved decisions, constraints, and exclusions. Ask about outstanding
+product or policy choices and any later conflicts, including whether newly discovered
+related scope belongs in this change or should be deferred. State the options and affected
+work. Draft an out-of-scope follow-up when useful and deduplicate it against current issues.
+A scope decision to defer something leaves the separate issue-filing decision open.
+Apply labels to a follow-up only as authorized for that filing.
+
+## Plan and review
+
+Record the accepted outcomes, change boundaries, implementation steps, risks, and proposed
+focused checks against the exact base. Include affected consumers, analogous paths, allowed
+and forbidden outcomes, and repeated or interrupted operations where applicable. Identify
+checks the project expects from hosted CI or an operator. Have an independent reviewer
+check the plan against the pinned source, scope, constraints, and checks. Resolve blockers
+before implementation. Technical choices within the approved scope can be settled in the
+plan. Send new product decisions back to the user.
+
+## Claim and implement
+
+If assignment claims are configured and authorized in this run, verify current eligibility
+and the account, claim the issue through the configured route, and read back the assignment
+before relying on it. A conflicting claim or linked work requires reassessment.
+Recheck required refs and record the accepted plan and exact base together. If the source
+changes, preserve the prior plan and evidence with that revision, reassess what changed,
+and renew the affected review and any relevant approval.
+
+Name a new issue branch `<prefix><issue-number>-<slug>` using the configured prefix,
+the verified positive issue number, and a nonempty lowercase slug of letters, digits,
+and hyphens. Validate the Git branch name and check the local refs and intended
+remote for an existing branch before creating it. Use a fresh, isolated worktree from
+the accepted base, or resume a verified branch through its recorded owner. Record the
+attempt, common Git directory, worktree path and administrative identity, starting
+commit, and branch. Keep a per-attempt ownership marker and record directory identity so
+a replaced checkout can be detected. Keep the record outside the worktree. Register
+consumers before they start. Have the implementer make the approved change. Preserve
+unrelated changes and save a clean candidate commit for verification and review.
+
+## Verify the candidate
+
+- **Focused local checks.** Use the configured project procedure to select check names,
+  scopes and required guards against the exact base and candidate commits. Record the
+  attempt, actual tested source, check producer's completion and exit status or signal,
+  and observed result for each check. An exit status and report that disagree leave that
+  check unverified. Report what passed, failed, was skipped, or remains unverified.
+  A missing or broken selector leaves its scope unknown. Use “no applicable checks” only
+  when the project's policy explicitly selects none.
+- **Regression proof.** For a bug fix, retain the same focused regression test and
+  required test-only fixtures on both sides. In isolation, compare the fixed candidate to
+  the exact unfixed production source, including the presence or absence of changed
+  paths. For a later repair, use the repair-entry commit and retain prior repairs. Record
+  both revisions and attempts, the test-only overlay, the expected failure, and the
+  passing fixed result. An unavailable comparison, setup error, unrelated failure,
+  or test that passes on the unfixed side leaves proof unverified.
+- **Optional database.** Use the project procedure when a selected check needs database
+  isolation. Record each attempt's resource identity and ownership, register consumers,
+  and honor the project's worker limits. Report a setup failure and the checks it
+  prevented. Verify ownership and consumer release before cleanup and confirm the effect
+  through the project procedure. Report cleanup separately from check outcomes.
+- **Hosted and manual.** Leave broader coverage to project CI or named operator-run
+  checks. Record manual names, scope, exact source, required evidence, and outstanding
+  action. For hosted evidence, bind each required check and attempt to the exact PR,
+  head, target and tested base or merge revision when available. Report any required
+  observation that is pending, failed, missing, stale, or unknown. When CI requires
+  publication, carry that observation forward to the PR. Keep local work focused even
+  when CI or the local selector is unavailable.
+
+## Review and repair
+
+Have an independent reviewer assess the exact clean candidate, approved plan, diff, and
+verification evidence. Check correctness, regressions, applicable project rules, and
+acceptance coverage. Check the exact candidate before and after review. Batch in-scope
+blocking findings into up to two implementer repair rounds, followed if needed by one
+coordinator corrective pass and a final independent review. Renew affected checks and
+review after edits. Pause for a product choice, missing independent review, unverified
+source or ownership, or a blocker that survives the final review. Retain work and report
+the review disposition, the repair rounds used, and what would unblock it.
+
+## Publish and hand off
+
+Record the issue and accepted plan, decisions, exact base and reviewed head, branch or
+private worktree reference, implementation and review outcomes, verification evidence,
+and deferred or blocked work. Give specific next actions and owners when known. A local
+handoff can include a proposed PR body. PR publication requires explicit authority for
+the push and PR creation or update. Filing deferred issues is a distinct authorized
+effect. Recheck the clean reviewed head, current base and intended target before
+publication, and pause if a required precondition has changed or is unknown. Verify the
+exact published ref before creating a PR. Leave any merge to the human maintainer.
+
+For each authorized GitHub effect, record the run and attempt, actor, authority, target,
+exact source, expected state and intended change. For a push, verify the transport actor,
+destination, full ref and expected old tip or absence. Read back the exact tip. Verify
+PR identity, creator where applicable, head and base repositories and refs, and approved
+fields. Keep claims, branch publication, PR publication, deferred filings, review
+disposition, and hosted results distinct. Reconcile uncertain effects by returned ID or
+unique evidence of the original intent on the original target. A search miss or ambiguous
+read leaves the effect unknown. Retry at most once after affirmative evidence of terminal
+non-application and rechecking the same authority, target and source. Respect provider
+conflicts and policy refusals.
+
+When Design Pass is installed for the active harness and the change is user-facing,
+hand over the exact reviewed candidate to build, affected journeys, states and approved
+decisions, and known verification gaps. If Design Pass is absent, give the same evidence
+to the user. With authorization, put a shareable summary on the issue, PR, or versioned
+project record for another clone. Keep private drafts, raw evidence, and worktree and
+database ownership with the original run.
+
+For a pending decision or an interrupted run, retain the original attempt and return the
+outstanding question or action, options if applicable, completed evidence and unresolved
+effects, and verified issue, source and worktree identity. A supported foreground
+continuation can record the answer. Revalidate source, claim, ownership, and original
+effects before resuming. Track cleanup separately and verify the original worktree's
+registration, identity, and consumer release before removing it. Preserve unpublished
+work and any resource with uncertain ownership or liveness.

@@ -1,0 +1,7 @@
+--- a/data/catalog.csv
++++ b/data/catalog.csv
+@@ -1,3 +1,3 @@
+ id,name,status
+-cordless-drill,Cordless drill,available
++cordless-drill,Cordless drill,on-loan
+ socket-set,Socket set,available

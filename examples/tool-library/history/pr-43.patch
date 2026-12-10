@@ -1,0 +1,6 @@
+--- a/data/catalog.csv
++++ b/data/catalog.csv
+@@ -10,2 +10,2 @@
+ spirit-level,Spirit level,available
+-step-ladder,Step ladder,available
++step-ladder,Step ladder,on-loan
