@@ -15,10 +15,10 @@ Resolve named roles through the project's Claude Code setup. An unresolved refer
 leaves that role unavailable. Pause if the coordinator is unavailable.
 
 Use a configured mode the session supports. In `interactive` mode, ask for
-decisions in the foreground Claude Code conversation.
-If invoked by a configured Claude Code background caller in `background-handoff` mode,
-return the shared continuation in the result for the calling session to surface.
-Continue in the foreground or through the caller's supported resume route after it
-supplies the recorded answer. Recheck the retained source and ownership first. If the
-session can neither ask nor hand back decisions, report what is needed to resume and
-leave the affected work paused.
+decisions in the foreground Claude Code conversation. In a configured
+`background-handoff` run, return the shared continuation in the background agent
+result or the `claude -p` result so the caller can present it to the user. Continue in
+the foreground or use the caller's supported resume route, such as `--resume` with
+the exact session ID for a print-mode run. Take the recorded answer and recheck the
+retained target, source and any ownership. If the question cannot be asked or handed
+back, leave the affected work paused and say what it needs.

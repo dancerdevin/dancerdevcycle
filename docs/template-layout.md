@@ -28,13 +28,14 @@ harnesses. The Shape Issue pilot renders these three files.
 | --- | --- |
 | `{{REPOSITORY_SLUG}}` | `repository.slug` |
 | `{{BASE_BRANCH}}` | `repository.base_branch` |
-| `{{PROJECT_GUIDANCE_LINE}}` | If `guidance.project` is set, add a bullet that says to read the specified repository-relative file before shaping. Otherwise remove the token line. |
+| `{{PROJECT_GUIDANCE_LINE}}` | `guidance.project`, as a bullet labeled **Project guidance** when set. Otherwise remove the token line. |
 | `{{CODEX_COORDINATOR}}` and `{{CLAUDE_CODE_COORDINATOR}}` | `harnesses.codex.roles.coordinator` and `harnesses.claude_code.roles.coordinator`, respectively. Use `default` when omitted. |
 | `{{CODEX_MODES}}` and `{{CLAUDE_CODE_MODES}}` | The respective harness's `modes` list. Render the values in order, separated by commas. Use `interactive` when omitted. |
 
 Format literal values as inline code and preserve the full guidance path, including
-spaces. Named roles refer to agents already configured for that project. Check the
-references in the respective harness when using them. Shape Issue uses one coordinator
+spaces. Render the optional guidance bullet as ``- Project guidance **`AGENTS.md`**``
+when the configured path is `AGENTS.md`. Named roles refer to agents already configured
+for that project. Check the references in the respective harness when using them. Shape Issue uses one coordinator
 and does not need other role mappings, claim or label defaults, or the focused, hosted,
 manual, database, and browser hooks. The resulting instructions contain the values
 they need and can run with the project guidance alone.

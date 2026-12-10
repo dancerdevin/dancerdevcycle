@@ -9,7 +9,6 @@ review. Hand off the reviewed revision locally or publish a PR when authorized.
 - Base branch **{{BASE_BRANCH}}**
 - Branch prefix **{{BRANCH_PREFIX}}**
 - Claim convention **{{CLAIMS}}**
-{{DEFERRED_LABEL_LINE}}
 {{PROJECT_GUIDANCE_LINE}}
 {{TESTING_GUIDANCE_LINE}}
 {{FOCUSED_HOOK_LINE}}
@@ -29,8 +28,8 @@ GitHub repository. Resolve the exact issue, read its discussion, latest approved
 `<!-- shape-issue -->` decisions, and any Preflight scope and evidence. Read dependencies
 and related open and closed work. Record the full commit ID of the fetched and verified
 base. Confirm the issue still applies to that source, is cohesive and ready, and is eligible
-under the project's convention. Check current assignees, linked work, and any configured
-deferred label before relying on eligibility. An advisory run reports its assessment.
+under the project's convention. Check current assignees and linked work before relying on
+eligibility. An advisory run reports its assessment.
 A local-only run checks eligibility through reads and leaves remote state unchanged.
 
 Carry forward approved decisions, constraints, and exclusions. Ask about outstanding
@@ -38,6 +37,7 @@ product or policy choices and any later conflicts, including whether newly disco
 related scope belongs in this change or should be deferred. State the options and affected
 work. Draft an out-of-scope follow-up when useful and deduplicate it against current issues.
 A scope decision to defer something leaves the separate issue-filing decision open.
+Apply labels to a follow-up only as authorized for that filing.
 
 ## Plan and review
 
@@ -58,9 +58,12 @@ Recheck required refs and record the accepted plan and exact base together. If t
 changes, preserve the prior plan and evidence with that revision, reassess what changed,
 and renew the affected review and any relevant approval.
 
-Use a fresh, isolated worktree from the accepted base and a branch using project
-conventions, or resume a verified branch through its recorded owner. Record the attempt,
-common Git directory, registered worktree path and administrative identity, starting
+Name a new issue branch `<prefix><issue-number>-<slug>` using the configured prefix,
+the verified positive issue number, and a nonempty lowercase slug of letters, digits,
+and hyphens. Validate the Git branch name and check the local refs and intended
+remote for an existing branch before creating it. Use a fresh, isolated worktree from
+the accepted base, or resume a verified branch through its recorded owner. Record the
+attempt, common Git directory, worktree path and administrative identity, starting
 commit, and branch. Keep a per-attempt ownership marker and record directory identity so
 a replaced checkout can be detected. Keep the record outside the worktree. Register
 consumers before they start. Have the implementer make the approved change. Preserve
@@ -81,7 +84,7 @@ unrelated changes and save a clean candidate commit for verification and review.
   paths. For a later repair, use the repair-entry commit and retain prior repairs. Record
   both revisions and attempts, the test-only overlay, the expected failure, and the
   passing fixed result. An unavailable comparison, setup error, unrelated failure,
-or test that passes on the unfixed side leaves proof unverified.
+  or test that passes on the unfixed side leaves proof unverified.
 - **Optional database.** Use the project procedure when a selected check needs database
   isolation. Record each attempt's resource identity and ownership, register consumers,
   and honor the project's worker limits. Report a setup failure and the checks it

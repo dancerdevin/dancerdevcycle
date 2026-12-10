@@ -88,24 +88,35 @@ source and authority when resuming, and leave dependent work paused until answer
 
 ## Apply approved fixes and recheck
 
-Apply only the approved fixes on the authorized source in an isolated owned worktree. A
-retrospective fix can start a new project-convention branch from the reviewed revision.
-Use the same worktree ownership records for the fix, and register build, browser and
-check consumers before use. Revalidate identity and ownership before resuming work.
+Apply only the approved fixes on the authorized source in an isolated owned worktree.
+For a new branch tied to an issue, use `<prefix><issue-number>-<slug>` with the
+configured prefix, the verified positive issue number, and a nonempty lowercase slug
+of letters, digits, and hyphens. Use the reviewed issue or a separately authorized
+follow-up issue that covers the fix. For a retrospective fix without an issue, use a
+branch name from the project's documented non-issue convention or a name the user
+authorizes. If neither is available, ask for a name before creating the branch. Validate
+any new branch name and check local refs and the intended remote for an existing branch.
+Start a retrospective fix branch at the reviewed revision. Use the same worktree ownership
+records for the fix, and register build, browser and check consumers before use. Revalidate
+identity and ownership before resuming work.
 
 Have an independent reviewer check the changed code, exact candidate and approved scope.
-Record any missing independent review. Run the project-selected focused checks and
-required guards on the pinned candidate. Record check scope, exact source, attempt,
-producer status and observed results. A missing or failed selector leaves affected scope
+Give in-scope blockers one repair round and independently review the revised candidate.
+If review is unavailable, a blocker remains, or a fix would exceed approval, stop the
+fix pass, retain the work, and report the fix as unverified. Pause for a new decision
+if scope needs to change.
+
+Run the project-selected focused checks and required guards on the accepted candidate.
+Record check scope, exact source, attempt, producer status and observed results. A missing or failed selector leaves affected scope
 unverified. Use project-approved database isolation if a check requires it, with
 attempt-specific identity, ownership and consumer records. Broader verification stays
 with the project's hosted CI or named manual checks. Record required hosted attempts for
 the exact PR and revision, and applicable manual checks and outstanding operator actions.
 
-Verify the fixed build, then recapture affected cases in a fresh after attempt using the
-same persona, fixture, task, checkpoints and browser conditions. Record each match by
-finding, before and after revision, attempt IDs, and case. Report environment differences,
-missing or noncomparable sides, and verification gaps. A new case without a baseline can
+After review accepts the fix, verify the fixed build and recapture affected cases in a
+fresh after attempt using the same persona, fixture, task, checkpoints and browser
+conditions. Record each match by finding, before and after revision, attempt IDs, and
+case. Report environment differences, missing or noncomparable sides, and verification gaps. A new case without a baseline can
 be reviewed on its own. Report the approved fixes, independent review and verification
 disposition, and outstanding work without exposing private captures or raw records.
 Keep review or verification incomplete while required evidence is missing.

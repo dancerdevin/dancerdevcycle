@@ -14,8 +14,11 @@ With `default`, use this session's default agent and model selection. Resolve an
 named coordinator through the project's Claude Code setup. If that reference is
 unavailable, report it and pause the work that needs it.
 
-Use a configured mode the session supports. In `interactive` mode, ask questions
-and record answers in the session. If the session cannot ask directly, use the
-shared handoff when `background-handoff` is configured and continuation is
-available. If no supported mode can advance a decision, report it and leave the
-affected work paused.
+Use a configured mode the session supports. In `interactive` mode, ask for
+decisions in the foreground Claude Code conversation. In a configured
+`background-handoff` run, return the shared continuation in the background agent
+result or the `claude -p` result so the caller can present it to the user. Continue in
+the foreground or use the caller's supported resume route, such as `--resume` with
+the exact session ID for a print-mode run. Take the recorded answer and recheck the
+retained target, source and any ownership. If the question cannot be asked or handed
+back, leave the affected work paused and say what it needs.

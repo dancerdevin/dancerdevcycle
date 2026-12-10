@@ -1,0 +1,7 @@
+# Fictional render preview of the lifecycle with profile defaults.
+version = 1
+workflows = ["shape-issue", "issue-preflight", "issue-pipeline", "design-pass"]
+
+[repository]
+slug = "example-tool-library/lending-catalog"
+base_branch = "main"
