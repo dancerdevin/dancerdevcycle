@@ -109,12 +109,12 @@ retrospective pass can start from an already released revision. Confirm the audi
 and design guidance. Read the relevant shaping decisions and constraints. Ask the user about
 unresolved product choices that affect the review.
 
-Capture the applicable screens, states, interactions, and viewport widths from the verified
-build. Use trusted setup and suitable fixtures. Verify the captures represent the intended
-build and state before judging them. Give a fresh reader only the persona and task brief
-plus the capture evidence. Keep the issue, diff, intended design, and prior findings out of
-that reader's context. A separate fresh session can do the read when a fresh agent is
-unavailable. If neither can run, report the missing cold read.
+Use the [Design Pass capture contract](design-pass-capture.md) to capture applicable screens,
+states, interactions, and browser conditions from the verified build. Give a fresh reader
+only the persona and task brief plus the verified capture evidence. Keep the issue, diff,
+intended design, and prior findings out of that reader's context. A separate fresh session
+can do the read when a fresh agent is unavailable. If neither can run, report the missing
+cold read.
 
 Compare what the reader understood with the expected task and the project's design and
 terminology guidance. Give findings stable references, describe the effect on the user, and
