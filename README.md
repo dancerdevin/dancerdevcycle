@@ -25,4 +25,6 @@ The [Design Pass capture contract](docs/design-pass-capture.md) covers optional 
 
 Workflows use focused local checks chosen by the project. The project owns broader verification through its CI or named manual checks. For example, a UI fix might run the affected component tests locally while CI checks the rest of the app.
 
+See the [Phase 4 verification index](docs/phase-4-verification.md) for the tested harness versions, observed workflow behavior, and remaining exercises.
+
 Track the work toward the first version in the [v0.1 tracker](https://github.com/dancerdevin/dancerdevcycle/issues/1).
