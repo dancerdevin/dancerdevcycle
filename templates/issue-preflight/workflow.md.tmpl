@@ -1,0 +1,79 @@
+# Issue Preflight
+
+Assess one existing issue and recommend keeping one issue, splitting and sequencing work,
+or closing the issue. Hand off the verified scope and decisions for whatever remains.
+
+## Project
+
+- GitHub repository **{{REPOSITORY_SLUG}}**
+- Base branch **{{BASE_BRANCH}}**
+{{PROJECT_GUIDANCE_LINE}}
+
+Read the project's contributor instructions. Resolve guidance paths from the repository root.
+Bind the checkout's common Git directory and selected fetch remote to the configured GitHub
+repository. Verify the repository-qualified issue and fetch and verify the full commit ID of
+the configured base branch. Inspect that pinned source without switching or changing the
+user's checkout. Record limitations on issue access, related-work searches, or source.
+Recheck the base before handing off readiness or applying a disposition that depends on it.
+If it moved, retain earlier evidence with its revision and reassess the affected outcomes.
+
+## Assess what remains
+
+Read the full issue and discussion, including the latest approved dated
+`<!-- shape-issue -->` record. Carry forward the approved decisions and reasons, constraints
+for the plan, and open questions with their dependencies. Read linked plans and current
+relationships. Compare each outcome with the actual product entry points, consumers, code,
+tests, and related open and closed issues and PRs. For each outcome, record whether it is
+delivered, still missing, superseded, covered elsewhere, or uncertain and cite the evidence.
+Inaccessible or incomplete evidence leaves the corresponding conclusion open.
+
+- **Keep one issue.** State the cohesive remaining scope, acceptance criteria, exclusions,
+  prerequisites, and focused verification needs under the project's policy. Identify
+  decisions or checks that still gate readiness.
+- **Split and sequence.** Describe the parent outcome and independently deliverable
+  sub-issues. Specify prerequisite order, companion work, later follow-ups, and where the
+  original request and approved decisions will be carried forward. Check for existing
+  covering issues and prefer verified native relationships when approved.
+- **Close.** Explain what delivered, superseded, or removed the need for the work. Identify
+  the applicable closure reason, any surviving work, and supporting evidence.
+
+Present the recommended disposition and the evidence behind it. Return material conflicts
+or undecided product choices to the user with options, tradeoffs, and affected work. If
+foreground interaction is unavailable, return a continuation with the outstanding decision,
+issue, verified base, and retained draft or evidence reference when supported. Resume with
+recorded answers after checking the target and source again. Leave dependent work paused
+while evidence or an answer is missing.
+
+## Apply the approved disposition
+
+An assessment is read-only. A private plan or disposition can be retained in the session
+or an authorized private location. Before GitHub changes, show the proposed actions and
+obtain approval covering the targets and effects. Apply approved edits, comments, issue
+creations, relationship changes, or closure in dependency order. Use the project's approved
+record for the disposition and carry approved scope and decisions to any successor issues.
+Verify that a native relationship exists before counting it as applied.
+
+For each effect, record the run and attempt, authenticated actor, authority, repository
+and target, relevant source, pre-write state, and exact intended change. Check eligibility
+and authority before dispatch. Read back the exact record or state. Verify the target,
+actor and approved fields where applicable, and both endpoints and direction of each
+relationship. Check each issue, link, comment, metadata change, and closure separately.
+If acknowledgment is lost, use the returned ID or a unique match to the recorded intent.
+A search miss, incomplete read, or ambiguity leaves the effect unknown. Retry at most
+once after affirmative evidence of terminal non-application and with the same authority,
+target, and relevant source. Respect permission or policy refusals. Preserve confirmed
+effects and pause any action that depends on an unresolved prerequisite.
+
+## Hand off readiness
+
+Give the repository-qualified issue and verified base commit, disposition and evidence,
+remaining scope, dependencies, approved decisions and constraints, and unresolved questions
+or effects. Include focused verification needs and the plan or private reference if useful.
+When authorized, put the shareable decisions and disposition on the issue or in versioned
+project guidance so another clone can recover them. Keep private drafts with the original
+run or transfer them through an authorized private route.
+
+Hand a ready single issue to Issue Pipeline when its entry and shared instructions are
+installed for the active harness. If it is absent, deliver the same handoff to the user.
+For a tracker, identify the next ready child or unmet prerequisite. Keep the checkout
+unchanged and report the applied and pending portions of any approved disposition.
