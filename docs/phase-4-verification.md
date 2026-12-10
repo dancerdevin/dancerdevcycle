@@ -17,7 +17,7 @@ Keep raw session logs in the original environment.
 | Exercise | Issue | Evidence |
 | --- | --- | --- |
 | Discovery and entry points | [#36](https://github.com/dancerdevin/dancerdevcycle/issues/36) | [Discovery run](#discovery-and-invocation) · [Continuation run](#background-continuation) |
-| Shaping through implementation | [#37](https://github.com/dancerdevin/dancerdevcycle/issues/37) | Pending |
+| Shaping through implementation | [#37](https://github.com/dancerdevin/dancerdevcycle/issues/37) | [Issue walkthrough and Design Pass handoff](phase-4-issue-walkthrough.md) |
 | Design Pass and browser capture | [#38](https://github.com/dancerdevin/dancerdevcycle/issues/38) | Pending |
 | Maintenance workflows | [#39](https://github.com/dancerdevin/dancerdevcycle/issues/39) | Pending |
 | Moved source, PR inventories, and hosted checks | [#40](https://github.com/dancerdevin/dancerdevcycle/issues/40) | Pending |
