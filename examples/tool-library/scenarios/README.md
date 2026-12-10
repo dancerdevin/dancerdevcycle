@@ -15,5 +15,10 @@ Both open PRs branch from the seeded `main` tip, and both change
 `data/catalog.csv`. The edits are on different rows and compose cleanly in
 order 42, 43. Each records one checkout and leaves the other tools alone.
 
-For a merged-change audit, the seeded `main` tip is the merge for PR 40.
-Its first parent is the pre-merge base.
+For a merged-change audit, locate PR 40 by its `Merge fictional PR 40`
+commit message on the first-parent history of `main`. Its first parent is
+the pre-merge base. Installing the scaffold adds a later commit to `main`.
+
+```sh
+git log --first-parent --merges --grep='^Merge fictional PR 40$' --format=%H main
+```
