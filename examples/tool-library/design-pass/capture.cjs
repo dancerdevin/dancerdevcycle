@@ -30,6 +30,7 @@ const states = [
 const evidence = {
   attempt: path.basename(output),
   revision,
+  outcome: "incomplete",
   checkout,
   commonGitDir: git("rev-parse", "--path-format=absolute", "--git-common-dir").toString().trim(),
   persona: "Lending desk volunteer",
@@ -117,6 +118,8 @@ async function capture(browser, url, record) {
     assert.equal(record.observed.height, height);
     assert.equal(record.observed.devicePixelRatio, 1);
     assert.equal(record.observed.visualViewportScale, 1);
+    assert(!record.observed.horizontalOverflow, "Page extends beyond the viewport width");
+    assert(record.observed.bodyHeight <= height, "Page extends below the viewport");
     assert(record.observed.heading?.trim(), "Missing catalog heading");
     if (record.catalog === "catalog.csv") {
       assert(record.observed.names.length > 0 && !record.observed.message, "Missing populated list");
@@ -134,7 +137,6 @@ async function capture(browser, url, record) {
     fs.writeFileSync(path.join(output, record.artifact), screenshot);
     record.status = response.status();
     record.servedRevision = response.headers()["x-tool-library-revision"];
-    record.outcome = "captured";
   } finally {
     await context.close();
   }
@@ -173,6 +175,7 @@ async function main() {
         for (const record of evidence.cases.filter(item => item.catalog === state.catalog)) {
           try {
             await capture(browser, url, record);
+            record.outcome = "captured";
           } catch (error) {
             record.reason = error.message;
             process.exitCode = 1;
@@ -197,6 +200,10 @@ async function main() {
       evidence.resources.browser = "stopped";
       save();
     }
+  }
+  if (evidence.cases.every(record => record.outcome === "captured")) {
+    evidence.outcome = "captured";
+    save();
   }
 }
 

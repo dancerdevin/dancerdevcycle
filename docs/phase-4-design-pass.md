@@ -15,6 +15,12 @@ full commit ID before installing the browser procedure. The portable replay
 provides the same application and focused-check files over the plain fixture's
 own history. It therefore has its own revision ID.
 
+For a GitHub-bound reproduction, clone the configured GitHub repository as
+`origin` and import the reviewed candidate from its bundle separately. If the
+checkout came from a local replay, keep the replay remote separate. Changing only
+its URL can leave tracking refs from the local clone under the new remote name.
+Confirm live branches against GitHub before treating them as published.
+
 From the kit root, with `fixture` set to the consuming checkout, copy the
 procedure and helper and configure them only in that checkout.
 
@@ -62,21 +68,26 @@ contained only `main`. The capture setup was separate from the served source.
 | Harness | Native capture entry | Run conditions |
 | --- | --- | --- |
 | Codex CLI `0.175.0` | `$design-pass` via the interactive skill picker | `gpt-6.2-sol`, medium effort, workspace-write sandbox, network enabled and approvals disabled |
-| Claude Code `2.1.341` | `/design-pass` in the interactive terminal | Claude Opus 5.5, medium effort, project settings, hooks disabled and a scoped Bash allowance |
+| Claude Code `2.1.341` | `/design-pass` in the interactive terminal | `claude-opus-5-5`, medium effort, project settings, hooks disabled, `dontAsk` permission mode and a scoped Bash allowance |
 
 Both harnesses read the installed workflow and ran the configured hook
 against the #37 commit. Claude Code's first attempt was denied by its Bash
 permissions because it combined the allowed capture command with shell
-setup. It reran the capture as one allowlisted command in a fresh destination.
+setup. Claude Code stopped and offered ways to continue. The coordinator
+supplied the exact allowlisted retry command and a fresh destination, and
+Claude Code ran that command.
 Codex completed its own capture under its selected workspace sandbox.
 
 The run used Python 3.12.3, Node.js 22.23.1, Playwright Core 1.65.0, and
-headless Chromium 158.0.8127.18. Each successful attempt produced six PNGs.
-The operator verified the served revision, expected HTTP codes and content,
-CSS and PNG dimensions, and stopped app processes. The two attempts produced
-byte-for-byte identical screenshots. The focused checks passed all six view
-checks and the catalog integrity check. The plain fixture's catalog check and
-all ten kit unit tests also passed.
+headless Chromium 158.0.8127.18. The coordinator ran a pilot against the same
+commit before either interactive session. The pilot and both harnesses each
+produced the same six PNGs byte for byte. These captures verify that each
+harness could run the same deterministic project hook. The coordinator
+verified the served revision, HTTP codes and content, CSS and PNG dimensions,
+and that the app processes stopped. The coordinator and Codex each ran the six
+focused view checks and catalog integrity check successfully. Claude Code
+relied on the check results supplied by the coordinator. The coordinator also
+verified the plain fixture's catalog and all ten kit unit tests.
 
 | Case | Desktop | Phone | Observed checkpoint |
 | --- | --- | --- | --- |
@@ -84,22 +95,39 @@ all ten kit unit tests also passed.
 | Empty catalog | Captured | Captured | HTTP 200, explicit empty message |
 | Missing catalog | Captured | Captured | HTTP 503, catalog-load failure message |
 
-Both harnesses ran the missing-hook case separately. Both marked all six
-cases unsupported, kept the served source, widths, readability and
-comprehension unverified, and stopped before a fresh read. The manual launch
-notes in the focused-check procedure did not supply the configured capture
-contract. Claude Code also mistook a local tracking ref inherited from the
-replay clone for the fixture's remote candidate and flagged private issue #1
-versus kit issue #37 as a mismatch. The independent GitHub branch listing and
-the #37 handoff established the source and the two issue roles.
+## Missing browser hook
+
+The coordinator used headless diagnostic calls in a separate checkout. The
+installed skills declared `interactive` as their only supported mode, so
+these calls exercised the missing-hook disposition outside that mode.
+
+| Harness | Installed entry and launcher | Run conditions and retained output |
+| --- | --- | --- |
+| Codex CLI `0.175.0` | `$design-pass` via an explicit skill link in `codex exec --json` | `gpt-6.2-sol`, medium effort, read-only sandbox, plugins and hooks disabled, ephemeral session. JSONL command output retained. |
+| Claude Code `2.1.341` | `/design-pass` via `claude -p --output-format json` | `claude-opus-5-5`, medium effort, project settings, strict MCP, hooks disabled, `dontAsk`, and restricted Bash commands. Session persistence was disabled. The final JSON result was retained. |
+
+Both marked all six cases unsupported, kept the served source, widths,
+readability and comprehension unverified, and stopped before a fresh read.
+The manual launch notes in the focused-check procedure did not supply the
+configured capture contract. Codex verified the candidate's parent against
+the pinned base. A Bash denial left that check unverified in Claude Code.
+
+Both run checkouts had been cloned from a local replay before the coordinator
+changed the `origin` URL to GitHub. This left local `origin/*` tracking refs
+for both unpublished #37 candidates. Claude Code accurately reported one
+of those refs from the checkout. The live GitHub branch listing showed only
+`main`. Claude Code also asked how the private issue #1 in the branch name
+related to kit issue #37. The headless prompt named #37 without explaining
+that it tracked the kit exercise and #1 tracked the fixture implementation.
 
 ## Fresh read and approval
 
-The operator launched a fresh session in each harness with only six verified
-screenshots with neutral filenames and this task. Codex received image
-attachments. Claude Code opened the six files with its read-only file tool.
-The capture sessions did not supply source, expected states, intended fixes
-or internal run records to the readers.
+Both harnesses prepared a fresh-reader handoff. Codex wrote a brief with
+neutral screenshot labels and Claude Code included a brief in its reply.
+The coordinator used their own task prompt below and their own neutral A/B/C
+copies of the six verified screenshots in both fresh sessions. Codex received
+image attachments. Claude Code opened the six files with its read-only file
+tool. Each fresh reader received only the task and screenshots.
 
 > You are a first-time volunteer at a tool-lending desk, speaking with a borrower.
 > Open the catalog to work out which tools you can offer right now. For each
@@ -116,26 +144,40 @@ reservations were outside the approved read-only journey.
 
 ## Approved fix and comparison
 
-The user approved the failure-only heading “Tool catalog unavailable” and a
-“Try again” link to the same read-only catalog entry point. Both interactive
-sessions waited for that decision. The operator committed the fix in an owned
-worktree from the reviewed source, then ran an independent read-only Codex
-review of the exact local candidate, `354b7edcc2b7a032d4cb20bd7bf465ac0c60d27e`.
-The reviewer approved the changes to `app.py` and `checks/lendable_view.py`.
+Both interactive sessions paused for approval. Codex proposed adding a
+“Try again” link. Claude Code proposed a red-bordered error box with reload
+advice and offered a different error heading as an optional change. It
+also outlined an owned worktree, independent review and focused checks,
+and asked for confirmation of its proposed branch name,
+`issue-1-distinct-load-error`.
 
-The amended HTTP check failed at the heading assertion with the original
-application file. All six checks and the whitespace guard passed on the
-clean fixed commit. The focused procedure selected the view checks and
-whitespace guard for these files. The catalog data check did not apply to
-the fix. A separate Chromium check used Tab and Enter on the phone layout.
+The coordinator took the user a proposal that combined the link with the
+failure-only heading “Tool catalog unavailable.” The user approved that
+combination. The coordinator implemented and committed it in an owned
+worktree from the reviewed source, then launched a separate read-only Codex
+review of `354b7edcc2b7a032d4cb20bd7bf465ac0c60d27e`. The reviewer approved
+the changes to `app.py` and `checks/lendable_view.py`. The installed
+workflow's path for applying a fix and obtaining its own independent review
+was unexercised.
+
+The coordinator proved that the amended HTTP check failed at the heading
+assertion with the original application file, then ran all six checks and
+the whitespace guard successfully on the clean fixed commit. The focused
+procedure selected the view checks and whitespace guard for these files.
+The catalog data check did not apply to the fix. A separate coordinator-run
+Chromium check used Tab and Enter on the phone layout.
 The first retry sent a read-only `GET /` and returned HTTP 503 while the
 catalog was still missing. A second retry returned HTTP 200 and showed the
 restored catalog. The check waited for the document navigation before
 asserting the rendered result.
 
-Both original sessions resumed and ran all six cases with the same persona,
-catalog inputs, checkpoints, viewport sizes, browser defaults, and Chromium
-version. The capture tools and setup commit stayed the same.
+The coordinator handed both original sessions the reviewed commit and check
+results. Claude Code ran the exact after-capture command supplied by the
+coordinator and used the supplied focused check results. Codex also reran the
+six focused view checks and the whitespace guard. Both sessions captured and
+compared all six cases with the same persona, catalog inputs, checkpoints,
+viewport sizes, browser defaults, and Chromium version. The capture tools and
+setup commit stayed the same.
 
 | Harness | Before attempt | After attempt | Comparison |
 | --- | --- | --- | --- |
@@ -150,14 +192,23 @@ processes started for capture stopped. The local worktree and evidence were
 retained. There was no separate after cold read or hosted check in the
 exercise. Private screenshots and run records stayed in the run environment.
 
+During PR review, the coordinator replayed both revisions with the updated
+capture helper. It reproduced all 12 screenshots byte for byte. A catalog
+that extended below the viewport and a page that overflowed horizontally
+had produced cropped screenshots marked captured with the original helper.
+The updated helper marked the affected cases incomplete and recorded the
+reason without writing a PNG for those cases. The independent cases that
+fit still completed.
+
 ## Replay the approved fix
 
 The [retry patch](../examples/tool-library/design-pass/load-failure-retry.patch)
 applies to the reviewed view and its focused check. From the kit root, set
 `fixture` to the prepared checkout and `revision` to its committed baseline
 application. The following checks identify the original input files even if the
-plain replay has a different full commit ID. Use a clean checkout of that
-baseline to apply the patch.
+plain replay has a different full commit ID. Apply the patch from the clean
+fixture checkout with the browser procedure installed. It only changes the
+application and focused check, so it also applies directly to the baseline.
 
 ```sh
 test "$(git -C "$fixture" rev-parse "$revision:app.py")" = \
@@ -193,4 +244,5 @@ the private repository omitted.
   link, exact fixed commit, independent review and focused check results.
   The prompt asked them to run the same hook for all six cases in a new
   private directory, compare against the original capture, and keep the
-  exercise local.
+  exercise local. Claude Code received the exact allowlisted command in
+  both the before retry and the after capture prompts.

@@ -51,7 +51,9 @@ Capture each scenario at 1280 × 800 and 390 × 844 CSS pixels, with device pixe
 ratio 1. Each case uses a new context in a fresh headless browser at its default
 zoom. The helper records CSS dimensions, device pixel ratio and visual viewport
 scale. It does not ask Chromium to change zoom or independently measure browser
-zoom. The narrow case checks reflow. There is no separate zoom case.
+zoom. The narrow case checks reflow. Each screenshot covers one viewport, so
+content that extends past either edge makes the case incomplete. There is no
+separate zoom case.
 
 The launcher starts the reviewed handler on a fresh loopback port for each
 scenario. A capture-only adapter adds the selected revision to the response
@@ -63,6 +65,9 @@ should describe the volunteer and their task and give screen size labels.
 
 The helper records each app process and the browser in `evidence.json`.
 It closes the dedicated browser and stops each app service on completion.
+The attempt's `outcome` is `captured` when all six cases complete,
+`unavailable` when Chromium cannot start, and `incomplete` when an attempt
+starts but still has missing evidence. Check individual case records for errors.
 If interrupted, reconcile the recorded process IDs and launch identity before
 reusing or removing the private evidence or related checkout. Retain the
 attempt record and each completed case with its original revision. Leave
