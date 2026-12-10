@@ -37,7 +37,7 @@ Expect a clean status, `main` plus three `fixture/pr-*` branches, and
 `docs/Focused checks.md` in the fixture checkout. The focused procedure
 explains how to select and run checks for a specific Git revision.
 
-Use the [pilot rendering steps](../../docs/template-layout.md#render-and-review-the-pilot)
+Use the [guided setup fixture walkthrough](../../docs/guided-setup.md#try-both-selections-on-the-disposable-fixture)
 with the generated checkout's `project-profile.toml`. Review the rendered
 Codex and Claude Code entries from that checkout and follow their relative
 links to the shared instructions. To preview a named coordinator and a mode

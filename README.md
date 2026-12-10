@@ -2,7 +2,7 @@
 
 dancerdevcycle is a versioned source kit for creating project-owned development workflows for Codex and Claude Code. The kit is in development.
 
-The guided setup will help you choose workflows, supply your repository's conventions, and review the resulting files before adding them to your project. Your project owns those files and can adapt them as it changes. The kit's source, docs, and examples should give you everything you need to use and improve it.
+Guided setup helps you choose workflows, supply your repository's conventions, and review the resulting files before adding them to your project. Your project owns those files and can adapt them as it changes. The kit's source, docs, and examples should give you everything you need to use and improve it.
 
 ## Workflows
 
@@ -13,7 +13,7 @@ See the [issue-to-design workflow contracts](docs/issue-to-design.md), [maintena
 
 ## Project setup
 
-The [project profile](docs/project-profile.md) records the choices for guided setup in both harnesses. Try the [disposable tool-library fixture](examples/tool-library/README.md) with its version 1 profile.
+Follow the [guided setup](docs/guided-setup.md) to choose workflows, prepare a version 1 [project profile](docs/project-profile.md), and preview the files for both harnesses. The guide demonstrates the process on the disposable Tool Library fixture.
 The [template layout and Shape Issue pilot](docs/template-layout.md) show how to turn kit sources into project-owned files.
 The [issue-to-design render guide](docs/issue-to-design-templates.md) includes two reproducible profile previews for all four workflows.
 The [Git source contract](docs/git-source.md) covers pinned revisions, owned worktrees, and PR unions.
