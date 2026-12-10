@@ -90,7 +90,7 @@ details, and database lifecycle in those hooks and the project's guidance.
 | `hosted` | Observe the project's required hosted checks for the exact PR revision. |
 | `manual` | Name operator-run checks and describe how to record their evidence. |
 | `database` | Provide optional isolated database setup and cleanup for applicable checks. |
-| `browser` | Provide the project setup and capture procedure for Design Pass. |
+| `browser` | Provide the project setup and capture procedure under the [Design Pass capture contract](design-pass-capture.md). |
 
 Omit an unused optional hook. For example, a project without a test database omits
 `database`. An enabled workflow can still encounter unavailable capabilities. Design
