@@ -8,11 +8,8 @@ Use the [Shape Issue pilot layout](template-layout.md) for these three workflows
 | `cluster-review-and-fix` | [Cluster Review and Fix](../templates/cluster-review-and-fix/) |
 | `surface-bugs` | [Surface Bugs](../templates/surface-bugs/) |
 
-For each ID selected in the [version 1 project profile](project-profile.md), render
-`workflow.md.tmpl` to `docs/workflows/<workflow-id>.md`,
-`codex/SKILL.md.tmpl` to `.agents/skills/<workflow-id>/SKILL.md`, and
-`claude-code/SKILL.md.tmpl` to `.claude/skills/<workflow-id>/SKILL.md`.
-Both skills read the same instructions in the consuming project. Those instructions
+For each workflow selected in the [version 1 project profile](project-profile.md),
+both skills read the same instructions in the consuming project. Those instructions
 carry the required workflow and operation rules with them. Installed files rely on
 the project's own guidance, configured roles, and hooks without requiring the kit
 or the profile during a run.
@@ -51,14 +48,15 @@ authority for publishing.
 
 ## Review the rendered files
 
-Render the [minimal preview](../examples/maintenance/minimal.toml) and
-[configured preview](../examples/maintenance/configured.toml) in separate
-disposable checkouts. For the configured preview, create inert text files at the
-guidance and hook paths, preserving spaces. All values are fictional. Also render
-with each workflow selected alone. In each checkout, verify both
-harness entries have valid frontmatter, refer to the same installed workflow
-document, and resolve every declared path. Check the files from the consuming
-checkout alone and verify every token is substituted or its optional line omitted.
+Use the [minimal profile](../examples/maintenance/minimal.toml) and
+[configured profile](../examples/maintenance/configured.toml) in separate
+disposable checkouts. For the configured profile, create inert text files at the
+guidance and hook paths, preserving spaces. All values are fictional. Run the
+[guided preview command](guided-setup.md#preview-and-review) for each checkout and
+profile. Also preview with each workflow selected alone. Verify that both harness
+entries in each preview have valid frontmatter and refer to the same shared workflow
+document. Check that the proposed files can work from the consuming checkout alone
+and that every token is substituted or its optional line omitted.
 
 Walk through these decisions with the installed instructions.
 
