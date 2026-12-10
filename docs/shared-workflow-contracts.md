@@ -87,6 +87,9 @@ separately from the ordinary check result.
 
 ## Recovery and readback
 
+See the [GitHub operations contract](github-operations.md) for the evidence required by each
+remote operation and for second-clone continuation examples.
+
 For a write, retain the original intent and attempt identity within the appropriate evidence
 boundary. Include the repository, target, expected source, and intended effect. Preserve any
 returned identity even if another step fails.
