@@ -51,6 +51,9 @@ existing resources.
 
 ## Verification evidence
 
+See the [verification contract](verification.md) for the evidence to collect from
+project-owned focused, hosted, manual, and database procedures.
+
 Use focused local checks selected by the project. Record the check scope and exact source
 before execution. Capture the check producer's status and its reported result, and verify
 that the outcome matches the recorded source and scope. A branch result binds to its base
