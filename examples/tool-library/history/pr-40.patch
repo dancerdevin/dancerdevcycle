@@ -1,0 +1,7 @@
+--- a/data/catalog.csv
++++ b/data/catalog.csv
+@@ -6,3 +6,3 @@
+ orbital-sander,Orbital sander,repair
+-safety-glasses,Safety glasses,repair
++safety-glasses,Safety glasses,available
+ hand-saw,Hand saw,available
