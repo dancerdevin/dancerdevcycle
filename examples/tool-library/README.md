@@ -44,6 +44,9 @@ links to the shared instructions. To preview a named coordinator and a mode
 list, append the [harness settings example](../../docs/project-profile.md#example-harness-settings)
 to the profile in a second scratch checkout and render again.
 
+Try the [scaffold upgrade walkthrough](../../docs/scaffold-upgrades.md#try-an-overlapping-edit-in-tool-library)
+to recover a baseline from a fresh clone and review overlapping kit and project edits.
+
 Use [fictional issue 41](scenarios/issue-41.md)
 for its approved shaping handoff and the [scenario table](scenarios/README.md)
 for open, overlapping, and merged PR inputs. These records stand in for GitHub
