@@ -1,0 +1,7 @@
+# Fictional project for a local render preview.
+version = 1
+workflows = ["bugs-and-chores", "cluster-review-and-fix", "surface-bugs"]
+
+[repository]
+slug = "example-tool-library/lending-catalog"
+base_branch = "main"

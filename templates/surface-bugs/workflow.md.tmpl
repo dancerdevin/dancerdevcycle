@@ -1,0 +1,107 @@
+# Surface Bugs
+
+Audit merged PRs, verify regression findings, and account for shared audit coverage.
+
+## Project and authority
+
+- GitHub repository **{{REPOSITORY_SLUG}}**
+- Base branch **{{BASE_BRANCH}}**
+{{PROJECT_GUIDANCE_LINE}}
+{{TESTING_GUIDANCE_LINE}}
+{{BUG_LABEL_LINE}}
+{{SWEEP_COMPLETE_LABEL_LINE}}
+{{FOCUSED_HOOK_LINE}}
+{{HOSTED_HOOK_LINE}}
+{{MANUAL_HOOK_LINE}}
+{{DATABASE_HOOK_LINE}}
+
+Resolve configured paths from the consuming repository root. Follow its contributor
+and verification rules. Bind GitHub to the verified fetch remote before using the
+checkout. Verify existing labels before relying on them.
+
+A read-only audit can investigate and record verified issue coverage. Filing an
+issue or adding evidence to an existing one requires finding-write authority.
+Publishing a shared receipt and applying its configured completion label requires
+separate authority for the selected cohort. Honor narrower scope for either
+authority and recheck the actor and target before each write.
+
+## Select the audit source
+
+Use explicitly selected merged PRs or a bounded chronological window on the
+configured base branch. Record the complete selection evidence and any gaps. Pin
+each PR's exact merge commit and the immutable audit baseline separately. Review
+the merge change and use the baseline to trace current behavior and run any
+focused reproduction. Refresh relevant source before relying on a current
+assessment and keep earlier results tied to the baseline that produced them.
+
+Read existing audit receipts and the configured completion label for each PR.
+The verified GitHub account used by the current run is an accepted publisher of
+its own prior receipts. Versioned project guidance at the pinned baseline can name
+additional accepted publishers by exact GitHub login. Verify the publisher from
+the comment's GitHub author metadata. Check the versioned marker, PR and exact
+merge, audited baseline, completed review and synthesis evidence, and verified
+finding dispositions. A valid receipt and observed label establish shared
+completion together. Use that evidence to distinguish already-swept PRs when
+selecting unswept work. Keep shared completion pending if the receipt, publisher,
+supporting evidence, or label is missing or ambiguous.
+
+## Trace findings and verify issue coverage
+
+Have the configured reviewer independently examine the selected changes and trace
+affected consumers and comparable paths at the pinned baseline. If required
+source, metadata, or a reproduction is unavailable, retain the verified evidence
+and leave the dependent judgment open. Use focused project checks or other
+evidence when they can confirm suspected defects. Record scope, actual source,
+result, and any missing evidence. A failed selector leaves applicable evidence
+unverified. Use broader checks through the project's CI or named manual checks. When using
+hosted evidence, follow the configured hosted procedure and record the check,
+attempt, and tested revision. Use results only for the source they verify.
+Keep plausible concerns distinct from confirmed findings and combine observations
+of the same cause. Record which PRs each confirmed finding applies to. If a local
+check uses an owned worktree or isolated database, record attempt and resource
+identity and consumers. Recover or clean up through the recorded owner after
+verifying identity and consumer release. Confirm cleanup independently.
+
+Deduplicate even during a read-only run. Read the full candidate issue and match
+the underlying cause. A verified match can establish coverage even with a partial
+inventory. Require a complete read of the relevant issue inventory, including
+closed issues, before concluding that no match exists. If finding writes are
+authorized, add useful evidence to a verified covering issue or file a new issue
+after verified absence. Use the configured bug label on a new issue when the
+authorized filing includes that exact label. Read back each exact effect. Keep deferred filings, unknown
+writes, and unknown coverage visible.
+
+## Publish shared completion
+
+Check that the selected reviews and synthesis are complete and current, any
+additional verification has settled, and each confirmed finding has a verified
+disposition. A verified covering issue can establish a disposition through reads.
+Use separate receipt authority and verify the completion label mapping before
+publishing. A local report can be complete with shared completion still pending.
+
+Publish one PR conversation comment per audited PR for the run, starting with
+`<!-- dancerdevcycle:surface-bugs-receipt:v1 -->`. Include the run ID, qualified PR
+and exact merge, pinned baseline, cohort and completed review and synthesis
+summary or reference, and attributable findings with verified issue links and
+their dispositions (filed, updated, or covered). State explicitly when there are
+no confirmed findings. Read back the exact comment ID, target, author, marker,
+run ID, source, and body before applying the completion label. Read back that
+label as its own effect. If only the label remains unresolved, reconcile it
+against the confirmed receipt and current label state.
+
+## Recover and hand off
+
+Before each write, record the attempt, actor and authority, original target,
+expected state and source, and exact intended effect. Retain the original intent,
+including any unique marker used to distinguish a new text write, and returned IDs.
+Reconcile an uncertain write against the original target through a returned ID
+or unique exact match. An ambiguous or incomplete read leaves the effect unknown.
+Retry only after affirmative evidence the original attempt ended without effect and
+the same authority and target still apply. Use the project's finite retry limit or
+one retry by default.
+
+Hand off the exact cohort coverage, audit baseline, confirmed findings and verified
+issue dispositions, plausible concerns, and receipt and label outcomes by PR.
+Identify unresolved source, coverage, checks, cleanup, or writes with the evidence
+and next observation or owner. Keep private logs, write attempts, and ownership
+records with the original run and share only authorized summaries.

@@ -19,56 +19,15 @@ Preserve each entry's relative link to the shared file.
 
 ## Apply the profile
 
-Render repository slug, base branch, project guidance, coordinator and modes as in the
-[pilot mapping](template-layout.md#apply-the-profile). Substitute only tokens that appear
-in the selected templates. Format literal values as Markdown inline code and keep each
-checkout-relative path intact. For an optional line, use the indicated bullet with a
-plain label and bold inline-code value. Remove the line when the field is omitted.
+Use the [shared profile mapping](template-layout.md#apply-the-profile) and
+[background continuation check](template-layout.md#check-background-continuation)
+for the common values. The issue-to-design templates add these tokens.
 
-| Additional token | Profile value and rendering |
+| Additional token | Profile value or rendering |
 | --- | --- |
-| `{{BRANCH_PREFIX}}` | `repository.branch_prefix`, with `issue-` as the default. |
-| `{{CLAIMS}}` | `github.claims`, with `none` as the default. |
-| `{{TESTING_GUIDANCE_LINE}}` | `guidance.testing`, as a bullet labeled **Testing guidance**. |
-| `{{DESIGN_GUIDANCE_LINE}}` | `guidance.design`, as a bullet labeled **Design guidance**. |
-| `{{FOCUSED_HOOK_LINE}}` | `hooks.focused`, as a bullet labeled **Focused check procedure**. |
-| `{{HOSTED_HOOK_LINE}}` | `hooks.hosted`, as a bullet labeled **Hosted check procedure**. |
-| `{{MANUAL_HOOK_LINE}}` | `hooks.manual`, as a bullet labeled **Manual check procedure**. |
-| `{{DATABASE_HOOK_LINE}}` | `hooks.database`, as a bullet labeled **Database procedure**. |
-| `{{BROWSER_HOOK_LINE}}` | `hooks.browser`, as a bullet labeled **Browser capture procedure**. |
-| `{{CODEX_IMPLEMENTER}}`, `{{CLAUDE_CODE_IMPLEMENTER}}` | The corresponding harness's `roles.implementer`, defaulting to `default`. |
-| `{{CODEX_REVIEWER}}`, `{{CLAUDE_CODE_REVIEWER}}` | The corresponding harness's `roles.reviewer`, defaulting to `default`. |
-| `{{CODEX_FRESH_READER}}`, `{{CLAUDE_CODE_FRESH_READER}}` | The corresponding harness's `roles.fresh_reader`, defaulting to `default`. |
-
-For example, `hooks.focused = "docs/Focused checks.md"` produces this bullet.
-
-```markdown
-- Focused check procedure **`docs/Focused checks.md`**
-```
-
-Review that the reference resolves inside the consuming checkout. The project
-procedures can be instructions or adapters. Read them at runtime as required by
-the selected workflow.
-
-## Check background continuation
-
-Enable `background-handoff` only for a harness whose launcher can retain a decision
-handoff, surface it to the user and feed the recorded answer back. A foreground
-session can continue from that record, or the launcher can resume the exact session.
-
-- **Codex.** A launcher can collect the result of `codex exec` and retain the exact
-  session ID for `codex exec resume`. [Codex CLI reference](https://learn.chatgpt.com/docs/developer-commands?surface=cli)
-- **Claude Code.** A calling conversation can receive the background agent result,
-  or a launcher can collect the result of `claude -p` and retain its session ID for
-  `--resume`. [Claude Code subagents](https://code.claude.com/docs/en/sub-agents) ·
-  [Claude Code print mode](https://code.claude.com/docs/en/headless)
-
-Check each configured route in a disposable checkout. Have the background run stop
-at a dummy decision and return the question, options and pinned source. Confirm that
-the foreground can surface it and continue with the recorded answer and the same source,
-including the original worktree identity if applicable. Keep this check free of writes
-to GitHub and hook execution. If the route cannot carry the handoff or answer, use only
-`interactive` for that harness until the route is available.
+| `{{DESIGN_GUIDANCE_LINE}}` | `guidance.design`, labeled **Design guidance** |
+| `{{BROWSER_HOOK_LINE}}` | `hooks.browser`, labeled **Browser capture procedure** |
+| `{{CODEX_FRESH_READER}}`, `{{CLAUDE_CODE_FRESH_READER}}` | The respective harness's `roles.fresh_reader`, default `default` |
 
 ## Review the installed files
 

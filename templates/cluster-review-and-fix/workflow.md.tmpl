@@ -1,0 +1,118 @@
+# Cluster Review and Fix
+
+Review related open PRs together and apply eligible, prescribed repairs within the
+run's authority. Leave merge to a human.
+
+## Project and authority
+
+- GitHub repository **{{REPOSITORY_SLUG}}**
+- Base branch **{{BASE_BRANCH}}**
+{{PROJECT_GUIDANCE_LINE}}
+{{TESTING_GUIDANCE_LINE}}
+{{BUG_LABEL_LINE}}
+{{CHORE_LABEL_LINE}}
+{{FOCUSED_HOOK_LINE}}
+{{HOSTED_HOOK_LINE}}
+{{MANUAL_HOOK_LINE}}
+{{DATABASE_HOOK_LINE}}
+
+Resolve configured paths from the consuming repository root. Follow its contributor
+and verification rules. Bind GitHub to the verified fetch remote before using the
+checkout. A configured label must exist before the operation that relies on it.
+
+An advisory review authorizes read-only assessment and its report. A local-only
+repair request can prepare and verify prescribed fixes locally within its scope.
+A write-enabled review authorizes scoped review comments and deduplicated
+follow-ups for confirmed findings. Verify issue coverage from the underlying
+evidence and require a complete deduplication read before concluding that no
+covering issue exists. A new filing
+can use the configured bug label for a confirmed defect or chore label for
+maintenance work when that exact label is included in the authorized filing.
+
+Perform only prescribed repairs authorized for this run. A repair push requires an eligible
+same-repository branch owned by the authenticated user, explicitly named by the user
+for repair in this run, or covered by verified author opt-in. Use the project's
+guidance for where to find author opt-in. Verify the record's author against the PR
+author, its scope against the exact repository, branch and prescribed repair,
+and that the approval still applies to the head being repaired. Treat a branch
+without verified repair authority as review-only. Review-only PRs still participate
+in review and integration when their sources can be verified.
+
+## Select and review the cluster
+
+Inventory all open PRs in the requested scope. Record the pinned base and each
+selected PR's target, source repository, head ref, and exact verified head. Read all
+file inventory pages for the exact comparison base and head. Keep both paths of
+renames and old paths of deletions. Detect provider caps and source movement.
+Use a local pinned comparison only when it establishes the exact comparison and
+coverage for that PR. An incomplete inventory leaves affected readiness unresolved.
+
+Group PRs by intersecting paths and real behavioral dependencies. Keep required
+overlap groups together when clustering or deferring. Record selections and
+exclusions. Have the configured reviewer independently assess exact heads and trace
+their effects on the cluster. Give review-only findings to the author through the
+authorized route.
+
+## Repair and check
+
+For an authorized repair, record the exact entry head and worktree ownership. Use
+a fresh worktree or an explicitly selected one through its verified owner.
+Record the attempt, Git common directory, registered path and administrative
+identity, per-attempt marker, starting source, and consumers outside the worktree.
+Have the implementer apply only the prescribed fix and obtain independent review of
+the resulting commit. Run applicable focused checks and required guards on the
+exact source. For a regression, prove the expected failure and fixed result with
+the same test and test-only fixtures against the repair's entry revision and the
+candidate, preserving earlier repairs and production path presence as applicable.
+A setup error leaves that proof unverified.
+
+In a write-enabled run, push a repair only after independent acceptance and
+required local verification. Before a normal push, recheck authority for the
+exact eligible head, the actor on the push transport, the destination and full
+ref, and the expected old remote tip. Use the applicable old-tip update guard
+and require a fast-forward push. If the expected tip changed before dispatch,
+reassess repair authority, opt-in scope, and verification on the new source.
+Read back the full remote ref after dispatch. After a confirmed push, refresh the
+complete selection and independently re-review and recheck the actual remote heads. Reassess the affected source if refs move.
+
+Compose the exact cluster heads in ascending PR-number order on the pinned base
+in a detached, owned worktree. Record the order, pre-merge source and result for
+each head, and the final integration commit and tree. Use ordinary non-fast-forward merges for new
+contributions with recorded resolution reuse and autostash disabled. Record
+already-included heads and stop on conflicts. Run the project-selected focused
+checks and required guards on the exact union. Record selected scope,
+actual source, producer status, and reported result. If an integration failure
+implicates an eligible branch, allow one bounded repair round and repeat selection
+and union verification. Keep the cluster blocked if the recheck fails or the fix
+belongs to a review-only branch. Keep missing required evidence unverified and use
+hosted CI or named manual checks for broader coverage. Compare the base and heads
+again before declaring readiness. A moved or unobservable ref leaves the affected
+result stale or unverified.
+
+## Recover and hand off
+
+Record the run and attempt, authority, actor, exact target, expected state and
+source, and intended effect before any remote write. Keep returned IDs and verify
+writes against the original target by ID or unique exact effect. For a review,
+verify author, content, event, and reviewed commit as applicable. For a repair
+push, require the exact intended remote tip. A moved ref, ambiguous match, or
+incomplete read leaves the effect unresolved unless stronger evidence verifies it.
+If a newer tip is observed, keep the original attempt unresolved and refresh
+the affected review and union for the new tip before declaring readiness.
+Retry only after affirmative evidence that the original attempt ended without
+effect and the same authority and target still apply. Use the project's finite
+retry limit or one retry by default.
+
+Track local commit, push, review verdict, rollback, and cleanup independently.
+A rejected repair stays blocked until the resulting remote head is verified and
+accepted. Reconcile an uncertain push before acting on any authority to restore a
+ref. Bind a rollback to the exact ref, observed pushed tip, and approved restoration
+tip. Preserve moved refs and keep unconfirmed restorations blocked. Reconcile local
+cleanup through the recorded owner after verifying resource identity and that all
+consumers have released it, including any isolated database. Confirm removal
+separately from the check and composition results.
+
+Hand off the exact selection, heads, verdicts, repair commits and push outcomes,
+focused checks, union result, and cleanup. Identify the evidence and next action
+or owner for every unresolved repair, write, or integration result. Keep raw logs,
+write attempts, and ownership records with the original run.

@@ -20,25 +20,63 @@ and reads the same shared file before acting. The normal entry points are
 
 ## Apply the profile
 
-Use the [version 1 project profile](project-profile.md). Shape Issue is enabled when
-`workflows` includes `shape-issue`. Each enabled workflow gets entries for both
-harnesses. The Shape Issue pilot renders these three files.
+Use the [version 1 project profile](project-profile.md). For each selected workflow,
+substitute only the tokens present in its three source files. Format literal values as
+Markdown inline code and preserve full paths, including spaces. In the harness entries,
+render mode values in order, formatting each as inline code and separating them with commas.
+Use the harness-specific value from `harnesses.codex` or `harnesses.claude_code`.
 
-| Token | Profile value to use |
+For a token on its own optional line, render a bullet with the indicated plain label
+and a bold inline-code value. For example, `guidance.project = "AGENTS.md"` renders as
+the following bullet. Remove the line when the field is omitted.
+
+```markdown
+- Project guidance **`AGENTS.md`**
+```
+
+| Shared token | Profile value or rendering |
 | --- | --- |
 | `{{REPOSITORY_SLUG}}` | `repository.slug` |
 | `{{BASE_BRANCH}}` | `repository.base_branch` |
-| `{{PROJECT_GUIDANCE_LINE}}` | `guidance.project`, as a bullet labeled **Project guidance** when set. Otherwise remove the token line. |
-| `{{CODEX_COORDINATOR}}` and `{{CLAUDE_CODE_COORDINATOR}}` | `harnesses.codex.roles.coordinator` and `harnesses.claude_code.roles.coordinator`, respectively. Use `default` when omitted. |
-| `{{CODEX_MODES}}` and `{{CLAUDE_CODE_MODES}}` | The respective harness's `modes` list. Render the values in order, separated by commas. Use `interactive` when omitted. |
+| `{{BRANCH_PREFIX}}` | `repository.branch_prefix`, default `issue-` |
+| `{{CLAIMS}}` | `github.claims`, default `none` |
+| `{{PROJECT_GUIDANCE_LINE}}` | `guidance.project`, labeled **Project guidance** |
+| `{{TESTING_GUIDANCE_LINE}}` | `guidance.testing`, labeled **Testing guidance** |
+| `{{FOCUSED_HOOK_LINE}}` | `hooks.focused`, labeled **Focused check procedure** |
+| `{{HOSTED_HOOK_LINE}}` | `hooks.hosted`, labeled **Hosted check procedure** |
+| `{{MANUAL_HOOK_LINE}}` | `hooks.manual`, labeled **Manual check procedure** |
+| `{{DATABASE_HOOK_LINE}}` | `hooks.database`, labeled **Database procedure** |
+| `{{CODEX_COORDINATOR}}`, `{{CLAUDE_CODE_COORDINATOR}}` | The respective harness's `roles.coordinator`, default `default` |
+| `{{CODEX_IMPLEMENTER}}`, `{{CLAUDE_CODE_IMPLEMENTER}}` | The respective harness's `roles.implementer`, default `default` |
+| `{{CODEX_REVIEWER}}`, `{{CLAUDE_CODE_REVIEWER}}` | The respective harness's `roles.reviewer`, default `default` |
+| `{{CODEX_MODES}}`, `{{CLAUDE_CODE_MODES}}` | The respective harness's `modes`, default `["interactive"]` |
 
-Format literal values as inline code and preserve the full guidance path, including
-spaces. Render the optional guidance bullet as ``- Project guidance **`AGENTS.md`**``
-when the configured path is `AGENTS.md`. Named roles refer to agents already configured
-for that project. Check the references in the respective harness when using them. Shape Issue uses one coordinator
-and does not need other role mappings, claim or label defaults, or the focused, hosted,
-manual, database, and browser hooks. The resulting instructions contain the values
-they need and can run with the project guidance alone.
+The [issue-to-design guide](issue-to-design-templates.md#apply-the-profile) and
+[maintenance guide](maintenance-template-setup.md#apply-the-profile) list their
+additional tokens. Check that rendered guidance and hook paths resolve inside
+the consuming checkout and that named agent references resolve in their own harness.
+Shape Issue uses a coordinator, an optional project guidance file, and the repository,
+base, and mode settings.
+
+## Check background continuation
+
+Enable `background-handoff` only for a harness whose launcher can retain a decision
+handoff, surface it to the user and feed the recorded answer back. A foreground
+session can continue from that record, or the launcher can resume the exact session.
+
+- **Codex.** A launcher can collect the result of `codex exec` and retain the exact
+  session ID for `codex exec resume`. [Codex CLI reference](https://learn.chatgpt.com/docs/developer-commands?surface=cli)
+- **Claude Code.** A calling conversation can receive the background agent result,
+  or a launcher can collect the result of `claude -p` and retain its session ID for
+  `--resume`. [Claude Code subagents](https://code.claude.com/docs/en/sub-agents) ·
+  [Claude Code print mode](https://code.claude.com/docs/en/headless)
+
+Check each configured route in a disposable checkout. Have the background run stop
+at a dummy decision and return the question, options and pinned source. Confirm that
+the foreground can surface it and continue with the recorded answer and the same source,
+including the original worktree identity if applicable. Keep this check free of writes
+to GitHub and hook execution. If the route cannot carry the handoff or answer, use only
+`interactive` for that harness until the route is available.
 
 ## Render and review the pilot
 

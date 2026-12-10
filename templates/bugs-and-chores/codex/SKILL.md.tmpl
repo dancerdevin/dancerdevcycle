@@ -1,0 +1,36 @@
+---
+name: bugs-and-chores
+description: Select ready maintenance issues or implement a verified batch. A normal implementation run pushes reviewed branches and opens PRs. Local-only implementation is available.
+---
+
+Read the [project's Bugs and Chores instructions](../../../docs/workflows/bugs-and-chores.md)
+from this skill's repository before acting. Use those instructions for authority,
+verification, and recovery throughout the run.
+
+- Codex coordinator **{{CODEX_COORDINATOR}}**
+- Codex implementer **{{CODEX_IMPLEMENTER}}**
+- Codex reviewer **{{CODEX_REVIEWER}}**
+- Supported modes **{{CODEX_MODES}}**
+
+With `default`, use the harness's default agent and model selection for that role.
+Resolve named roles through the project's Codex setup. An unresolved reference
+leaves that role unavailable. Pause if the coordinator is unavailable.
+Report any other unavailable role and pause the work that needs it.
+
+Use separate Codex agent contexts for implementation and independent review when
+delegation is available and authorized. Give the reviewer the exact applicable
+source and evidence. Use a separate review session under the project's procedure
+when available, or report independent review as unavailable.
+
+Use a configured mode the session supports. When a decision is needed in
+`interactive` mode, ask in the current Codex conversation. In a configured `background-handoff`
+run, return the shared continuation to the Codex launcher. With `codex exec`,
+return it in the result and retain the exact session ID if the launcher uses
+`codex exec resume`. The foreground session or resumed run takes the recorded
+answer and rechecks the retained target, source and any ownership. If the question
+cannot be asked or handed back, leave the affected work paused and say what it needs.
+
+
+Return the selected issues, exact reviewed commits, check and publication
+status, and any unresolved claim or cleanup.
+Include the evidence and next action for pending or unknown effects.

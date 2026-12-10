@@ -1,0 +1,124 @@
+# Bugs and Chores
+
+Select or implement a bounded batch of ready maintenance issues. Use Issue Pipeline
+for one named implementation issue. Leave merge to a human.
+
+## Project and authority
+
+- GitHub repository **{{REPOSITORY_SLUG}}**
+- Base branch **{{BASE_BRANCH}}**
+- Issue branch prefix **{{BRANCH_PREFIX}}**
+- Claim convention **{{CLAIMS}}**
+{{PROJECT_GUIDANCE_LINE}}
+{{TESTING_GUIDANCE_LINE}}
+{{BUG_LABEL_LINE}}
+{{CHORE_LABEL_LINE}}
+{{DEFERRED_LABEL_LINE}}
+{{FOCUSED_HOOK_LINE}}
+{{HOSTED_HOOK_LINE}}
+{{MANUAL_HOOK_LINE}}
+{{DATABASE_HOOK_LINE}}
+
+Resolve configured paths from the consuming repository root. Follow its contributor
+and verification rules. Verify the GitHub repository against the selected fetch
+remote and resolve the full commit ID of the configured base. Verify exact existing
+labels before relying on them and use other verified eligibility evidence where a
+mapping is absent.
+
+A selection-only request authorizes reads and a proposed batch with reasons. A
+local-only implementation request can prepare local changes and inspect eligibility.
+A normal implementation invocation permits eligible claims and initial publication
+of verified branches and PRs within its scope. Honor any narrower limits. Obtain
+separate authority for deferred sibling-issue filings.
+
+## Select a batch
+
+Start with the issues named by the user or the project's open issue inventory.
+Use the configured bug and chore labels to identify candidates in those categories,
+and exclude issues carrying the configured deferred label. For an unmapped category,
+use the project's documented selection criteria or verified issue evidence of a bug
+or routine chore. Apply the same readiness and deferral checks to named issues.
+Read the full issues and discussion, including the latest approved decisions.
+Confirm each issue is open, the reported behavior still holds, prerequisites are
+present at the pinned base, and decisions are settled. Check deferral labels,
+assignees, active branches, and linked PRs. Another contributor's claim blocks
+selection. Compare the intended changes by path and behavior. Bundle overlap only
+when it forms one bounded, reviewable change. Otherwise defer the affected issues.
+Size the batch for independent review and verification. Record inclusions and
+exclusions. For selection-only, return this record before any claim, worktree, or
+other change.
+
+## Claim, implement, and verify each unit
+
+For an implementation run, the coordinator drafts a plan for each unit against the
+pinned base and the issue's approved decisions. Have the configured reviewer assess
+each plan independently against the issue, base, and batch. Where assignment is configured and authorized, verify the actor,
+eligibility, and target, then assign and read back the assignment before creating
+an isolated worktree. Otherwise perform the eligibility read and record the claim
+as skipped. Reassess conflicting assignments or linked work.
+
+Name issue branches `<prefix><issue-number>-<slug>`, using a positive issue number
+and a lowercase slug made of letters, digits, and hyphens. Validate the Git branch
+name and check existing refs before use. Use a fresh
+worktree or continue on an explicitly selected branch through its verified owner.
+Record the attempt, Git common directory, registered path and administrative
+identity, per-attempt ownership marker, starting source, and consumers. Keep the
+ownership record outside the worktree.
+
+Have the implementer follow the reviewed plan and obtain independent review of the
+exact resulting commit. Select and run the project's focused checks and required
+guards on that base and head. Record selected scope, actual source, producer status,
+and reported result. For a bug fix, retain the same test and fixtures on the exact
+unfixed and fixed production sources, including path presence where relevant.
+Record the intended failing assertion and fixed result separately. A setup error
+leaves regression evidence unverified. Defer and preserve a unit that grows outside
+scope, conflicts with another unit, or exposes an unsettled decision.
+
+## Verify the exact union and follow CI
+
+Order the reviewed heads by ascending issue number. For a bundled unit, use its
+lowest issue number as the sort key. Record the ordered roster with full IDs. Compose them in a fresh
+owned worktree detached at the pinned base, merging in that order with ordinary
+non-fast-forward merges for new contributions. Disable recorded resolution reuse
+and autostash. Record each pre-merge head and outcome, including heads already
+reachable, and the final integration commit and tree. Stop on a conflict and
+retain the partial evidence. Select focused checks again for the union and bind
+their scope and results to that composition.
+
+Before cleanup, reconcile any interruption and verify the original worktree and
+optional database identities and that their consumers have stopped or released
+them. Confirm cleanup independently of composition and tests. A conflict, a failed
+or unverified required local check, or unresolved integration cleanup blocks affected
+publication. If independent units can proceed, compose and verify their new exact
+roster. Re-review and recheck affected results after any repair or relevant source move.
+
+Before publishing, compare the base and relevant heads to the recorded inputs.
+If they moved, retain the prior evidence and reverify the affected scope. If
+currency is unknown, leave the affected publication pending. Verify
+publication authority, the push destination, the actor on the push transport, the
+full ref, expected old tip or absence, and intended commit. Use the applicable
+update guard for that expected ref state. Confirm the exact remote tip before
+opening the PR, then verify the PR identity, creator, head and
+base repositories and refs, and published fields. Release test resources before
+waiting for hosted checks. Observe required CI on the current PR head and record
+the attempt and tested merge or base when available. Refresh source before relying
+on results. Follow required CI while the run can observe it. If a check is pending
+at handoff, record the PR, current head, outstanding check, and next observation. A missing selector or hosted
+observation leaves the applicable requirement unverified. Use broader checks
+through hosted CI or the project's named manual checks.
+
+## Recover and hand off
+
+Record each remote write's run and attempt, actor and authority, original target,
+expected state and source, and exact intended effect before dispatch. Keep returned
+IDs. For an uncertain acknowledgement, verify the effect on the original target
+by ID or a unique exact match. An incomplete read or search miss leaves it unknown.
+Retry only after affirmative evidence the original attempt ended without effect,
+with the same authority and current target. Use the project's finite retry limit
+or one retry by default.
+
+Return the selected, excluded, and deferred issues, claim outcomes, reviewed
+branches and commits, scoped branch and union results, cleanup, and verified PR
+and CI state. Carry forward unresolved decisions and effects with the source,
+evidence, and next action or owner. Share only authorized summaries. Keep raw
+logs, write attempts, and ownership records with the original run.
