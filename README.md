@@ -15,7 +15,7 @@ See the [issue-to-design workflow contracts](docs/issue-to-design.md), [maintena
 
 Follow the [guided setup](docs/guided-setup.md) to choose workflows, prepare a version 1 [project profile](docs/project-profile.md), and preview the files for both harnesses. The guide demonstrates the process on the disposable Tool Library fixture.
 The [template layout and Shape Issue pilot](docs/template-layout.md) show how to turn kit sources into project-owned files.
-The [issue-to-design render guide](docs/issue-to-design-templates.md) includes two reproducible profile previews for all four workflows.
+The [issue-to-design](docs/issue-to-design-templates.md#review-the-installed-files) and [maintenance](docs/maintenance-template-setup.md#review-the-rendered-files) checklists include example profiles and cases to trace through the previews.
 The [Git source contract](docs/git-source.md) covers pinned revisions, owned worktrees, and PR unions.
 The [GitHub operations contract](docs/github-operations.md) covers shared handoffs and interrupted writes.
 The [Design Pass capture contract](docs/design-pass-capture.md) covers optional browser setup and evidence for a design review.

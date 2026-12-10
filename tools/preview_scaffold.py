@@ -2,11 +2,13 @@
 """Render a v1 project profile into a new, separate preview directory."""
 
 import argparse
+import os
 import re
 import subprocess
 import sys
 import tomllib
 from collections import defaultdict
+from functools import cache
 from pathlib import Path
 
 
@@ -49,6 +51,28 @@ PROFILE_FIELDS = {
     "harnesses": dict.fromkeys(HARNESS_NAMES, HARNESS_FIELDS),
 }
 TOKEN = re.compile(r"\{\{([^{}\n]+)\}\}")
+CONFLICT_EXIT_STATUS = 3
+
+
+@cache
+def git_environment():
+    # Prevent a caller's Git directory, worktree, or index from overriding -C.
+    local = subprocess.check_output(["git", "rev-parse", "--local-env-vars"], text=True).splitlines()
+    return {key: value for key, value in os.environ.items() if key not in local}
+
+
+def git_read(directory, *args):
+    return subprocess.run(
+        ["git", "--no-optional-locks", "--literal-pathspecs", "-C", directory, *args],
+        capture_output=True, env=git_environment(), check=False,
+    )
+
+
+def is_worktree_root(directory):
+    result = git_read(directory, "rev-parse", "--show-toplevel")
+    if result.returncode:
+        return False
+    return Path(os.fsdecode(result.stdout.removesuffix(b"\n"))).resolve() == directory
 
 
 def flatten_profile(table, fields, prefix=""):
@@ -82,11 +106,10 @@ def validate_choices(profile, field, allowed):
         seen.add(choice)
 
 
-def validate_branch(field, branch):
-    result = subprocess.run(
-        ["git", "check-ref-format", f"refs/heads/{branch}"], check=False
-    )
-    if result.returncode or branch.startswith("-"):
+def validate_branch(project, field, branch):
+    result = git_read(project, "check-ref-format", "--branch", branch)
+    # --branch can expand previous-checkout shorthand. The profile is literal.
+    if result.returncode or result.stdout != os.fsencode(branch + "\n"):
         raise ValueError(f"{field}: invalid Git branch name {branch!r}")
 
 
@@ -94,12 +117,27 @@ def validate_reference(project, field, value):
     path = Path(value)
     if not value or path.is_absolute() or ".." in path.parts:
         raise ValueError(f"{field}: expected a relative file path without parent traversal")
+    if any(part.casefold() == ".git" for part in path.parts):
+        raise ValueError(f"{field}: Git metadata cannot be used as a project reference")
     try:
         resolved = (project / path).resolve(strict=True)
     except (OSError, RuntimeError) as error:
         raise ValueError(f"{field}: cannot resolve {value!r} in the project checkout") from error
     if not resolved.is_relative_to(project) or not resolved.is_file():
         raise ValueError(f"{field}: {value!r} must resolve to a file inside the project checkout")
+    relative = resolved.relative_to(project)
+    if any(part.casefold() == ".git" for part in relative.parts):
+        raise ValueError(f"{field}: Git metadata cannot be used as a project reference")
+
+    # A tracked symlink can also depend on an untracked file.
+    names = sorted({path.as_posix(), relative.as_posix()})
+    tracked = git_read(project, "ls-files", "--cached", "-z", "--", *names)
+    if tracked.returncode:
+        raise ValueError(f"{field}: could not check Git tracking for {value!r}")
+    tracked_paths = set(tracked.stdout.split(b"\0"))
+    for name in names:
+        if os.fsencode(name) not in tracked_paths:
+            print(f"Untracked: {field}: {name!r}", file=sys.stderr)
 
 
 def load_profile(path, project):
@@ -117,9 +155,9 @@ def load_profile(path, project):
         part in (".", "..") for part in slug.split("/")
     ):
         raise ValueError("repository.slug: expected a GitHub owner/repo slug")
-    validate_branch("repository.base_branch", profile["repository.base_branch"])
+    validate_branch(project, "repository.base_branch", profile["repository.base_branch"])
     prefix = profile.setdefault("repository.branch_prefix", "issue-")
-    validate_branch("repository.branch_prefix", f"{prefix}42-example")
+    validate_branch(project, "repository.branch_prefix", f"{prefix}42-example")
 
     if profile.setdefault("github.claims", "none") not in ("none", "assignment"):
         raise ValueError("github.claims: expected 'none' or 'assignment'")
@@ -203,10 +241,19 @@ def project_conflict(project, destination):
     return None
 
 
+def warn_if_kit_modified():
+    if is_worktree_root(KIT):
+        status = git_read(KIT, "status", "--porcelain=v1", "--untracked-files=all", "--",
+                          "templates", "tools/preview_scaffold.py")
+        if status.returncode or status.stdout:
+            print("Warning: kit templates or helper may differ from the checked-out revision; "
+                  "use a clean kit checkout for a pinned preview.", file=sys.stderr)
+
+
 def preview(profile_path, project_path, output_path):
     project = project_path.resolve(strict=True)
-    if not project.is_dir():
-        raise ValueError("--project must point to the checkout directory")
+    if not project.is_dir() or not is_worktree_root(project):
+        raise ValueError("--project must point to the root of a Git worktree")
     output = output_path.parent.resolve(strict=True) / output_path.name
     if output.is_relative_to(project):
         raise ValueError("--output must be outside the project checkout")
@@ -214,9 +261,11 @@ def preview(profile_path, project_path, output_path):
         raise ValueError(f"--output already exists: {output}")
 
     profile = load_profile(profile_path, project)
+    warn_if_kit_modified()
     values = substitutions(profile)
     contents = {}
     missing = defaultdict(list)
+    conflict_count = 0
     for workflow in profile["workflows"]:
         omitted = set()
         for template, destination in DESTINATIONS.items():
@@ -225,6 +274,7 @@ def preview(profile_path, project_path, output_path):
             contents[relative] = render_template(source, values, omitted)
             conflict = project_conflict(project, relative)
             if conflict:
+                conflict_count += 1
                 print(f"Conflict: {relative}: {conflict}", file=sys.stderr)
         for field in sorted(omitted):
             if field.startswith(("hooks.", "github.labels.")):
@@ -239,6 +289,10 @@ def preview(profile_path, project_path, output_path):
     for field, workflows in sorted(missing.items()):
         print(f"Unconfigured: {field} ({', '.join(workflows)})", file=sys.stderr)
     print(f"Previewed {len(contents)} files for {', '.join(profile['workflows'])} in {output}")
+    if conflict_count:
+        print(f"Preview has {conflict_count} destination conflict(s) to review.", file=sys.stderr)
+        return CONFLICT_EXIT_STATUS
+    return 0
 
 
 def main():
@@ -248,10 +302,10 @@ def main():
     parser.add_argument("--output", required=True, type=Path, help="new directory outside the project")
     args = parser.parse_args()
     try:
-        preview(args.profile, args.project, args.output)
-    except (OSError, RuntimeError, ValueError) as error:
+        return preview(args.profile, args.project, args.output)
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Preview failed: {error}\n")
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

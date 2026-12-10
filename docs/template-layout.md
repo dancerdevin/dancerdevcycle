@@ -84,22 +84,15 @@ to GitHub and hook execution. If the route cannot carry the handoff or answer, u
    and use its version 1 profile. To preview in a different checkout instead,
    prepare a profile that selects `shape-issue` and resolve any declared project
    guidance path in that checkout. A local preview can use a fictional repository.
-2. Copy the three source files to their output paths in the disposable checkout,
-   creating parent directories as needed. Substitute the tokens using the mapping
-   above. Keep each entry's Markdown link relative to its own file.
-3. Review the result. Check that both `SKILL.md` files have valid YAML frontmatter
-   with `name: shape-issue` and a discovery description, and that their links
-   resolve to the same shared file. Check that any named project guidance resolves
-   inside the checkout and that every token is filled or omitted as appropriate.
-   Review the files from the consuming checkout alone to check for references to
-   the kit or other local files it does not own.
-4. Walk through an existing issue, a raw request, and a pending decision using the
+2. Run the [guided preview command](guided-setup.md#preview-and-review) with that
+   checkout and profile. Review the three proposed files in the preview directory.
+   Check that both `SKILL.md` files have valid YAML frontmatter with `name: shape-issue`
+   and a discovery description, and that their links resolve to the same shared file.
+   Check that any named guidance is available in the checkout and that the proposed
+   files can work there without the kit.
+3. Walk through an existing issue, a raw request, and a pending decision using the
    rendered instructions. Check the draft-first flow, publication preview and
    readback, and the dated `<!-- shape-issue -->` comment that
    [Issue Preflight consumes](issue-to-design.md#issue-preflight). Trace the
    expected actions and evidence locally for each case. Live discovery and
    behavior in both harnesses are covered by [Phase 4](https://github.com/dancerdevin/dancerdevcycle/issues/5).
-
-For a project port, review the output against any existing files at those paths
-before copying it into the project. Commit the accepted files with the project's
-ordinary Git review process.

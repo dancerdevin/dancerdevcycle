@@ -119,9 +119,10 @@ verification stays with hosted CI or an explicit operator action.
 ## Review the profile during setup
 
 Check the TOML and supported format version, then report invalid or unknown keys by dotted
-field name. Verify declared guidance and hook references against the consuming checkout.
+field name. Verify declared guidance and hook references from the consuming Git worktree root.
 Paths are nonempty relative file paths inside that checkout. Reject absolute paths, parent
-traversal, and paths that resolve outside it. Treat spaces as part of a path. For example,
+traversal, references to `.git` metadata, and paths that resolve outside the checkout. Warn
+when a referenced file is untracked. Treat spaces as part of a path. For example,
 resolve `docs/Focused checks.md` under a clone at `/tmp/Tool Library/lending-catalog` and
 pass the resolved path as one argument when a tool needs it. Validate references without
 running hooks. Verify project binding, relevant remote labels, and applicable capabilities

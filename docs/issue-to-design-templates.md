@@ -12,11 +12,6 @@ consuming repository supplies any guidance and procedures referenced by the prof
 | Issue Pipeline | [`issue-pipeline`](../templates/issue-pipeline/) | `$issue-pipeline` | `/issue-pipeline` |
 | Design Pass | [`design-pass`](../templates/design-pass/) | `$design-pass` | `/design-pass` |
 
-Copy `templates/<id>/workflow.md.tmpl` to `docs/workflows/<id>.md`.
-Copy `templates/<id>/codex/SKILL.md.tmpl` to `.agents/skills/<id>/SKILL.md`
-and `templates/<id>/claude-code/SKILL.md.tmpl` to `.claude/skills/<id>/SKILL.md`.
-Preserve each entry's relative link to the shared file.
-
 ## Apply the profile
 
 Use the [shared profile mapping](template-layout.md#apply-the-profile) and
@@ -35,15 +30,16 @@ Use the [minimal preview](../examples/issue-to-design/minimal.toml) and
 [configured preview](../examples/issue-to-design/configured.toml) in separate
 disposable checkouts. Both select all four workflows. For the configured preview,
 create an inert text file at each listed guidance and hook path inside the checkout.
-The names, labels and procedures are fictional substitution inputs. Render and
-inspect the files locally. For absent-workflow cases, also render with one of
-`issue-preflight`, `issue-pipeline` or `design-pass` selected alone in the minimal
-preview.
+The names, labels and procedures are fictional substitution inputs. Run the
+[guided preview command](guided-setup.md#preview-and-review) for each checkout and
+profile. Read the proposed files in the preview directory. For absent-workflow cases,
+also preview with one of `issue-preflight`, `issue-pipeline` or `design-pass` selected
+alone in the minimal profile.
 
-Check that each entry's discovery name matches its directory and its link resolves
-to the shared workflow from a standalone consuming checkout. Check substitutions,
-removed optional lines, paths with spaces, and mode order for both harnesses. Compare
-the installed instructions to the [lifecycle](issue-to-design.md),
+Check that each entry's discovery name matches its directory and its link reaches the
+shared workflow in the preview. Check substitutions, removed optional lines, paths
+with spaces, and mode order for both harnesses. Compare the proposed instructions to
+the [lifecycle](issue-to-design.md),
 [Git source](git-source.md), [GitHub operations](github-operations.md),
 [verification](verification.md), and [capture](design-pass-capture.md) contracts.
 

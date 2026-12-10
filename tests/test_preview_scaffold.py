@@ -1,3 +1,6 @@
+import re
+import runpy
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -25,9 +28,9 @@ class PreviewScaffoldTest(unittest.TestCase):
         )
         self.profile = self.project / "project-profile.toml"
 
-    def preview(self, output, profile=None):
+    def preview(self, output, profile=None, project=None, kit=KIT):
         return subprocess.run(
-            [sys.executable, KIT / "tools/preview_scaffold.py", "--project", self.project,
+            [sys.executable, kit / "tools/preview_scaffold.py", "--project", project or self.project,
              "--profile", profile or self.profile, "--output", output],
             text=True, capture_output=True, cwd=self.scratch,
         )
@@ -36,7 +39,8 @@ class PreviewScaffoldTest(unittest.TestCase):
         minimal = self.scratch / "Minimal preview"
         result = self.preview(minimal)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stderr, "")
+        for prefix in ("Unconfigured:", "Untracked:", "Conflict:"):
+            self.assertNotIn(prefix, result.stderr)
         workflow = Path("docs/workflows/shape-issue.md")
         self.assertIn("- Project guidance **`AGENTS.md`**", (minimal / workflow).read_text())
         self.assertEqual(len(list(minimal.rglob("*.md"))), 3)
@@ -49,8 +53,13 @@ class PreviewScaffoldTest(unittest.TestCase):
         for output in (full, repeat):
             result = self.preview(output, all_profile)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn("Unconfigured: hooks.browser (design-pass)", result.stderr)
-            self.assertNotIn("Unconfigured: hooks.focused", result.stderr)
+            notices = [line.split()[1] for line in result.stderr.splitlines()
+                       if line.startswith("Unconfigured: ")]
+            self.assertCountEqual(notices, (
+                "github.labels.bug", "github.labels.chore", "github.labels.deferred",
+                "github.labels.sweep_complete", "hooks.browser", "hooks.database",
+                "hooks.hosted", "hooks.manual",
+            ))
 
         self.assertEqual(len(list(full.rglob("*.md"))), 21)
         subprocess.run(["git", "diff", "--no-index", "--", full, repeat], check=True)
@@ -107,19 +116,84 @@ class PreviewScaffoldTest(unittest.TestCase):
             ('"shape-issue"', '"shape-issue", "shape-issue"', "workflows: duplicate value"),
             ('"shape-issue"', '"shape-issues"', "workflows: unsupported value"),
             ('base_branch = "main"', 'base_branch = "bad branch"', "repository.base_branch:"),
+            ('base_branch = "main"', 'base_branch = "HEAD"', "repository.base_branch:"),
+            ('base_branch = "main"', 'base_branch = "@{-1}"', "repository.base_branch:"),
             ("focused =", "focus =", "hooks.focus: unknown profile field"),
             ('"docs/Focused checks.md"', '"absent.md"', "hooks.focused: cannot resolve"),
             ('"docs/Focused checks.md"', '"../outside.md"', "hooks.focused: expected a relative"),
             ('"docs/Focused checks.md"', '"escaped.md"', "hooks.focused: 'escaped.md' must resolve"),
         )
-        for old, new, diagnostic in cases:
+        for index, (old, new, diagnostic) in enumerate(cases):
             with self.subTest(new=new):
-                output = self.scratch / "invalid"
+                output = self.scratch / f"invalid-{index}"
                 profile.write_text(original.replace(old, new))
                 result = self.preview(output, profile)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(diagnostic, result.stderr)
                 self.assertFalse(output.exists())
+
+    def test_project_must_be_the_root_of_a_git_worktree(self):
+        profile = self.scratch / "no-references.toml"
+        profile.write_text(self.profile.read_text().split("[guidance]")[0])
+        plain = self.scratch / "not a checkout"
+        plain.mkdir()
+        for project in (plain, self.project / "docs"):
+            with self.subTest(project=project):
+                output = self.scratch / f"invalid-{project.name}"
+                result = self.preview(output, profile, project)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("--project must point to the root of a Git worktree", result.stderr)
+                self.assertFalse(output.exists())
+
+    def test_git_metadata_is_rejected_as_a_reference(self):
+        profile = self.scratch / "metadata.toml"
+        (self.project / "config-link").symlink_to(".git/config")
+        for path in (".git/config", "config-link"):
+            with self.subTest(path=path):
+                output = self.scratch / f"metadata-{path.replace('/', '-')}"
+                profile.write_text(self.profile.read_text().replace('"AGENTS.md"', f'"{path}"'))
+                result = self.preview(output, profile)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("guidance.project: Git metadata", result.stderr)
+                self.assertFalse(output.exists())
+
+    def test_untracked_reference_is_reported_without_blocking_preview(self):
+        profile = self.scratch / "new-guidance.toml"
+        draft = self.project / "New [project] guidance.md"
+        draft.touch()
+        profile.write_text(self.profile.read_text().replace("AGENTS.md", draft.name))
+
+        result = self.preview(self.scratch / "untracked", profile)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"Untracked: guidance.project: {draft.name!r}", result.stderr)
+        subprocess.run(["git", "-C", self.project, "add", "--", draft.name], check=True)
+        result = self.preview(self.scratch / "tracked", profile)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("Untracked: guidance.project:", result.stderr)
+
+    def test_modified_kit_source_warns_about_revision(self):
+        kit = self.scratch / "kit"
+        shutil.copytree(KIT / "templates", kit / "templates")
+        (kit / "tools").mkdir()
+        shutil.copyfile(KIT / "tools/preview_scaffold.py", kit / "tools/preview_scaffold.py")
+        subprocess.run(["git", "init", "--quiet", "--template=", kit], check=True)
+        subprocess.run(["git", "-C", kit, "add", "--", "templates", "tools"], check=True)
+        subprocess.run(
+            ["git", "-C", kit, "-c", "user.name=Scaffold Test", "-c", "user.email=test@example.invalid",
+             "commit", "--quiet", "--no-gpg-sign", "-m", "Pin scaffold sources"], check=True,
+        )
+        warning = "kit templates or helper may differ from the checked-out revision"
+        result = self.preview(self.scratch / "clean kit", kit=kit)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn(warning, result.stderr)
+
+        source = kit / "templates/shape-issue/workflow.md.tmpl"
+        with source.open("a") as template:
+            template.write("\nLocal draft.\n")
+        result = self.preview(self.scratch / "dirty kit", kit=kit)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(warning, result.stderr)
 
     def test_conflicts_are_reported_and_project_files_are_preserved(self):
         existing = self.project / "docs/workflows/shape-issue.md"
@@ -133,7 +207,7 @@ class PreviewScaffoldTest(unittest.TestCase):
 
         result = self.preview(output)
 
-        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.returncode, 3, result.stderr)
         for path in ("docs/workflows/shape-issue.md", ".agents/skills/shape-issue/SKILL.md",
                      ".claude/skills/shape-issue/SKILL.md"):
             self.assertIn(f"Conflict: {path}:", result.stderr)
@@ -155,6 +229,21 @@ class PreviewScaffoldTest(unittest.TestCase):
                 self.assertIn(diagnostic, result.stderr)
         self.assertFalse((self.project / "preview").exists())
         self.assertEqual(list(existing.iterdir()), [])
+
+
+class TemplateMappingTest(unittest.TestCase):
+    def test_documented_optional_lines_match_the_helper(self):
+        documented = {}
+        for name in ("template-layout", "issue-to-design-templates", "maintenance-template-setup"):
+            doc = (KIT / f"docs/{name}.md").read_text()
+            rows = re.findall(
+                r"^\| `\{\{([A-Z_]+_LINE)\}\}` \| `([^`]+)`, labeled \*\*(.+)\*\* \|$", doc, re.M
+            )
+            for token, field, label in rows:
+                self.assertNotIn(token, documented)
+                documented[token] = field, label
+        helper = runpy.run_path(str(KIT / "tools/preview_scaffold.py"))
+        self.assertEqual(documented, helper["OPTIONAL_LINES"])
 
 
 if __name__ == "__main__":

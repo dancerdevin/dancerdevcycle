@@ -3,8 +3,8 @@
 ## Choose workflows and prepare the profile
 
 1. Check out the kit revision you want to use. For repeatable previews, use an exact
-   commit and keep the kit's templates and helper at that revision. `git rev-parse HEAD`
-   in the kit checkout prints the commit.
+   commit in a clean kit checkout. `git rev-parse HEAD` prints the commit. The helper
+   warns when its source or the templates differ from the checked-out revision.
 2. Start with the [Tool Library profile](../examples/tool-library/project-profile.toml)
    and edit it for your project. Use the [version 1 profile reference](project-profile.md)
    to choose the workflows and provide the repository slug and base branch. Any
@@ -23,8 +23,9 @@
 
 Omit capabilities the project does not supply. The preview lists unconfigured hooks
 and GitHub label mappings used by selected workflows. It validates declared guidance
-and hook paths, including paths with spaces. It performs no GitHub calls, harness
-invocations, or hook execution. For example, Design Pass can be selected without a
+and hook paths, including paths with spaces, and warns when a reference is untracked.
+References to `.git` metadata are invalid. The helper performs no GitHub calls,
+harness invocations, or hook execution. For example, Design Pass can be selected without a
 browser procedure, and will report unavailable capture when run. Missing required
 verification stays unverified. A missing database hook is normal for a project
 without a test database. See the [optional capability rules](project-profile.md#project-owned-hooks-and-optional-capabilities).
@@ -44,8 +45,9 @@ python3 tools/preview_scaffold.py --project "$project" --profile "$profile" --ou
 
 Invalid profile values, unknown keys, and unresolved references stop rendering.
 Existing destinations and obstructing parent paths are reported as conflicts while
-the preview is written separately. If an I/O error interrupts creation, use a
-fresh output directory for the next attempt.
+the preview is written separately. Exit status `3` means the preview is available
+and has conflicts to reconcile. If an I/O error interrupts creation, use a fresh
+output directory for the next attempt.
 
 The preview mirrors the consuming checkout's paths.
 
@@ -69,7 +71,12 @@ git diff --no-index -- "$project/$path" "$preview/$path"  # existing regular fil
 Check that each skill's `name:` matches its workflow ID and that both relative links
 reach the shared file. Review the repository, roles, modes, project guidance, and
 configured hooks in the rendered instructions. Use the applicable [template mappings](template-layout.md#apply-the-profile)
-when reviewing substitutions.
+when reviewing substitutions. Use the relevant checklists to trace the expected
+behavior through those instructions.
+
+- [Shape Issue pilot](template-layout.md#render-and-review-the-pilot)
+- [Issue-to-design workflows](issue-to-design-templates.md#review-the-installed-files)
+- [Maintenance workflows](maintenance-template-setup.md#review-the-rendered-files)
 
 After review, copy the approved files into the consuming project and reconcile any
 existing files by hand. Resolve reported symlinks and parent-path obstructions before
@@ -114,10 +121,12 @@ git diff --no-index -- "$preview" "$scratch/repeat"
 git -C "$project" status --short
 ```
 
-Expect 21 files per preview, a notice for the unconfigured `hooks.browser` used by
-Design Pass, no differences between previews, and a clean fixture status. With this
-fresh fixture and a conflict-free preview, you can also review the entire scaffold
-as one Git diff in the disposable checkout.
+Expect 21 files per preview, no differences between previews, and a clean fixture
+status. Each full preview reports eight `Unconfigured` notices. The fixture omits
+the hosted, manual, database, and browser hooks and the four GitHub label mappings
+(`bug`, `chore`, `deferred`, and `sweep_complete`). Its focused-check hook is configured.
+With this fresh fixture and a conflict-free preview, you can also review the entire
+scaffold as one Git diff in the disposable checkout.
 
 ```sh
 cp -R "$preview/." "$project/"
