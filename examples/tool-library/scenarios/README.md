@@ -2,7 +2,8 @@
 
 Use [fictional issue 41](issue-41.md) and its approved decision for an
 issue-to-design handoff. Use the following snapshot for maintenance practice.
-The PR numbers refer to this fictional repository.
+The issue and PR numbers identify records in this fixture. Other kit examples
+use their own fictional histories.
 
 | PR | State | Title | Target | Local head |
 | --- | --- | --- | --- | --- |
@@ -15,7 +16,4 @@ Both open PRs branch from the seeded `main` tip, and both change
 order 42, 43. Each records one checkout and leaves the other tools alone.
 
 For a merged-change audit, the seeded `main` tip is the merge for PR 40.
-Compare its first parent with the merge result. PR 40 says the safety glasses
-were inspected, but the fictional desk note says the inspection is still
-pending. The contributor guidance establishes when a tool may leave
-`repair`. The catalog check covers file integrity and accepts both statuses.
+Its first parent is the pre-merge base.

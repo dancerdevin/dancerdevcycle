@@ -13,9 +13,11 @@ case "$1" in
 esac
 
 mkdir -- "$destination"
-cp -R "$fixture_source/AGENTS.md" "$fixture_source/project-profile.toml" \
-    "$fixture_source/checks" "$fixture_source/data" "$fixture_source/docs" \
-    "$fixture_source/scenarios" "$destination/"
+trap 'printf "Fixture setup failed. Partial checkout left at %s\n" "$destination" >&2' 0
+cp -R "$fixture_source/.gitattributes" "$fixture_source/AGENTS.md" \
+    "$fixture_source/project-profile.toml" "$fixture_source/checks" \
+    "$fixture_source/data" "$fixture_source/docs" "$fixture_source/scenarios" \
+    "$destination/"
 cd -- "$destination"
 
 # Detach from any Git environment inherited from the calling checkout.
@@ -30,7 +32,7 @@ export GIT_AUTHOR_DATE='2026-01-05T12:00:00Z'
 export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
 
 git init --template= --object-format=sha1 --initial-branch=main --quiet
-git add -- AGENTS.md project-profile.toml checks data docs scenarios
+git add -- .gitattributes AGENTS.md project-profile.toml checks data docs scenarios
 git commit --quiet -m 'Seed fictional tool library'
 
 git switch --quiet -c fixture/pr-40
@@ -48,4 +50,5 @@ git apply --index "$fixture_source/history/pr-43.patch"
 git commit --quiet -m 'Record the step ladder loan'
 git switch --quiet main
 
+trap - 0
 printf 'Tool Library fixture created at %s\n' "$destination"

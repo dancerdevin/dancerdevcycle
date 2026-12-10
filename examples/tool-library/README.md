@@ -2,7 +2,7 @@
 
 Create a local Git checkout of a fictional lending catalog to try the
 [Shape Issue pilot](../../docs/template-layout.md) in a clean project. The
-fixture needs Git 2.29 or newer, a shell, and standard utilities. Setup uses
+fixture needs Git 2.32 or newer, a shell, and standard utilities. Setup uses
 local sample data and creates no Git remote. The profile's
 `example-tool-library/lending-catalog` slug is fictional and is suitable for
 previewing the scaffold.
@@ -21,7 +21,8 @@ sh examples/tool-library/create-fixture.sh "$fixture"
 The script leaves a clean `main` checkout and the local scenario branches.
 To start over, repeat these commands with a new scratch directory. The script
 refuses an existing destination, so an earlier checkout can keep its changes
-and verification evidence.
+and verification evidence. If setup fails after creating the directory, the
+script reports the path to the partial checkout.
 
 ## Check the fixture and preview the pilot
 
@@ -39,11 +40,25 @@ explains how to select and run checks for a specific Git revision.
 Use the [pilot rendering steps](../../docs/template-layout.md#render-and-review-the-pilot)
 with the generated checkout's `project-profile.toml`. Review the rendered
 Codex and Claude Code entries from that checkout and follow their relative
-links to the shared instructions. Use [fictional issue 41](scenarios/issue-41.md)
+links to the shared instructions. To preview a named coordinator and a mode
+list, append the [harness settings example](../../docs/project-profile.md#example-harness-settings)
+to the profile in a second scratch checkout and render again.
+
+Use [fictional issue 41](scenarios/issue-41.md)
 for its approved shaping handoff and the [scenario table](scenarios/README.md)
 for open, overlapping, and merged PR inputs. These records stand in for GitHub
 metadata during local review. Live harness and GitHub exercises are covered by
 [Phase 4](https://github.com/dancerdevin/dancerdevcycle/issues/5).
+
+## Expected merged-change audit finding
+
+For a blind exercise, give the reviewer the generated fixture checkout.
+
+PR 40 changes the safety glasses from `repair` to `available`. The inspection
+record is still pending at both the pre-merge base and the merge result.
+The change breaks the rule in the project guidance and could lead a volunteer
+to lend the glasses before inspection. The catalog check accepts both status
+values because it checks file integrity.
 
 ## Extend the fixture for Phase 4
 
