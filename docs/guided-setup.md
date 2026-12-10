@@ -82,7 +82,8 @@ After review, copy the approved files into the consuming project and reconcile a
 existing files by hand. Resolve reported symlinks and parent-path obstructions before
 copying. Leave project-owned customizations in place unless the review approves a
 change. Stage the accepted files and profile in the consuming repository and review
-`git diff --cached` before committing.
+`git diff --cached` before committing. Include the [scaffold provenance record](scaffold-upgrades.md#record-the-approved-baseline)
+in the same reviewed change so a fresh clone can reproduce the rendered baseline.
 
 ## Try both selections on the disposable fixture
 
