@@ -23,14 +23,20 @@ checkout. A configured label must exist before the operation that relies on it.
 An advisory review authorizes read-only assessment and its report. A local-only
 repair request can prepare and verify prescribed fixes locally within its scope.
 A write-enabled review authorizes scoped review comments and deduplicated
-follow-ups for confirmed findings. Use exact issue evidence when checking coverage. Require a complete
-deduplication read before concluding that no covering issue exists. Perform only
-prescribed repairs authorized for this run. A repair push requires an eligible
+follow-ups for confirmed findings. Verify issue coverage from the underlying
+evidence and require a complete deduplication read before concluding that no
+covering issue exists. A new filing
+can use the configured bug label for a confirmed defect or chore label for
+maintenance work when that exact label is included in the authorized filing.
+
+Perform only prescribed repairs authorized for this run. A repair push requires an eligible
 same-repository branch owned by the authenticated user, explicitly named by the user
 for repair in this run, or covered by verified author opt-in. Use the project's
-guidance to verify an opt-in. Treat a branch without verified repair authority as
-review-only. Review-only PRs still participate in review and integration when their
-sources can be verified.
+guidance for where to find author opt-in. Verify the record's author against the PR
+author, its scope against the exact repository, branch and prescribed repair,
+and that the approval still applies to the head being repaired. Treat a branch
+without verified repair authority as review-only. Review-only PRs still participate
+in review and integration when their sources can be verified.
 
 ## Select and review the cluster
 
@@ -63,13 +69,15 @@ A setup error leaves that proof unverified.
 In a write-enabled run, push a repair only after independent acceptance and
 required local verification. Before a normal push, recheck authority for the
 exact eligible head, the actor on the push transport, the destination and full
-ref, and the expected old remote tip. Read back the full remote ref. After a
-confirmed push, refresh the complete selection and independently re-review and
-recheck the actual remote heads. Reassess the affected source if refs move.
+ref, and the expected old remote tip. Use the applicable old-tip update guard
+and require a fast-forward push. If the expected tip changed before dispatch,
+reassess repair authority, opt-in scope, and verification on the new source.
+Read back the full remote ref after dispatch. After a confirmed push, refresh the
+complete selection and independently re-review and recheck the actual remote heads. Reassess the affected source if refs move.
 
-Compose the exact ordered cluster heads on the pinned base in a detached, owned
-worktree. Record the order, pre-merge source and result for each head, and the final
-integration commit and tree. Use ordinary non-fast-forward merges for new
+Compose the exact cluster heads in ascending PR-number order on the pinned base
+in a detached, owned worktree. Record the order, pre-merge source and result for
+each head, and the final integration commit and tree. Use ordinary non-fast-forward merges for new
 contributions with recorded resolution reuse and autostash disabled. Record
 already-included heads and stop on conflicts. Run the project-selected focused
 checks and required guards on the exact union. Record selected scope,

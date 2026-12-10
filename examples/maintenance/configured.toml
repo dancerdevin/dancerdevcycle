@@ -1,0 +1,43 @@
+# Fictional settings for a local render preview.
+version = 1
+workflows = ["bugs-and-chores", "cluster-review-and-fix", "surface-bugs"]
+
+[repository]
+slug = "example-tool-library/lending-catalog"
+base_branch = "release/current"
+branch_prefix = "work/issue-"
+
+[github]
+claims = "assignment"
+
+[github.labels]
+bug = "kind: bug"
+chore = "kind: maintenance"
+deferred = "triage: parked"
+sweep_complete = "audit: complete"
+
+[guidance]
+project = "docs/Project rules.md"
+testing = "docs/Test policy.md"
+
+[hooks]
+focused = "docs/Focused checks.md"
+hosted = "docs/Hosted checks.md"
+manual = "docs/Manual checks.md"
+database = "docs/Database lifecycle.md"
+
+[harnesses.codex]
+modes = ["background-handoff", "interactive"]
+
+[harnesses.codex.roles]
+coordinator = "codex-maintainer"
+implementer = "codex-fixer"
+reviewer = "codex-auditor"
+
+[harnesses.claude_code]
+modes = ["interactive", "background-handoff"]
+
+[harnesses.claude_code.roles]
+coordinator = "claude-maintainer"
+implementer = "claude-fixer"
+reviewer = "claude-auditor"

@@ -11,6 +11,7 @@ Audit merged PRs, verify regression findings, and account for shared audit cover
 {{BUG_LABEL_LINE}}
 {{SWEEP_COMPLETE_LABEL_LINE}}
 {{FOCUSED_HOOK_LINE}}
+{{HOSTED_HOOK_LINE}}
 {{MANUAL_HOOK_LINE}}
 {{DATABASE_HOOK_LINE}}
 
@@ -34,10 +35,15 @@ focused reproduction. Refresh relevant source before relying on a current
 assessment and keep earlier results tied to the baseline that produced them.
 
 Read existing audit receipts and the configured completion label for each PR.
-Verify the receipt's version, exact merge, accepted publisher under project
-guidance, and linked audit evidence. A valid receipt and observed label establish
-shared completion together. Keep coverage pending when either is absent or
-ambiguous, including when the publisher cannot be verified.
+The verified GitHub account used by the current run is an accepted publisher of
+its own prior receipts. Versioned project guidance at the pinned baseline can name
+additional accepted publishers by exact GitHub login. Verify the publisher from
+the comment's GitHub author metadata. Check the versioned marker, PR and exact
+merge, audited baseline, completed review and synthesis evidence, and verified
+finding dispositions. A valid receipt and observed label establish shared
+completion together. Use that evidence to distinguish already-swept PRs when
+selecting unswept work. Keep shared completion pending if the receipt, publisher,
+supporting evidence, or label is missing or ambiguous.
 
 ## Trace findings and verify issue coverage
 
@@ -47,7 +53,9 @@ source, metadata, or a reproduction is unavailable, retain the verified evidence
 and leave the dependent judgment open. Use focused project checks or other
 evidence when they can confirm suspected defects. Record scope, actual source,
 result, and any missing evidence. A failed selector leaves applicable evidence
-unverified. Use broader checks through the project's CI or named manual checks.
+unverified. Use broader checks through the project's CI or named manual checks. When using
+hosted evidence, follow the configured hosted procedure and record the check,
+attempt, and tested revision. Use results only for the source they verify.
 Keep plausible concerns distinct from confirmed findings and combine observations
 of the same cause. Record which PRs each confirmed finding applies to. If a local
 check uses an owned worktree or isolated database, record attempt and resource
@@ -59,7 +67,8 @@ the underlying cause. A verified match can establish coverage even with a partia
 inventory. Require a complete read of the relevant issue inventory, including
 closed issues, before concluding that no match exists. If finding writes are
 authorized, add useful evidence to a verified covering issue or file a new issue
-after verified absence. Read back each exact effect. Keep deferred filings, unknown
+after verified absence. Use the configured bug label on a new issue when the
+authorized filing includes that exact label. Read back each exact effect. Keep deferred filings, unknown
 writes, and unknown coverage visible.
 
 ## Publish shared completion

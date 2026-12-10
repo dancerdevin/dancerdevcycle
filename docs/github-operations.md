@@ -110,10 +110,14 @@ On readback, verify the comment's target, author, marker, run ID, exact source, 
 body. Once it is confirmed, record the comment ID and handle the label as a distinct write.
 A valid receipt and the configured label together establish shared completion for the merged PR.
 When reading shared completion from another run, verify the receipt against the PR's merge
-commit, the project's accepted publishers, and the linked evidence. A missing or ambiguous
-receipt, missing label, or unsettled disposition leaves completion pending. Keep the audit and
-each publication result visible so a confirmed receipt can be reused when only its label still
-needs reconciliation.
+commit, the accepted publisher, and the linked evidence. The current verified GitHub actor
+can recognize its own earlier receipts. A project can list additional accepted accounts by
+exact GitHub login under a `Surface Bugs receipt publishers` heading in its versioned project
+guidance at the pinned baseline. Compare the comment's GitHub author metadata to that policy.
+Publisher recognition covers receipt reads. Publishing still requires separate authority for
+the selected cohort. A missing or ambiguous receipt, missing label, or unsettled disposition
+leaves completion pending. Keep the audit and each publication result visible so a confirmed
+receipt can be reused when only its label still needs reconciliation.
 
 ## Continue from a second clone
 

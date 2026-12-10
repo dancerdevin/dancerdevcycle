@@ -13,7 +13,9 @@ Use the [maintenance template setup guide](maintenance-template-setup.md) to ren
 ## Bugs and Chores
 
 **Select a batch.** Start from a verified default-branch revision and the project's issue
-inventory, or a set of issues named by the user. Confirm that each issue is open, its premise
+inventory, or a set of issues named by the user. Use configured bug and chore labels to
+identify candidates, use verified eligibility evidence for unmapped categories, and exclude
+the configured deferred label. Confirm that each issue is open, its premise
 holds, its decisions are settled, and its prerequisites are present at the chosen base. Check
 labels, assignments, active branches, and linked PRs for deferrals and existing work. Treat
 another contributor's claim as a blocker. Compare proposed changes by file and behavior, and
@@ -21,8 +23,8 @@ size the batch to leave time for independent review and verification. Bundle ove
 only when it can be reviewed and shipped as one bounded change. Otherwise defer the affected
 issues and explain why. For a selection-only request, return the proposed batch and reasons.
 
-**Claim and review each unit.** Independently review every plan against the issue, selected
-base, and batch scope. Where the run authorizes claims, assign each
+**Claim and review each unit.** The coordinator drafts a plan for each implementation unit.
+Independently review every plan against the issue, selected base, and batch scope. Where the run authorizes claims, assign each
 eligible issue and confirm the assignment before creating isolated worktrees. Under
 local-only authority, verify eligibility and report
 assignment as skipped. Implement the reviewed plans and independently review the exact
@@ -32,7 +34,8 @@ source. If a unit grows, conflicts with another unit, or exposes an unresolved d
 preserve the work and defer that unit.
 
 **Verify the batch and follow CI.** Compose one integration union from the selected base and
-the ordered, exact reviewed branch heads. Recompute the applicable focused check scope for
+the exact reviewed branch heads in ascending issue-number order. Use the lowest issue
+number for a bundled unit. Recompute the applicable focused check scope for
 the union and verify cleanup of the owned integration checkout. A conflict, failed required
 check, or unresolved cleanup blocks the affected publication. When the remaining units can
 proceed independently, verify their new exact roster. Repeat affected review and checks after a
@@ -70,7 +73,8 @@ and regression check to its actual pre-fix and candidate revisions, and obtain a
 review of the resulting changes. Use normal pushes to authorized heads. After a confirmed
 push, refresh the complete selection and independently re-review and recheck the actual
 remote heads. Run the applicable focused integration checks on the union of the exact base
-and cluster heads. If an integration failure implicates an eligible branch, allow one bounded
+and cluster heads in ascending PR-number order. If an integration failure implicates an
+eligible branch, allow one bounded
 repair round and repeat selection and union verification. Keep the cluster blocked if the
 recheck fails or the fix belongs to a review-only branch.
 

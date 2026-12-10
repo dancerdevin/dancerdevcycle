@@ -15,14 +15,15 @@ verification, handoff, and any authorized effects.
 With `default`, use the harness's default agent and model selection for that role.
 Resolve named roles through the project's Codex setup. An unresolved reference
 leaves that role unavailable. Pause if the coordinator is unavailable.
+Report any other unavailable role and pause the work that needs it.
 
 Use separate Codex agent contexts for implementation and independent review when
 delegation is available and authorized. Give the reviewer the exact applicable
 source and evidence. Use a separate review session under the project's procedure
 when available, or report independent review as unavailable.
 
-Use a configured mode the session supports. In `interactive` mode, ask for
-decisions in the current Codex conversation. In a configured `background-handoff`
+Use a configured mode the session supports. When a decision is needed in
+`interactive` mode, ask in the current Codex conversation. In a configured `background-handoff`
 run, return the shared continuation to the Codex launcher. With `codex exec`,
 return it in the result and retain the exact session ID if the launcher uses
 `codex exec resume`. The foreground session or resumed run takes the recorded

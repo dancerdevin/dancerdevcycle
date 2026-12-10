@@ -15,14 +15,15 @@ verification, handoff, and any authorized effects.
 With `default`, use the harness's default agent and model selection for that role.
 Resolve named roles through the project's Claude Code setup. An unresolved reference
 leaves that role unavailable. Pause if the coordinator is unavailable.
+Report any other unavailable role and pause the work that needs it.
 
 Use the project's Claude Code Agent setup for the implementer and independent
 reviewer where available and authorized. Give the reviewer the exact applicable
 source and evidence in a separate context. Use a separate review session under
 the project's procedure when available, or report independent review as unavailable.
 
-Use a configured mode the session supports. In `interactive` mode, ask for
-decisions in the foreground Claude Code conversation. In a configured
+Use a configured mode the session supports. When a decision is needed in
+`interactive` mode, ask in the foreground Claude Code conversation. In a configured
 `background-handoff` run, return the shared continuation in the background agent
 result or the `claude -p` result so the caller can present it to the user. Continue in
 the foreground or use the caller's supported resume route, such as `--resume` with
