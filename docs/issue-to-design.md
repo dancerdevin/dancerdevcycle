@@ -10,6 +10,7 @@ with a verified revision and enough context to identify the user journeys.
 
 The [shared workflow contracts](shared-workflow-contracts.md) cover write authority,
 verification, and recovery across both harnesses.
+Use the [template render guide](issue-to-design-templates.md) to install these workflows.
 
 ## Shape Issue
 
