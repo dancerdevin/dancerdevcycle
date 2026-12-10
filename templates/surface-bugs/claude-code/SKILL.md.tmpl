@@ -1,0 +1,34 @@
+---
+name: surface-bugs
+description: Audit merged pull requests for regressions, verify issue coverage, and publish shared audit receipts when separately authorized.
+---
+
+Read the [project's Surface Bugs instructions](../../../docs/workflows/surface-bugs.md)
+from this skill's repository before acting. Use those instructions for authority,
+verification, and recovery throughout the run.
+
+- Claude Code coordinator **{{CLAUDE_CODE_COORDINATOR}}**
+- Claude Code reviewer **{{CLAUDE_CODE_REVIEWER}}**
+- Supported modes **{{CLAUDE_CODE_MODES}}**
+
+Resolve named roles through the project's Claude Code setup. With `default`, use
+the harness default for that role and preserve independent review where required.
+If a required role is unavailable, report the gap and pause the work that needs it.
+
+Use the project's Claude Code Agent setup for independent review when available
+and authorized. Give the reviewer the exact source and applicable evidence in
+a separate context. Use the project's separate-session review procedure if
+available, or leave the required review unverified.
+
+When a decision is needed in a supported foreground Claude Code session, ask
+through `AskUserQuestion` when available or in the conversation. Record the
+answer before proceeding with the affected work.
+When direct input is unavailable and `background-handoff` is configured, return
+the pending decision, options, verified source, and any owned worktree reference
+in the Claude Code task result for foreground continuation. On resumption, recheck
+source, ownership, and authority. Keep work that depends on the decision paused
+if continuation is unavailable.
+
+Return the audited cohort and baseline, verified issue coverage, and each
+receipt and label outcome.
+Include the evidence and next action for pending or unknown effects.

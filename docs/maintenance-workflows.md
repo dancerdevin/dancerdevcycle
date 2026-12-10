@@ -8,6 +8,8 @@ Keep the scope, decision gates, write authority, and outcome evidence consistent
 Claude Code. The harness controls how it asks questions and resumes work. Merging remains a
 human action. [Shared workflow contracts](shared-workflow-contracts.md)
 
+Use the [maintenance template setup guide](maintenance-template-setup.md) to render these workflows into a project.
+
 ## Bugs and Chores
 
 **Select a batch.** Start from a verified default-branch revision and the project's issue
