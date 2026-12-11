@@ -62,11 +62,21 @@ Recommend one of three dispositions.
 A readiness assessment can be delivered locally. Apply issue edits, new sub-issues,
 relationship changes, or closure only under the approved disposition. Bring conflicting or
 unresolved product decisions back to the user and mark the affected work as blocked.
+Compare the invocation with the latest approved decisions. If it introduces a material
+product choice, ask for explicit confirmation and pause the affected work. For unchanged
+scope, use checks that exercise the approved states. Include an additional boundary case
+when the user requests it or the approved outcome depends on it.
+
+After the user confirms a new choice, record it with its reason in the assessment. When
+another stage or clone needs the shared record, keep dependent work paused until the
+authorized update is verified. The receiver reads the approved record before proceeding.
+An authorized private handoff can carry this evidence when project policy permits it.
 
 Hand off the verified default-branch revision, issue identity, chosen disposition, scoped
 outcomes, dependency order, and relevant decisions and constraints. Include the plan or its
 private reference where useful. Record the decisions and readiness evidence needed by the
-next stage in the project's handoff.
+next stage in the project's handoff. See the [Tool Library scope approval
+exercise](phase-5-preflight-scope.md) for the observed behavior in both harnesses.
 
 ## Issue Pipeline
 
