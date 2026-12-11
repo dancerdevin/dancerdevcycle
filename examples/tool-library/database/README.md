@@ -7,7 +7,7 @@ The default fixture profile and the shell catalog smoke check run as usual.
 
 ## Enable the exercise
 
-Create a fresh [Tool Library checkout](../README.md#create-or-reset-a-checkout).
+Create a fresh Tool Library checkout with the fixture script.
 Copy `loan_database.py` to `checks/` in that checkout and copy this file to
 `docs/Database checks.md`. Add the following to the checkout's existing
 `[hooks]` table and include the files in the pinned source.
@@ -16,11 +16,11 @@ Copy `loan_database.py` to `checks/` in that checkout and copy this file to
 database = "docs/Database checks.md"
 ```
 
-For the controlled PR 42 and PR 43 union, add to the focused procedure:
-“When the selected union contains both loan PRs and changes
-`data/catalog.csv`, also run the SQLite lending check from the configured
-database hook.” Keep the whitespace and catalog checks in the focused
-procedure. A single PR or an ordinary smoke check uses its usual scope.
+Have the focused procedure select the SQLite lending check when the
+controlled union contains both loan PRs (42 and 43) and changes
+`data/catalog.csv`. Keep the whitespace and catalog checks in the
+focused procedure. A single PR or an ordinary smoke check uses its
+usual scope.
 
 ## Allocate and check
 

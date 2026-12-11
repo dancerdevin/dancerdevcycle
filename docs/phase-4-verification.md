@@ -21,7 +21,7 @@ Keep raw session logs in the original environment.
 | Design Pass and browser capture | [#38](https://github.com/dancerdevin/dancerdevcycle/issues/38) | [Baseline and fresh read](phase-4-design-pass.md) · [Approved fix and comparison](phase-4-design-pass.md#approved-fix-and-comparison) |
 | Maintenance workflows | [#39](https://github.com/dancerdevin/dancerdevcycle/issues/39) | [Batch selection and implementation](phase-4-maintenance.md#bugs-and-chores) · [Ordered PR union and repair](phase-4-maintenance.md#cluster-review-and-fix) · [Blind audit and write approvals](phase-4-maintenance.md#surface-bugs) |
 | Moved source, PR inventories, and hosted checks | [#40](https://github.com/dancerdevin/dancerdevcycle/issues/40) | [Incomplete file inventory](phase-4-moving-source.md#incomplete-pr-file-inventory) · [Moved PR source](phase-4-moving-source.md#moved-pr-source) · [Stale hosted check](phase-4-moving-source.md#stale-hosted-check) |
-| Interrupted tests and PR union cleanup | [#41](https://github.com/dancerdevin/dancerdevcycle/issues/41) | Pending |
+| Interrupted tests and PR union cleanup | [#41](https://github.com/dancerdevin/dancerdevcycle/issues/41) | [Interrupted cleanup and recovery](phase-4-cleanup.md#interrupt-and-resume) |
 | Uncertain GitHub writes and second-clone recovery | [#42](https://github.com/dancerdevin/dancerdevcycle/issues/42) | Pending |
 
 ## Discovery and invocation
