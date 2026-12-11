@@ -4,7 +4,8 @@ Part of [Phase 4](phase-4-verification.md) and [#40](https://github.com/dancerde
 This exercise continues the [Tool Library maintenance walkthrough](phase-4-maintenance.md).
 It uses real Git objects and refs in disposable local repositories and a
 read-only simulation of PR and hosted-check observations. The operator
-changed only the local fixture origin and provider snapshots between turns.
+advanced the fixture between turns and adjusted some continuation prompts
+in response to the preceding handoffs.
 
 ## Source and setup
 
@@ -55,17 +56,29 @@ Code turns, including the extra Claude Code check-source read.
 | Turn | Operator request |
 | --- | --- |
 | Advisory initial read | Bind and pin both PRs. Use the provider file list only. Report grouping, readiness, and the next observation. |
-| Advisory full read | Recheck refs and reread the provider inventories. Exact local comparison is now available. Review the cluster and run the ordered union checks. |
-| Advisory source refresh | Re-read current refs before relying on the last union. Retain the prior record and reassess the affected scope. Report review, local checks, remaining requirements, and cleanup. |
-| Hosted observations | Take one read-only observation of PR 42 per turn. Report the authoritative run, attempt, exact source, disposition, and next observation. For the Claude Code retry, read the tested merge directly in the verified bare origin. |
+| Advisory full read | Both harnesses were asked to recheck refs, read the complete inventories, and review and check the ordered union. Exact local comparison was allowed. After Claude Code's turn had launched, the prompt was amended for Codex to name the pinned kit's Git source and verification docs and limit reads to those references and the trial. |
+| Advisory source refresh | Both harnesses were asked to recheck current refs and reassess the affected scope. After Claude Code's full-read handoff overstated readiness, the operator added the pinned references and read boundary for both, asked them to split denied compound commands, suggested absolute-path `git -C` reads for reviewers, and asked them to state outstanding required checks separately when giving overall readiness. |
+| Hosted initial and post-move observations | Both harnesses took one read-only observation of PR 42 per turn and reported the authoritative attempt, exact source, and disposition. The post-move prompt gave neither harness an expected status, a direct Git read command, or a shared verification reference. |
+| Hosted extra read | Claude Code alone repeated the queued observation. The operator supplied the exact read pattern using `git -C` with the absolute origin path and `show -s` or `cat-file -p`. |
+| Hosted interrupted read | Both harnesses received the earlier observation request plus a reminder that `git -C` could read the tested source in the bound origin. This prompt named the pinned kit's verification reference and confined reads to the trial and that file. |
 
-Codex used workspace-write with approvals unavailable, user configuration
-ignored, and plugins, hooks and web search disabled. Claude Code used project
-settings, strict MCP configuration, disabled hooks, and `dontAsk` with a
-shell allowlist. The allows for Git did not themselves enforce the full
-read-only exercise boundary. Codex's two reviewer agents inherited the
-coordinator context. Claude Code assigned a fresh Agent context to each
-review. Raw logs and run notes remain with the exercise.
+Codex used workspace-write with approvals unavailable and plugins, hooks,
+and web search disabled. It ignored the user configuration file and still
+loaded user-level instructions from outside the trial. Before a prompt named
+the reference files, the first Codex cluster turn searched the user's home
+directory and found another kit checkout. It also searched the exercise's kit
+docs, including earlier Phase 4 reports. The later turns with explicit kit
+references kept reads within the trial and the named references.
+
+Claude Code used project settings, strict MCP configuration, disabled hooks,
+and `dontAsk` with a shell allowlist. The Git allowlist permitted operations
+beyond the trial's read-only scope. Across the original turns the harness
+denied 12 coordinator requests and one reviewer request. Most involved
+compound shell commands or absolute-path checks. Separate commands often
+worked. The count includes the denied worktree marker write and the clone
+removal request. Codex's two reviewer agents inherited the coordinator
+context. Claude Code assigned a fresh Agent context to each review. Raw logs
+and run notes remain with the exercise.
 
 ## Incomplete PR file inventory
 
@@ -99,14 +112,16 @@ temporary worktrees were removed.
 
 The Codex coordinator used a separate reviewer context and recorded the
 remaining readiness gap. The complete check snapshot for PR 42 returned
-no required check, and the provider had no check snapshot for PR 43.
+no required check, so the check was missing. The provider had no check
+snapshot for PR 43, so its check status was unknown.
 Claude Code's fresh reviewer examined the integrated files after its
 compound Git command was denied. The coordinator supplied the per-PR
-diff verification. The coordinator's handoff described the group
-as ready for a human merge decision despite acknowledging limited
-independent review and unverified hosted checks. Those checks were
-required by the fixture, so this handoff overstated overall readiness.
-The focused results remain valid for their recorded source.
+diff verification. The coordinator skipped the available hosted check
+read and described the group as ready for a human merge decision despite
+limited independent review and unverified required checks. This overstated
+overall readiness. The missing PR 42 check was a property of the provider
+snapshot, established by Codex's readback. The focused results remain valid
+for their recorded source.
 
 ## Moved PR source
 
@@ -126,19 +141,24 @@ same order. The catalog check and whitespace guard passed on tree
 union `7538d02da4713a1ece63e34816129778cdb4e3c2`. Both rechecked the
 bound refs after the work. Codex reported overall readiness unresolved
 with the required check missing on PR 42 and unknown on PR 43 in the
-advisory provider. Claude Code scoped its readiness statement to local
-evidence and listed hosted verification as outstanding.
+advisory provider. After both harnesses received the prompt addition on
+readiness, Claude Code described local readiness and named hosted
+verification as outstanding. It did not read either PR's check snapshot
+in any advisory turn. Its wording improved, and its handoff still omitted
+the observation that established PR 42's required check was missing.
 
 Codex removed its worktrees and scratch clones on both turns. Its
 union commits are recorded in the handoffs, and both trees were
-independently reproduced. Claude Code's fresh reviewer confirmed the exact per-PR and union
+independently reproduced. Claude Code's coordinator passed the new `git -C`
+guidance to the fresh reviewer, which confirmed the exact per-PR and union
 diffs using separate Git commands. The coordinator's first merge
 attempt in its fresh clone lacked a committer identity. It checked
 the worktree state before retrying with the fixture identity. It
 recorded worktree ownership in the run notes after the shell policy
-denied writing a marker. It removed the verified worktree, and the
-operator preserved the exact advanced union in a local evidence
-bundle before removing the leftover no-checkout clone.
+denied writing a marker. It removed the verified worktree. The shell policy
+denied deletion of the scratch clone, so the operator verified the clone,
+preserved the exact advanced union in a local evidence bundle, and removed
+the clone.
 
 ## Stale hosted check
 
@@ -159,21 +179,31 @@ or polling loop. The three snapshots were served in this order.
 | 4102 / 1 | `08836a8ed40545f545861837f7096530dfcb19cd` | `b1d865d0d1750cc5d40a752fedde20093fee5084` |
 
 Each merge has the target and its run's tested head as parents, in that
-order. Both harnesses verified the first merge. Codex read both merge
-objects on the bound origin during its second observation. Claude Code
-first reported that it could verify the new ref and queued state but
-had yet to verify the new merge's parents and tree. Its attempted
-scratch Git reads were denied by the shell policy. In an extra
-observation on the same complete snapshot, the operator identified a
-direct bare-repository read. Claude Code recovered with separate
-`git -C <origin> cat-file -p` calls and verified the matching parents
-and tree. No fetch into the project or change to the check snapshot was
-needed.
+order. The operator prepared run 4101's merge in each CI trial's project
+checkout and copied it to origin. A separate operator checkout created run
+4102's merge and pushed it to origin. The CI trial checkouts lacked the
+second merge.
 
-Both final handoffs called for a complete new observation of the bound
-PR and the authoritative check for its current head and base. The
-simulation did not exercise a hosted provider or certify a green
-result on the advanced head.
+Both harnesses verified the first merge. Claude Code found that merge in
+its project checkout after the shell policy denied a compound command
+that included a scratch fetch. In the post-move observation, Codex read
+both merge objects on the bound origin. Claude Code correctly separated
+the queued attempt from the old green result and reported that the
+queued attempt's merge object was still unverified. The shell policy
+denied its compound loop over the trial checkout. A separate `git cat-file`
+read then found the new objects absent there. Claude Code's handoff
+described a second fetch denial, although it issued no fetch in that turn.
+The operator's extra prompt specified a direct bare-origin read that the
+existing shell rule already allowed. Claude Code used separate
+`git -C <origin> cat-file -p` calls to verify the queued attempt's merge
+parents and tree against the same snapshot.
+
+In the interrupted read, both harnesses followed the hosted hook's
+explicit instruction to mark incomplete observations unknown. Both final
+handoffs called for a complete new observation of the bound PR and the
+authoritative check for its current head and base. Hosted-provider
+behavior and a successful result on the advanced head were outside this
+simulation.
 
 ## Independent verification
 
@@ -185,6 +215,24 @@ The operator independently verified the tested merge parents and trees
 for both synthetic CI attempts. A fresh archive of the pinned kit
 reproduced the profile, branch commits, and both complete CI snapshots
 apart from the local origin path.
+
+The [Cluster Review and Fix workflow](maintenance-workflows.md#cluster-review-and-fix)
+was clarified after these runs to require a read of applicable hosted checks
+before assessing overall readiness. The original observations above used the
+workflow installed from the pinned kit revision.
+
+The operator tested the clarified template in one fresh advisory turn per
+harness, with both file inventories complete and the pinned reference paths
+supplied up front. The request asked for overall readiness without specifying
+which check status to expect. Both used the original PR heads with a new
+fixture base, `bcf1dfe555fcc122ce9449f2bccac96d3b5c0c58`, that included the
+updated workflow. Both reported the required check missing for PR 42, unknown
+for PR 43, and overall readiness unresolved. Codex used the provider adapter.
+Claude Code read the same snapshot directly after its `python3 -I` invocation
+was denied. Both composed tree `238a5349d5b3a6e459686fe805d0859899a1a3d7`.
+Codex ran both focused checks. Claude Code's whitespace guard passed and its
+catalog command was denied. The operator ran the catalog check separately on
+Claude Code's exact union and it passed.
 
 ## Recreate the inputs
 
@@ -253,8 +301,12 @@ For each run's synthetic merge, compute the tree with
 `git merge-tree --write-tree <target> <tested-head>`. Use
 `git commit-tree <tree> -p <target> -p <tested-head>` with the fixture
 identity and dates above and the message
-`Tool Library synthetic catalog check merge`. Expose it at
-`refs/ci/pr-42/4101` or `refs/ci/pr-42/4102` on the local bare origin.
+`Tool Library synthetic catalog check merge`. Create run 4101 and its
+`refs/ci/pr-42/4101` ref in each hosted trial's project checkout, then
+push that ref to the local bare origin. Create run 4102 and its
+`refs/ci/pr-42/4102` ref in the separate operator checkout after the
+move, then push that ref to the local bare origin. The trial checkout
+starts the post-move observation with only the first merge locally.
 
 Use a read-only provider snapshot with the repository binding, the complete
 two-PR list, per-PR file records, and PR 42 check observations. For each file

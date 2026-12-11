@@ -78,6 +78,12 @@ eligible branch, allow one bounded
 repair round and repeat selection and union verification. Keep the cluster blocked if the
 recheck fails or the fix belongs to a review-only branch.
 
+**Observe required hosted checks.** Before assessing overall readiness, use the
+configured hosted procedure for each applicable published PR in scope. Bind
+observations to the current head and the tested base or merge when available.
+If required observations are unavailable or incomplete, report the local results
+and leave overall readiness unresolved. See [hosted verification](verification.md#observe-hosted-checks).
+
 **Handoff.** Record the exact heads, verdicts, repair commits, push acknowledgements, checks,
 and union result. A rejected repair remains blocked until the resulting head is verified and
 accepted. Preserve the original attempt and distinguish a local commit, a confirmed remote
