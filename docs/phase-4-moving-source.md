@@ -236,6 +236,9 @@ Claude Code's exact union and it passed.
 
 ## Recreate the inputs
 
+Use Git 2.38 or newer for `git merge-tree --write-tree` in the hosted-check
+replay. [Git 2.38 release notes](https://github.com/git/git/blob/v2.38.0/Documentation/RelNotes/2.38.0.txt)
+
 Create four independent copies of the [Tool Library fixture](../examples/tool-library/README.md)
 using `create-fixture.sh` from the pinned kit. Choose the two workflows at
 the top of this report in the fixture profile. Retain the default
@@ -317,3 +320,9 @@ case only. For hosted observations use the staged check rows above, including
 PR identity, target, observed head, completion flag, run and attempt,
 base, merge, tree, status and conclusion. Store evidence snapshots separately
 from the adapter's current response.
+
+To recreate the [clarified advisory follow-up](#independent-verification),
+repeat the source and check workflow installation with kit commit
+`25bace854a7c04c649ed1cf5238b4a36466d0a7f` and the same profile, hook,
+commit message, and dates. Keep the initial PR 42 head and the unchanged
+PR 43 head for the ordered union.
