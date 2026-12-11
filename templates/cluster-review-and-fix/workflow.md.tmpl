@@ -84,10 +84,17 @@ checks and required guards on the exact union. Record selected scope,
 actual source, producer status, and reported result. If an integration failure
 implicates an eligible branch, allow one bounded repair round and repeat selection
 and union verification. Keep the cluster blocked if the recheck fails or the fix
-belongs to a review-only branch. Keep missing required evidence unverified and use
-hosted CI or named manual checks for broader coverage. Compare the base and heads
-again before declaring readiness. A moved or unobservable ref leaves the affected
-result stale or unverified.
+belongs to a review-only branch. Use project-selected verification for broader
+coverage and keep missing required evidence unverified.
+
+Before assessing overall readiness, use the configured hosted procedure to observe
+the applicable required checks for each published PR in scope. Record each check's
+status and attempt against the exact current head and the tested base or merge
+when available. If the run cannot make a required observation, report that gap
+and leave overall readiness unresolved. Report local results separately from
+required hosted and manual evidence. Compare the base and heads again before
+declaring readiness. A moved or unobservable ref leaves the affected result stale
+or unverified.
 
 ## Recover and hand off
 
