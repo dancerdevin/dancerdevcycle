@@ -119,8 +119,13 @@ to allocate resources for an attempt, and how to recover and clean them up.
 For an isolated run, record the attempt and local resource identity with
 enough information to verify ownership after interruption. Follow the project's
 worker and resource limits and register the consumers before they use the
-resource. If required setup fails, record that failure and the checks it
-prevented from running.
+resource. If required setup fails, record the failure and leave dependent
+checks unrun until setup completes or the project's documented recovery
+procedure verifies every required setup effect for the original attempt.
+An ownership readback can support cleanup. It establishes setup readiness
+only if the recovery procedure also verifies all prerequisites for the
+dependent checks. Keep the original failure and recovery evidence in the
+attempt record.
 
 Track the check and cleanup independently. After a run succeeds, fails, or is
 interrupted, use the [shared recovery rules](shared-workflow-contracts.md#recovery-and-readback).

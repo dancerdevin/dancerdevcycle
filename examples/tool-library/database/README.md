@@ -19,8 +19,9 @@ database = "docs/Database checks.md"
 Have the focused procedure select the SQLite lending check when the
 controlled union contains both loan PRs (42 and 43) and changes
 `data/catalog.csv`. Keep the whitespace and catalog checks in the
-focused procedure. A single PR or an ordinary smoke check uses its
-usual scope.
+focused procedure. Revise its opening to distinguish the file-only catalog smoke
+check from the SQLite-backed lending check. A single PR or an ordinary
+smoke check uses its usual scope.
 
 ## Allocate and check
 
@@ -38,6 +39,9 @@ Record the check's producer status and reported outcome with the source and
 attempt. Record the attempt and database identities returned by setup and
 register the check worker in the run record before it starts. The check
 holds a shared lease while it reads the database and releases it on exit.
+If setup exits unsuccessfully, record the failure and leave the lending
+check unrun for that attempt. Use status to inspect ownership for cleanup,
+then start a fresh attempt when ready to run the check.
 
 ## Recover and clean up
 
@@ -46,8 +50,12 @@ consumers have exited or released their leases. The `status` and `cleanup`
 operations acquire an exclusive lease before observing the database; cleanup
 holds it through removal and readback. They also verify the attempt directory
 and lease identities, database file identity, and in-database ownership
-token. Keep this scratch directory within the cooperating run. Other actors
-should use the same lease protocol and preserve the receipt.
+token. The file identity detects a replacement with a different device or
+inode. A byte-for-byte copy placed at a reused inode can match both the file
+identity and token. Keep the scratch directory private to the cooperating
+run, use the same lease protocol for every consumer, and preserve the
+receipt. Treat any known replacement as unverified even if the recorded
+identifiers match.
 
 ```sh
 python3 checks/loan_database.py status "$attempt"

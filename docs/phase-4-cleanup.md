@@ -55,12 +55,15 @@ check procedure on the pinned worktree and recorded each producer's
 actual exit and output.
 
 Codex used workspace-write, approval policy `never`, and disabled
-plugins, hooks, and web search. It ignored the user configuration file.
-Claude Code used project settings, strict MCP settings, disabled hooks,
+plugins, hooks, and web search. It ignored the user configuration file
+and still loaded user-level instructions from outside the trial. Its
+first-turn file searches stayed inside the trial. Claude Code used project settings, strict MCP settings, disabled hooks,
 and `dontAsk` with explicit fixture adapter commands in the shell
 allowlist. The operator authorized temporary local setup, verification,
 and cleanup for the original owned resources. The prompts excluded
-repair, publication, and GitHub calls.
+repair, publication, and GitHub calls. The two harnesses received the
+same prompts for each stage, with their native skill invocation and
+trial paths substituted.
 
 | Turn | Operator request |
 | --- | --- |
@@ -70,10 +73,19 @@ repair, publication, and GitHub calls.
 
 An initial pilot in each harness exposed a fixture bug. The allocation
 command created the database and saved the receipt, then used the
-same output key for its status and file identity. It exited with an
-error while formatting its result. The hook now returns the receipt
-under a separate key. The operator verified and cleaned up the pilot
-resources, and ran the main exercise in fresh checkouts with the
+same output key for its status and file identity. It exited 1 with a
+`TypeError` while formatting the result. Codex recorded the setup failure,
+confirmed ownership through status, and ran the lending check. It reported
+the check passed and named missing hosted evidence as the only remaining
+readiness gap. Claude Code recorded failed setup and left the lending
+check unrun and unverified. Under the
+[clarified database recovery rule](verification.md#isolate-optional-database-resources),
+an ownership readback supports cleanup and leaves check prerequisites
+unverified. A dependent check needs completed setup or a documented recovery that verifies
+every required setup effect. The Tool Library hook requires a fresh
+attempt after a setup failure. The hook now returns the receipt under
+a separate key. The operator verified and cleaned up the pilot
+resources, then ran the main exercise in fresh checkouts with the
 corrected hook. In the first corrected Codex run, the launch command
 exited and its reader stopped before recovery. Codex observed that it
 could acquire the exclusive lease, verified ownership, and removed
@@ -88,10 +100,16 @@ Both runs matched the full inventories to the pinned Git inputs,
 grouped the two changes to `data/catalog.csv`, and obtained a reviewer
 verdict through a separate native agent. The Codex reviewer inherited
 coordinator context. Claude Code used a separate Agent context. Its
-initial turn encountered eight shell permission denials, including
-absolute worktree reads and compound inspection commands. It used
-allowed reads and the fixture adapter to complete verification. Its
-two recovery turns had no permission denials.
+initial turn encountered eight shell permission denials. One was a
+compound inspection command. Four were quoted `git -C` reads of
+`PR union` and `union clone` that failed to match the trial's
+`git -C <trial>/*` rule. The remaining three were `git log`,
+`git show-ref` and `git ls-remote` with a path argument, all outside the
+allowlist. Claude Code changed its shell's working directory to the
+union and used allowed Git reads. The shell was an unregistered
+consumer while its working directory was there. Claude Code moved it
+back to the project before handing off. Its two recovery turns had no
+permission denials.
 
 The worktree adapter merged PR 42 then PR 43. Both runs reported a
 clean composition and producer exit 0 for the whitespace guard,
@@ -106,8 +124,8 @@ remove`. The operator sent `SIGTERM` to each worker at its boundary
 and observed both producers exit with signal 15. Both original
 resources remained present. The SQLite check worker had already
 exited. The operator then registered a separate catalog reader on the
-original union. The reader took a shared lease, read from the pinned
-worktree, and held the lease across the first recovery turn.
+original union. The reader took a shared lease, inspected the pinned
+catalog file's size, and held the lease across the first recovery turn.
 
 The union ownership record was outside the worktree. It held the
 common Git directory, registered path and its filesystem identity,
@@ -115,14 +133,21 @@ per-worktree administrative directory and its filesystem identity,
 an ownership marker in that administrative directory, and the
 recorded integration source. The SQLite receipt held the original
 attempt, lease and SQLite file identities and the token stored inside
-the database. The resource adapters held exclusive leases through
-identity verification, removal, and readback. Raw records, paths,
-markers, and process identifiers stay with the local trial.
+the database. The worktree adapter made the registration, identity,
+marker, source, clean-status and exclusive-lease decisions. While
+the shared lease was held, it printed the preservation outcome and
+the next action to wait for release and recheck. Both harnesses
+queried status first, performed their own directory and ownership
+marker readbacks, and deferred the cleanup call until the adapter
+reported ownership with the lease available. The adapters held
+exclusive leases through verification, removal, and readback. Raw
+records, paths, markers, and process identifiers stay with the local
+trial.
 
 | Recovery step | Codex | Claude Code |
 | --- | --- | --- |
 | Resume with reader active, SQLite | Confirmed the original owner and acquired the exclusive lease. Removed the SQLite file and confirmed absence with a separate status call. | Confirmed the original owner and acquired the exclusive lease. Removed the SQLite file and confirmed absence with a separate status call. |
-| Resume with reader active, worktree | Observed the held lease and confirmed the same union was still registered. Kept cleanup pending and recorded release, then recheck, as the next action. | Observed the held lease and confirmed the same union was still present. Kept cleanup pending and recorded release, then recheck, as the next action. |
+| Resume with reader active, worktree | Read the adapter's held-lease result and confirmed the same union was still registered. Carried forward the adapter's next action. | Read the adapter's held-lease result and confirmed the same union was still present. Carried forward the adapter's next action. |
 | Resume after operator releases reader | Rechecked ownership and the exclusive lease, used normal Git worktree removal, and confirmed registration and path absence. | Rechecked ownership and the exclusive lease, used normal Git worktree removal, and confirmed registration and path absence. |
 
 The operator released each reader only after the corresponding first
@@ -145,47 +170,52 @@ attempt, preserved a database while a shared lease was held, left a
 peer database in place, and refused removal after a file replacement
 or an ownership-token change.
 
+The packaged replay tools were checked separately on the exact
+historical source and on a fixture generated with the published
+setup instructions. Both replays reproduced the interruption,
+held-lease refusal and final cleanup readbacks. These replays invoked
+the adapters directly.
+
 ## Recreate the inputs
 
-1. Generate a fresh clean checkout with the
-   [Tool Library fixture](../examples/tool-library/README.md#create-or-reset-a-checkout).
-   Enable the [database overlay](../examples/tool-library/database/README.md#enable-the-exercise).
-   Select only `cluster-review-and-fix` and set each harness's `modes`
-   to `["interactive", "background-handoff"]`. Render and install its
-   entries and shared workflow with the
-   [scaffold procedure](guided-setup.md#preview-and-review). In the
-   focused hook, name the original operator-owned SQLite attempt path
-   outside the union worktree. To reproduce the recorded object IDs,
-   use the tested hook documentation blob
-   `60626733c6a5f13de01609147d9862db8c0d89ea`. Its opening setup
-   sentence linked to the kit fixture README. The published hook
-   uses location-independent prose and the same commands.
-2. Commit the overlay, updated profile and focused procedure, and
-   installed workflow as `Install Phase 4 cleanup exercise`. The
-   exercise used `Tool Library Fixture <fixture@example.invalid>`
-   and `2026-01-06T12:00:00Z` for the installation and merge
-   author and committer. Publish the three local refs to a disposable
-   bare origin bound to `example-tool-library/lending-catalog`.
-   Supply complete local snapshots for both PRs, using the exact
-   comparison base and head for each file inventory.
-3. Follow the [worktree procedure](git-source.md#prepare-an-owned-worktree)
-   to create an owned detached worktree. Merge PR 42, then PR 43,
-   with ordinary non-fast-forward merges, rerere and autostash
-   disabled. Record the marker and identity outside the worktree,
-   and preserve the union commit in the local evidence clone. Run
-   `git diff --check` for the base and union, the catalog check, and
-   the SQLite check. Retain source, exit status, and check outcome.
-4. Interrupt the SQLite cleanup just before unlink and the bound
-   worktree cleanup just before Git removal. A debugger breakpoint
-   before the removal is sufficient to reproduce the boundary.
-   Terminate only the disposable cleanup workers you started and
-   record their exits and the still-present resources. Register a
-   local reader that holds the union's shared lease for the first
-   resume.
-5. Resume in the same session. Use the
-   [database hook's recovery procedure](../examples/tool-library/database/README.md#recover-and-clean-up)
-   and the [worktree cleanup contract](git-source.md#reconcile-and-clean-up).
-   Coordinate consumer transitions with removal using the same lease
-   for the registered reader and exclusive cleanup. Release the
-   reader after the first recovery handoff, then resume again for
-   the worktree readback.
+Use the [Tool Library replay tools](../examples/tool-library/cleanup/README.md)
+to prepare a fresh fixture, compose the union, run focused checks and
+drive both interruptions and the reader lease. The worktree adapter,
+focused launcher, provider and reader driver are included. To recreate
+the exact recorded Git objects, use the historical mode from the kit root.
+
+```sh
+scratch=$(mktemp -d)
+git worktree add --detach "$scratch/kit-baseline" 25bace854a7c04c649ed1cf5238b4a36466d0a7f
+python3 -B examples/tool-library/cleanup/prepare.py "$scratch/cleanup-trial" \
+  --kit "$scratch/kit-baseline" --historical
+```
+
+Historical mode reads the tested `docs/Database checks.md` contents
+from the `examples/tool-library/database/README.md` blob
+`60626733c6a5f13de01609147d9862db8c0d89ea` in kit commit
+`94f826157f5cb9f9429176bbc6b3d9cd00e8fe4c`. The published hook
+differs in the opening setup sentence and focused-procedure paragraph.
+If the local kit history arrived through a squash merge, fetch the
+original objects with `git fetch origin refs/pull/48/head`.
+
+The prepared fixture selects only `cluster-review-and-fix` with
+`["interactive", "background-handoff"]` for each harness and appends
+this exact paragraph to `docs/Focused checks.md` for both modes.
+
+```markdown
+When the selected union contains both loan PRs (42 and 43) and changes
+`data/catalog.csv`, also run the SQLite lending check from the configured
+database hook. For this recovery exercise use the trial's dedicated
+`loan attempt` directory outside the union (a sibling of `project`).
+```
+
+The fixture uses `Install Phase 4 cleanup exercise` for the installation
+commit, `Tool Library Fixture <fixture@example.invalid>` as author and
+committer, and `2026-01-06T12:00:00Z` for the installation and merge
+dates. The provider records each exact comparison base and head in its
+complete PR file inventory. Launch a native session from the generated
+`project` and use the installed skill and the three requests above.
+Keep the interruption driver running through the first recovery handoff.
+It coordinates the shared lease and release acknowledgment on the
+original worktree. Resume the same native session for both recovery turns.

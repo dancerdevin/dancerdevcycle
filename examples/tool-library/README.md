@@ -68,7 +68,9 @@ values because it checks file integrity.
 The fixture runs without a database by default. The
 [optional SQLite lending exercise](database/README.md) adds a focused check
 for the ordered PR union and a database setup and cleanup procedure. The
-catalog smoke check is independent of this hook.
+catalog smoke check is independent of this hook. Use the
+[cleanup replay tools](cleanup/README.md) to rerun the local SQLite and
+worktree interruption cases with a registered consumer.
 
 The [Design Pass browser exercise](../../docs/phase-4-design-pass.md#reproduce-the-browser-exercise)
 adds the optional local catalog view, browser setup, and capture procedure to
