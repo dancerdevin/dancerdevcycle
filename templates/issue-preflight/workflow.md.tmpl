@@ -34,8 +34,11 @@ If the invocation adds or changes a material product choice, identify what it ch
 and ask the user to confirm the specific choice before marking dependent work ready.
 A direction to plan around a choice does not by itself confirm it as product scope.
 A record that says no decisions were pending applies to the scope it actually covers.
-For unchanged scope, carry forward the approved outcomes without choosing a new
-product requirement to fill in a detail the record leaves unspecified.
+For unchanged scope, carry forward the approved outcomes. If a check could mean
+either an approved state or an additional boundary case, use inputs that exercise
+the approved state. Leave the additional case outside the handoff unless the user
+asks for it or the approved outcome depends on it. Ask for a decision if that case
+requires a material product choice.
 
 - **Keep one issue.** State the cohesive remaining scope, acceptance criteria, exclusions,
   prerequisites, and focused verification needs under the project's policy. Identify
@@ -52,10 +55,8 @@ or undecided product choices to the user with options, tradeoffs, and affected w
 foreground interaction is unavailable, return a continuation with the outstanding decision,
 issue, verified base, and retained draft or evidence reference when supported. Resume with
 recorded answers after checking the target and source again. Leave dependent work paused
-while evidence or an answer is missing. Record newly confirmed choices with their reasons
-in the handoff. If the answer needs to be shared, preview the update, obtain authority to
-publish it, and verify the resulting record. When reassessing from a fresh run, read the
-applicable shared decision record before handing off work that depends on the decision.
+while evidence or an answer is missing. State newly confirmed choices and their reasons
+in the readiness assessment itself, even if they also appear in a draft for publication.
 
 ## Apply the approved disposition
 
@@ -82,9 +83,14 @@ effects and pause any action that depends on an unresolved prerequisite.
 Give the repository-qualified issue and verified base commit, disposition and evidence,
 remaining scope, dependencies, approved decisions and constraints, and unresolved questions
 or effects. Include focused verification needs and the plan or private reference if useful.
-When authorized, put the shareable decisions and disposition on the issue or in versioned
-project guidance so another clone can recover them. Keep private drafts with the original
-run or transfer them through an authorized private route.
+A new decision confirmed in the current session can inform a local assessment. If the
+receiving stage or clone needs the decision from a shared record, list its publication and
+readback as pending prerequisites. Keep the dependent implementation handoff paused until
+the exact update is authorized, applied, and verified. A fresh run reads the applicable
+approved record before handing off dependent work. When project policy permits a private
+handoff, transfer the approved decision, rationale, target, and verified source through an
+authorized private route, and have the receiver verify that evidence before proceeding.
+Keep private drafts with the original run unless their transfer is authorized.
 
 Hand a ready single issue to Issue Pipeline when its entry and shared instructions are
 installed for the active harness. If it is absent, deliver the same handoff to the user.

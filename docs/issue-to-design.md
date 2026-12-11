@@ -60,12 +60,17 @@ Recommend one of three dispositions.
   reason and supporting evidence.
 
 A readiness assessment can be delivered locally. Apply issue edits, new sub-issues,
-relationship changes, or closure only under the approved disposition. Compare the requested
-scope with the latest approved decisions. If the invocation introduces a material product
-choice, ask for explicit confirmation and pause the affected work. Carry unchanged scope
-forward as approved. After the user confirms a new choice, record it with its reason, obtain
-authority for any shared update, and verify the published record. A fresh run reads that
-record before handing off work that depends on the choice.
+relationship changes, or closure only under the approved disposition. Bring conflicting or
+unresolved product decisions back to the user and mark the affected work as blocked.
+Compare the invocation with the latest approved decisions. If it introduces a material
+product choice, ask for explicit confirmation and pause the affected work. For unchanged
+scope, use checks that exercise the approved states. Include an additional boundary case
+when the user requests it or the approved outcome depends on it.
+
+After the user confirms a new choice, record it with its reason in the assessment. When
+another stage or clone needs the shared record, keep dependent work paused until the
+authorized update is verified. The receiver reads the approved record before proceeding.
+An authorized private handoff can carry this evidence when project policy permits it.
 
 Hand off the verified default-branch revision, issue identity, chosen disposition, scoped
 outcomes, dependency order, and relevant decisions and constraints. Include the plan or its
