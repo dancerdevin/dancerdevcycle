@@ -1,8 +1,10 @@
 # dancerdevcycle
 
-dancerdevcycle is a versioned source kit for creating project-owned development workflows for Codex and Claude Code. The kit is in development.
+dancerdevcycle is a versioned source kit for creating project-owned development workflows for Codex and Claude Code.
 
 Guided setup helps you choose workflows, supply your repository's conventions, and review the resulting files before adding them to your project. Your project owns those files and can adapt them as it changes. The kit's source, docs, and examples should give you everything you need to use and improve it.
+
+The first snapshot is documented in the [v0.1 release notes](docs/releases/v0.1.md). For reproducible setup and upgrades, use a release tag and [record the exact commit it resolves to](docs/v0.1-support.md#pin-and-review-an-upgrade).
 
 ## Workflows
 
@@ -30,4 +32,4 @@ Workflows use focused local checks chosen by the project. The project owns broad
 See the [Phase 4 verification index](docs/phase-4-verification.md) for the tested harness versions, observed workflow behavior, and remaining exercises.
 The [v0.1 clean-clone verification](docs/phase-5-clean-clone.md) records setup and public replay results for the tested revision.
 
-Track the work toward the first version in the [v0.1 tracker](https://github.com/dancerdevin/dancerdevcycle/issues/1).
+The [v0.1 tracker](https://github.com/dancerdevin/dancerdevcycle/issues/1) records the milestone and the intended first real port.
