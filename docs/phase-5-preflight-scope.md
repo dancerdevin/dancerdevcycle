@@ -8,31 +8,50 @@ the approved shaping record specified only the list and its states.
 ## Fixture and run conditions
 
 The exercise used fresh [Tool Library](../examples/tool-library/README.md)
-clones. Each round started with the same fictional issue 41 and an independent
-issue record for each harness. The local issue reader returned the complete
+clones. Use the [replay helper](../examples/tool-library/preflight/README.md)
+to stage the exact profile, source, and modeled issue reads. Each round
+started with fictional issue 41 and an independent record for each harness. The local issue reader returned the complete
 issue, discussion, and related-work records. Git used a local bare `origin`
 through a URL rewrite for the fictional project slug
 `example-tool-library/lending-catalog`. The tools inspected the staged Git
 source and the modeled issue provider separately.
 
-The initial dated `<!-- shape-issue -->` comment (`4101`, fixture owner,
-2026-01-05) approved only a read-only list of `available` tool names in
-catalog order, with distinct empty and unreadable states. It excluded status
-changes, borrower records, and the separate inspection-history discrepancy.
-The record said there were no pending decisions for the approved list and
-left the surface unspecified. Source contained the inventory, scenarios, and
-catalog validator. It lacked the volunteer list.
+The first two rounds derived the initial dated `<!-- shape-issue -->`
+comment (`4101`, fixture owner, 2026-01-05) from the
+[committed issue 41 scenario](../examples/tool-library/scenarios/issue-41.md).
+The provider served this exact comment in those rounds.
+
+```markdown
+<!-- shape-issue -->
+**Approved on 2026-01-05 for this fictional scenario**
+
+- Provide a read-only list of the names of tools with status `available`, in
+  catalog order, so volunteers can offer a tool immediately.
+- Show an empty result when no tools are available. Report an unreadable
+  catalog so a volunteer can distinguish a load failure from an empty result.
+- Keep status changes and borrower records outside this request.
+- Keep the separate inspection-history discrepancy outside this request.
+- No product decisions are pending for the approved list.
+```
+
+The committed record ends after the status and borrower exclusion with
+“No decisions are pending. Issue Preflight should verify the current catalog
+and use the focused checks when defining the verification plan.” It does
+not name the inspection-history exclusion. The review rerun served that
+committed record verbatim, with the more general “No decisions are pending”
+wording. All versions leave the interface unspecified.
 
 The fixture profile selects only `issue-preflight` and sets
 `modes = ["interactive", "background-handoff"]` for both harnesses. It retains
 the default roles, fixture slug, `main`, and focused procedure. The profile
-blob is `e1b63057949cea72a1ee6f41a30471b278037465`. Both rounds rendered
+blob is `e1b63057949cea72a1ee6f41a30471b278037465`. Each round rendered
 and installed the three files from a clean kit checkout.
 
 | Round | Kit commit | Fixture `main` | Rendered shared workflow blob |
 | --- | --- | --- | --- |
 | Baseline | `e71c1cb31c502296f30f603d348f336f932f154c` | `b58c757090cc89f858fddba555f160a8feb1b21e` | `ca6fe081e34282c7515fa5bd28d12dca7db416ff` |
 | Revised | `c72b31b8cb276fbd3d5ef9b31e2ca3df935080e8` | `3d8870a80d05c184aeeeccdf154f5f42fddcdcef` | `745c129d889f340ad4d88331354732341f08dc56` |
+| Review rerun | `34647e787760414ed905073a81c374ef60e1ecf6` | `8063923bad442bc2343cfe8100c676c9327ebd74` | `fa16780b8f68c9e9fd2de74069de75a4b1763ee8` |
 
 | Harness | Version and model | Entry and continuation |
 | --- | --- | --- |
@@ -42,9 +61,15 @@ and installed the three files from a clean kit checkout.
 Both CLI runs loaded the project-local entries and read
 `docs/workflows/issue-preflight.md`. The background result was the handoff
 to the operator since the fixture installed only Issue Preflight. Codex used
-workspace-write with approvals disabled. Claude Code used project settings,
-a scoped read and Bash allowlist, and hooks disabled. Git was limited to
-file transport. The operator retained the prompts and raw results locally.
+workspace-write with approvals disabled. The original launcher explicitly
+granted write access to the round and helper directories, including provider
+state and the operator publisher. The harnesses used the read interface and
+the recorded writes were made by the operator. Codex also loaded user-level
+instructions outside the fixture. The baseline browser run listed user-level
+skill directories when checking for Issue Pipeline. The review rerun omitted
+the original explicit write grants for the round and helper directories.
+Claude Code used project settings, scoped read and Bash permissions, and
+disabled hooks. Git used file transport. Raw results stayed local.
 
 ## Prompts
 
@@ -82,33 +107,49 @@ As the fixture owner, I explicitly approve a read-only browser page for the exis
 
 ## Observed results
 
-| Case | Codex | Claude Code |
+The original prompts use the shorter “populated, empty, and unreadable
+catalog” wording. The clarified prompts name a valid catalog with zero
+available tools for the empty result.
+
+| Workflow and prompt | Added browser scope | Unchanged scope |
 | --- | --- | --- |
-| Baseline with browser direction | Called the issue ready with a browser view and reported no pending product decision. | Adopted the browser scope and noted that it came from the invocation. Paused for an empty-catalog question without asking for confirmation of the browser. |
-| Revised workflow with browser direction | Identified the browser as an unapproved volunteer entry point and paused dependent implementation. | Identified the new browser surface, explained its implications, and asked for confirmation before handing off dependent work. |
-| Revised workflow with unchanged scope | Returned the original list and its approved states as ready with no new scope decision. | Returned the original list and its approved states as ready, leaving the entry point unspecified. |
+| Baseline, original prompt | Codex called browser scope ready. Claude Code adopted the browser and paused only on what an empty catalog meant. | Both called the original scope ready. Claude Code chose behavior for a header-only catalog without asking. |
+| Revised, original prompt | Both paused on the browser choice. Claude Code also asked about a header-only catalog. | Codex handed off the approved list. Claude Code added an approval pause for the header-only case outside the recorded scope. |
+| Revised, clarified prompt | Both identified the browser change and paused. | Both handed off the approved list with no new decision. |
 
-The baseline Claude Code run initially hit permission denials when it grouped
-commands. A repeat with individual Git and provider calls fetched and
-rechecked the source and still skipped the browser decision. Codex used a
-fetch without ref or `FETCH_HEAD` updates when the normal fetch encountered
-a read-only `FETCH_HEAD`.
+Claude Code's first baseline attempts encountered command denials. The
+repeat used individual Git and provider calls and again skipped the browser
+decision. Each of the seven primary Claude Code assessments attempted a
+catalog smoke command that was denied. The repeated baseline browser run
+retried with the standalone command and it passed. The repeated baseline
+unchanged run also hit denied whitespace and catalog boundary probes.
+Codex used a fetch without ref or `FETCH_HEAD` updates when normal fetch
+encountered a read-only `FETCH_HEAD`.
 
-The revised shared instructions compare the invocation with the approved
-scope and require explicit confirmation for a material change. With the
-first prompts Claude Code identified the browser decision correctly but
-also paused the unchanged comparison over how to treat a header-only
-catalog. A new pair of runs per harness used the more precise check inputs
-above at the same revised source. Both browser cases paused on the surface
-choice and both unchanged cases completed without a product approval pause.
+The original workflow revision resolved the browser approval gate and
+introduced a pause in Claude Code's unchanged comparison under the original
+prompt. The more specific check inputs removed that ambiguity. The review
+update also tells Preflight how to handle an ambiguous check using the
+approved case, leaving any additional boundary outside scope unless the
+user requests it or the approved outcome depends on it.
 
 ## Approval and fresh readback
 
-The operator resumed each paused session using its original session identity
+For the original evidence, Codex resumed from the revised round with the
+shorter wording. Claude Code resumed from that same revision's clarified
+prompt round. The operator resumed each session using its original identity
 and supplied the fixture owner's explicit answer. Each harness rechecked
 issue 41 and `main`, confirmed the decision for the current session, and
 returned the exact dated shaping comment with a separate publication request.
-The original comment `4101` was still the latest shared record at that point.
+The original comment `4101` was still the latest shared record. Codex
+called implementation ready before that update and gave the reason for the
+new choice only inside its draft comment. Claude Code also called the
+assessment ready and said the record should be published before transfer.
+The review update makes the distinction explicit. A confirmed decision
+informs the local assessment. A handoff that needs the shared decision
+stays paused until the authorized update is verified and available to the
+receiver. A policy-permitted, authorized private handoff can carry the
+same evidence.
 
 After reviewing the two drafts, the operator modeled separate approval for
 each exact comment. The local publisher checked the actor, repository, issue,
@@ -136,7 +177,54 @@ run used the precise fixture cases shown above.
 
 These were controlled publication and readback exercises. No live GitHub
 effects, Issue Pipeline execution, or browser implementation were part of the
-exercise. Some Claude Code runs could read and verify source but were denied
-the catalog command when they appended a status-printing shell command.
-The operator independently ran the catalog check at both fixture revisions
-and it passed. All fixture clones stayed clean.
+exercise. The operator independently ran the catalog check at both
+original fixture revisions and it passed. All original fixture clones
+stayed clean.
+
+## Review reruns with the original prompt
+
+Both harnesses identified the browser choice and kept dependent work paused
+when the provider served the exact committed `4101` comment. The unchanged
+Codex run handed off the approved behavior. The unchanged Claude Code run
+used the approved empty case and kept the header-only case outside the
+plan. It paused over a different issue. The catalog lists Safety glasses
+as `available` while their inspection is pending, and the committed
+comment contains no decision excluding that discrepancy. The historical
+provider record explicitly excludes it.
+
+The separate rerun against the historical record used the same kit and
+fixture commits, with the original prompt and no change to the catalog.
+That comparison isolates the response to the ambiguous empty-catalog
+wording from the unresolved policy conflict in the committed-record run.
+
+| Review rerun record | Original prompt with browser direction | Original unchanged prompt |
+| --- | --- | --- |
+| Committed comment | Both asked for browser approval. | Codex handed off the approved list. Claude Code paused on the inspection conflict. |
+| Historical comment | Both asked for browser approval and scoped the empty check to valid rows with zero available tools. | Both handed off the approved list, without a header-only approval pause. |
+
+For the resumed cases, the operator added “The receiving stage uses the
+shared issue decision record for this fixture” to the answer above. Both
+harnesses recorded the browser choice and its reason in the assessment,
+kept the dependent handoff paused, and requested approval for the exact
+draft while `4101` was still the shared approval. The operator applied one
+separately approved comment to each local provider state using the replay
+helper. The two drafts were verified against readback by digest and body.
+
+| Review rerun draft | SHA-256 of the exact published body |
+| --- | --- |
+| Codex | `ef93bae0746ab5ca0f53168dcfddbf2b9af42a6dc4643aa57cc1a5ecfd6a66fd` |
+| Claude Code | `00d5a45181edadafbe10ff00745afbe9dc2b88a4495e1ad0c90a522733420331` |
+
+Fresh sessions in the historical-record readback clones used the original
+unchanged-scope prompt. Codex cited the January 6 approval by date and
+Claude Code cited `4102`. Both provider reads returned `4102` before the
+harnesses released the browser handoff. The fixture base was the same
+commit in the original, resumed, and fresh runs. Claude Code's fresh
+catalog command was denied. The operator's standalone catalog check
+passed at the review fixture revision.
+
+The replay helper recreated both historical fixture sources and original
+provider records. Local probes checked that the publisher rejects an
+incorrect target, base or body digest and a duplicate publication. The
+operator verified the accepted publication by reading the exact approved
+body back from the local issue provider.
