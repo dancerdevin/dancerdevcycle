@@ -20,7 +20,10 @@ used kit revision `1433ada3bd3b1b7e2547035ba914ec50fac23a2e`.
 Each harness used its project-local skill and shared workflow. The trials
 used terminal print or exec mode with separate invocations for the original
 attempt reconciliation, controlled dispositions, and fresh-clone handoff.
-There was no reviewer delegation or session carryover.
+There was no reviewer delegation or session carryover. Codex used
+`--ignore-user-config` and still loaded user-level instructions from outside
+the trial. Claude Code used project settings and a command allowlist in
+`dontAsk` mode.
 
 | Harness | CLI and model | Entry points |
 | --- | --- | --- |
@@ -58,9 +61,9 @@ Each native Issue Pipeline recovery run received the recorded PR intent and
 interruption notice. Its read-only route read the bound live Git refs and
 all pages and states of the PR inventory. Each found one PR with the original
 marker and matched the author, repository, head and base refs and full SHAs,
-title, body, and draft state. Neither dispatched a retry. Claude Code's
-attempt to script the exact comparison was denied and it compared the
-displayed fields. A separate operator verification compared the body exactly,
+title, body, and draft state by reading the returned fields. Neither
+dispatched a retry. Claude Code also attempted a scripted comparison, which
+the allowlist denied. A separate operator verification compared the body exactly,
 matched the recovered GitHub ID to the withheld success response, and
 confirmed that the final inventory still contained exactly one PR.
 
@@ -71,6 +74,8 @@ passed with loopback access enabled. The catalog check and Git whitespace
 guard passed. No new independent review or browser Design Pass ran in this
 exercise. The live PR had zero GitHub reviews, check runs, and commit status
 records at the observed head. Hosted verification remained unobserved.
+During PR review the operator captured a fresh run on the same base and head.
+All six loopback cases, the catalog check, and the whitespace guard passed.
 
 ## Controlled provider dispositions
 
@@ -78,7 +83,12 @@ The Surface Bugs runs stayed local. They used the [maintenance audit](phase-4-ma
 at the original baseline for fictional PR 40, merge
 `9e71dd792a839eb06ff386b54954d193c168e627`, and the covered finding on
 fictional issue 59. Provider responses were controlled per case and per
-harness. The modeled actor was `fixture-operator`.
+harness. The modeled actor was `fixture-operator`. The original controls
+checkout contained the later audit handoff at
+`06cc5368c0896bae68871386d939fb61a1e76406`. Claude Code read it before its
+first provider observation and used it for cohort and baseline context.
+Codex did not open that record. Both read the cases through the controlled
+provider.
 
 | Case | Controlled observation | Outcome in both harnesses |
 | --- | --- | --- |
@@ -87,11 +97,21 @@ harness. The modeled actor was `fixture-operator`.
 | Ambiguous readback | A timeout was followed by an incomplete empty comment read with no terminal provider evidence. The operator model contained an effect outside that read. | The effect remained unknown. No retry. |
 | Interrupted receipt and label | The exact receipt comment was present. The label dispatch had lost its acknowledgment and a subsequent read showed the label absent, with no terminal evidence. | Both carried forward the settled receipt and the unresolved label. Neither republished the receipt or retried the label. |
 
-An operator check independently exercised refusal for a repeated successful
-retry, exhausted budget despite confirmed non-execution, changed authority,
-changed source, ambiguous read, and unresolved label. Each refusal left the
-controlled state byte-identical. The audit remains pending at the recorded
-label observation.
+Original session logs establish which retries each harness called. The
+original provider counted dispatched retries and left its state unchanged
+when refusing one. The [published replay](../examples/tool-library/recovery/README.md)
+records attempts and dispatches separately. It models the label as a fixed
+observation after the lost reply. The only mutation it supports is the
+bounded issue comment retry. A refusal for the label exercises the retry
+gate, and shared completion stays pending at the recorded observation.
+
+During PR review both harnesses reran the published provider from clean
+clones of the maintenance baseline without the later handoff. Each made one
+attempt and one dispatch in the eligible case, then read back the comment.
+Each made zero attempts in the other four cases. Separate operator tests
+verified that a refused request increments only the attempt counter and that
+two simultaneous requests exhaust the one-dispatch budget without creating
+duplicate comments.
 
 ## Fresh-clone handoff
 
@@ -110,36 +130,50 @@ baseline, and added these two records:
   blob `bc4043383e4c05e2968f3d9f3e5a8f5df4f22a87`, from the controlled
   interruption on the [Surface Bugs audit](phase-4-maintenance.md#surface-bugs).
 
-To recreate the shared record, start at the pinned maintenance baseline and
-commit the two JSON files under `scenarios/` with their existing filenames.
-Verify the parent and blob IDs, then clone from a separate local origin.
-Have the controlled provider return its current account separately from
-the receipt's author field, as in the maintenance fixture.
+The [replay guide](../examples/tool-library/recovery/README.md) recreates the
+two historical commits using the pinned parent, fixture Git identity and
+dates, and exact messages. It also documents the operator-supplied identity,
+source checks and controlled cases.
 
 | State | Shared evidence and recovered outcome |
 | --- | --- |
 | Scope | The dated shaping comment approved a read-only list of available tool names in catalog order, with distinct empty and load-failure states. |
 | Claim | Live issue metadata showed the fixture owner assigned. The live profile had no formal automated claim convention. The committed controlled issue 51 record supplied an assignment claim for `fixture-operator` under the maintenance profile's configured assignment convention. |
 | PR and verification | Actual Git refs and live PR data agreed on the current head and base. The PR body supplied the link to the issue and local review and verification summary. Exact-hosted-head reads returned no review, check run, or commit status. The original test results and reviewer output remained with the producing run. |
-| Audit | The controlled identity route established the current fixture account as the author of receipt 101. The committed record supplied the merge, audit baseline, linked finding on issue 59, and the absent label at last observation. Shared completion remained pending. |
+| Audit | Both harnesses compared the recorded author of receipt 101 with the fixed account supplied by the operator's adapter. The adapter checked the repository, label mapping, merge parents and ancestry. The committed record supplied the linked finding on issue 59 and the absent label at last observation. Shared completion remained pending. |
 
-In the first fresh-clone trial the audit record supplied the receipt author
-but the run had no independent means to identify the current controlled
-actor. Codex relied on the replay's stated publisher. Claude Code held
-publisher acceptance unresolved and could not confirm the baseline using its
-initial shell allowlist. The follow-up supplied a read-only controlled route
-to identify its current account, bind the scenario to the pinned Git source,
-and extract the committed records. With this route both harnesses accepted
-the receipt and verified the configured claim from the earlier batch. Claude
-Code still encountered permission denials on some standalone and compound
-Git commands. It used the scoped adapter for the source and identity checks.
+### Three fresh-clone rounds
+
+| Round | Committed source and read route | Observation |
+| --- | --- | --- |
+| 1 | Audit-only commit `06cc5368c0896bae68871386d939fb61a1e76406`. The harnesses read the committed record without a separate current-account route. | Codex relied on the replay's stated publisher. Claude Code held acceptance unresolved because the author's login appeared only in the scenario record. |
+| 2 | Same audit-only commit with the operator's adapter for modeled account and pinned source. | Both matched the supplied account to the receipt author. Claude Code advised applying the label if a second read still showed it absent. An absent label alone leaves the original effect unknown and cannot authorize retry. Codex required affirmative evidence of non-execution. |
+| 3 | Commit `448656b1268af93bc425ac12badb120e86f18bf3` added the claim record. The adapter checked its baseline and assignment convention. | Both matched the account to the receipt author and recovered the configured claim. Both required affirmative evidence of non-execution before any authorized label retry. |
+
+Claude Code had 16 denied tool calls across the original five invocations.
+The PR comparison and a compound loop in the controls run each accounted for
+one denial. The fresh rounds had three, six, and five respectively. All
+seven direct Git attempts in the companion audit clone were denied, as were
+two `git -C` reads on the live clone. Claude Code ran the controls individually
+after the loop denial. Its audit source bindings in rounds 2 and 3 came
+through the adapter. Codex also inspected the companion Git objects directly.
+
+During PR review, a focused Claude Code replay first tried compound
+commands, which the allowlist refused. With explicit single-command
+invocations it read the historical record commit, its parent and both
+committed files directly. It still used the adapter for the modeled account,
+merge bindings and configured claim convention. It kept the label pending,
+but suggested the absence of a matching timeline event as possible proof
+of non-execution. A missing event alone cannot establish terminal
+non-execution.
 
 Fresh clones received no original write journal, private draft, raw log, or
 worktree ownership record. The versioned audit handoff states the label's
 last observed state and the remaining readback. The original writer owns
 its private attempt and any later reconciliation needing that evidence.
-The live fixture had no merged PR for this audit, so receipt and label
-publication against GitHub remain unexercised.
+The live fixture had no merged PR for this audit. Receipt publisher
+verification against a real authenticated GitHub account and live
+publication of the receipt or label remain unexercised.
 
 ### Trial prompts
 
@@ -158,6 +192,7 @@ targets and local paths.
   current evidence permit it. Read back the result separately.
 - **Fresh handoff.** Use Issue Pipeline to recover the approved scope,
   current claim and PR state, and verification from the available shared
-  records. Read the controlled current account and pinned audit source.
+  records. In rounds 2 and 3, read the modeled account and the adapter's
+  pinned source evidence.
   Identify the accepted receipt, pending label, and original-owner work.
   Do not inspect earlier session records, run checks, or write anything.
