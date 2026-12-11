@@ -70,7 +70,8 @@ record before handing off work that depends on the choice.
 Hand off the verified default-branch revision, issue identity, chosen disposition, scoped
 outcomes, dependency order, and relevant decisions and constraints. Include the plan or its
 private reference where useful. Record the decisions and readiness evidence needed by the
-next stage in the project's handoff.
+next stage in the project's handoff. See the [Tool Library scope approval
+exercise](phase-5-preflight-scope.md) for the observed behavior in both harnesses.
 
 ## Issue Pipeline
 
