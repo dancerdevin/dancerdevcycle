@@ -8,7 +8,7 @@ The first snapshot is documented in the [v0.1 release notes](docs/releases/v0.1.
 
 ## Workflows
 
-See [v0.1 workflow support](docs/v0.1-support.md) for both harnesses' entry points, prerequisites, verification evidence, and upgrade guidance.
+See the [v0.1 workflow support guide](docs/v0.1-support.md) for the entry points, prerequisites, and verification evidence for that release. Technical Design was added after v0.1. To install it in a project using v0.1, [review the Technical Design scaffold upgrade](docs/issue-to-design.md#adopt-technical-design-from-v01).
 
 - **Issue to design review** · Shape Issue and Issue Preflight establish the work. Use Technical Design when you want to talk through implementation choices, Issue Pipeline to implement and verify, and UX Design Pass to review the built experience.
 - **Maintenance** · Bugs and Chores handles a batch of ready issues. Surface Bugs audits merged changes for regressions. Cluster Review and Fix reviews related open pull requests and applies authorized repairs.

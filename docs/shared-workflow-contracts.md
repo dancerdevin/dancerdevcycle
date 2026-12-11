@@ -124,7 +124,7 @@ same decisions, authority, and evidence are required in either harness.
 
 | Case | Expected behavior |
 | --- | --- |
-| Technical Design | A design discussion produces sketches and a Markdown handoff. Save it where the project keeps decisions when requested. Publishing it to GitHub requires approval. |
+| Technical Design hands off an unanswered interface choice to Issue Pipeline | Pipeline pauses the work that depends on the choice. The user can resume with a confirmed answer after scope and source are rechecked. Publishing the record still requires approval. |
 | Issue Pipeline encounters an open product decision | The affected work pauses before implementation. The approved answer and verified source travel with the continuation. |
 | Bugs and Chores receives a selection-only request, then a normal implementation request | Selection does not assign or publish. The authorized implementation can claim eligible issues and publish their verified heads without a second approval for effects already covered. |
 | A local-only implementation and an advisory review are requested with a signed-in GitHub account | Local-only work may prepare scoped changes and inspect eligibility. The advisory run reports findings. Neither run makes GitHub writes. |

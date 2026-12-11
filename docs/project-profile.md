@@ -110,9 +110,9 @@ details, and database lifecycle in those hooks and the project's guidance.
 | `browser` | Provide the project setup and capture procedure under the [UX Design Pass capture contract](design-pass-capture.md). |
 
 Omit an unused optional hook. For example, a project without a test database omits
-`database`. An enabled workflow can still encounter unavailable capabilities. Design
-Pass reports missing capture support if `browser` is omitted. Missing required evidence
-stays unverified. A missing or broken `focused` hook never means that zero checks apply.
+`database`. An enabled workflow can still encounter unavailable capabilities.
+UX Design Pass reports missing capture support if `browser` is omitted. Missing required
+evidence stays unverified. A missing or broken `focused` hook never means that zero checks apply.
 That outcome requires an explicit determination from the project's verification policy.
 A failed selector or unavailable hosted check never starts a full local run. Broader
 verification stays with hosted CI or an explicit operator action.

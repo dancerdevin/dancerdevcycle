@@ -9,8 +9,16 @@ from this skill's repository before acting.
 - Claude Code coordinator **{{CLAUDE_CODE_COORDINATOR}}**
 - Supported modes **{{CLAUDE_CODE_MODES}}**
 
-Use the default agent and model for `default`. For a named coordinator, use
-the project's Claude Code configuration and report an unavailable role before continuing.
-Ask the user in the foreground conversation. In configured `background-handoff` mode,
-return the open question and provisional record to the caller or print-mode launcher.
-Retain the Claude Code session ID if the launcher resumes the same session.
+With `default`, use the harness's default agent and model selection for that role.
+Resolve named roles through the project's Claude Code setup. An unresolved reference
+leaves that role unavailable. Pause if the coordinator is unavailable.
+
+Use a configured mode the session supports. When a decision is needed in
+`interactive` mode, ask in the foreground Claude Code conversation. In a configured
+`background-handoff` run, return the open question and provisional record in the
+background agent or `claude -p` result for the caller to present. Continue in the
+foreground or use the caller's supported resume route, such as `--resume` with the
+exact session ID for a print-mode run. The foreground session or
+resumed run takes the recorded answer and rechecks the retained scope and source.
+If the question cannot be asked or handed back, leave the affected work paused
+and say what it needs.

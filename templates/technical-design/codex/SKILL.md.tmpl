@@ -9,8 +9,15 @@ from this skill's repository before acting.
 - Codex coordinator **{{CODEX_COORDINATOR}}**
 - Supported modes **{{CODEX_MODES}}**
 
-Use the default agent and model for `default`. For a named coordinator, use
-the project's Codex configuration and report an unavailable role before continuing.
-Ask the user in the interactive conversation. In configured `background-handoff` mode,
-return the open question and provisional record to the launcher. Retain the Codex
-session ID if the launcher resumes the same session.
+With `default`, use the harness's default agent and model selection for that role.
+Resolve named roles through the project's Codex setup. An unresolved reference
+leaves that role unavailable. Pause if the coordinator is unavailable.
+
+Use a configured mode the session supports. When a decision is needed in
+`interactive` mode, ask in the current Codex conversation. In a configured
+`background-handoff` run, return the open question and provisional record to the
+Codex launcher. With `codex exec`, return them in the result and retain the exact
+session ID if the launcher uses `codex exec resume`. The foreground session or
+resumed run takes the recorded answer and rechecks the retained scope and source.
+If the question cannot be asked or handed back, leave the affected work paused
+and say what it needs.

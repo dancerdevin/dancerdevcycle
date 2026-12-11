@@ -93,6 +93,11 @@ pass it directly to Issue Pipeline or save it at the project's chosen location. 
 between sessions or clones, give the receiver the record or a reference it can read.
 Confirm consequential choices in the discussion and approve any GitHub publication separately.
 
+The [Tool Library Technical Design exercise](technical-design-exercise.md) records the
+standalone discussion and the Pipeline handoff in both harnesses.
+
+### Adopt Technical Design from v0.1
+
 To adopt this workflow from v0.1, add `technical-design` to your intended profile and
 follow the [scaffold upgrade review](scaffold-upgrades.md#preview-and-review-an-upgrade)
 from your recorded baseline to a pinned kit revision containing the workflow. Review the three
