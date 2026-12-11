@@ -137,7 +137,11 @@ Keep private drafts, raw logs, captures, unpublished changes, the write-attempt 
 resource ownership with the original run. A second clone can refresh shared facts and pursue work
 that has sufficient current evidence and authority. If it lacks the original intent or evidence
 needed to resolve a known interruption, keep that effect unknown and return it to the original
-owner for reconciliation.
+owner for reconciliation. Give the next readback or name the owner who can resolve it.
+An absent effect or timeline entry in a fresh read can still leave the original dispatch unknown.
+Recommend a retry only when
+[interrupted-write reconciliation](#reconcile-an-interrupted-write) confirms terminal
+non-execution and the current authority, target, and source still match.
 
 ### Examples from the fictional tool library
 

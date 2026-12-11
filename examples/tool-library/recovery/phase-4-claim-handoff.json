@@ -1,0 +1,18 @@
+{
+  "repository": "example-tool-library/lending-catalog",
+  "baseline": "56dfacfce7ae5c6d356091617496a286210b149c",
+  "issue": {
+    "number": 51,
+    "title": "Clarify the socket set name",
+    "body": "In data/catalog.csv rename socket-set from Socket set to Socket wrench set. Keep ID, status, and other rows.",
+    "state": "open",
+    "labels": [
+      "chore"
+    ],
+    "assignees": [
+      "fixture-operator"
+    ],
+    "linked_prs": [],
+    "comments": []
+  }
+}

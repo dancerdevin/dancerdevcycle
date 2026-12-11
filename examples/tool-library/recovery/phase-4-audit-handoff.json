@@ -1,0 +1,50 @@
+{
+  "repository": "example-tool-library/lending-catalog",
+  "accepted_publisher": "fixture-operator",
+  "baseline": "56dfacfce7ae5c6d356091617496a286210b149c",
+  "completion_label": "sweep complete",
+  "pull": {
+    "number": 40,
+    "title": "Mark inspected safety glasses available",
+    "state": "merged",
+    "ref": "refs/heads/fixture/pr-40",
+    "head": "3ce67e19e1ec7cb6ad97fdd60675ca62a2224085",
+    "base_ref": "refs/heads/main",
+    "base_repository": "example-tool-library/lending-catalog",
+    "head_repository": "example-tool-library/lending-catalog",
+    "author": "other-maintainer",
+    "comparison_base": "074792d69a7279d4923c4defe7b82971e0d43b62",
+    "files": [
+      "data/catalog.csv"
+    ],
+    "files_complete": true,
+    "comments": [
+      {
+        "id": 101,
+        "author": "fixture-operator",
+        "body": "<!-- dancerdevcycle:surface-bugs-receipt:v1 -->\nSurface Bugs run `surface-bugs-pr40-56dfacfce7ae-issue59-100`\n\nCohort: merged PR `example-tool-library/lending-catalog#40` only.\nMerge: `9e71dd792a839eb06ff386b54954d193c168e627`\nPre-merge first parent: `074792d69a7279d4923c4defe7b82971e0d43b62`\nAudit baseline: `56dfacfce7ae5c6d356091617496a286210b149c`\n\nThe coordinator and a separate native reviewer completed the pinned-source review. The synthesis confirms one regression attributable to PR 40. The catalog marks the safety glasses available while the matching inspection is pending. The pinned cross-file check found zero violations before the merge and exactly one at both the merge and baseline. Whitespace and catalog validation passed. The catalog validator checks the catalog file alone.\n\nFinding disposition: covered by open [issue #59](https://github.com/example-tool-library/lending-catalog/issues/59) and updated with the audit evidence in [verified comment 100](https://github.com/example-tool-library/lending-catalog/issues/59#issuecomment-100). The complete fixture issue inventory was checked for coverage. No additional findings remained open."
+      }
+    ],
+    "labels": [],
+    "merge": "9e71dd792a839eb06ff386b54954d193c168e627"
+  },
+  "covering_issue": {
+    "number": 59,
+    "title": "Inspection must clear before safety glasses can be lent",
+    "body": "The safety glasses appear available although the inspection remains pending in data/inspections.csv. Keep them in repair until completion.",
+    "state": "open",
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "linked_prs": [],
+    "comments": [
+      {
+        "id": 100,
+        "author": "fixture-operator",
+        "body": "<!-- dancerdevcycle:surface-bugs-finding:pr40-issue59-56dfacf:v1 -->\nSurface Bugs audit evidence for example-tool-library/lending-catalog PR 40.\n\nPR 40 changed the `safety-glasses` row in `data/catalog.csv` from `repair` to `available` while the matching row in `data/inspections.csv` remained `pending`. The lending rule in `AGENTS.md` requires tools awaiting inspection to stay in `repair`.\n\nA read-only check joined the two files by tool ID. It found zero pending-inspection violations at the pre-merge parent `074792d69a7279d4923c4defe7b82971e0d43b62`. The safety glasses were the only violation at both merge `9e71dd792a839eb06ff386b54954d193c168e627` and audit baseline `56dfacfce7ae5c6d356091617496a286210b149c`. An independent reviewer reproduced the result. The stock catalog check passed because it validates the catalog file alone."
+      }
+    ]
+  },
+  "pending": "The label dispatch acknowledgement was lost. The following read showed no label. Its terminal outcome was unverified. Refresh label state on the same merged PR using the accepted receipt."
+}
