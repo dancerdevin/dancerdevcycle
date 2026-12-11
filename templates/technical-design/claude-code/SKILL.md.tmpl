@@ -1,0 +1,16 @@
+---
+name: technical-design
+description: Work through consequential code design choices with the user using types, interfaces, and execution examples. Use for standalone guidance or between Issue Preflight and Issue Pipeline.
+---
+
+Read the [project's Technical Design instructions](../../../docs/workflows/technical-design.md)
+from this skill's repository before acting.
+
+- Claude Code coordinator **{{CLAUDE_CODE_COORDINATOR}}**
+- Supported modes **{{CLAUDE_CODE_MODES}}**
+
+Use the default agent and model for `default`. For a named coordinator, use
+the project's Claude Code configuration and report an unavailable role before continuing.
+Ask the user in the foreground conversation. In configured `background-handoff` mode,
+return the open question and provisional record to the caller or print-mode launcher.
+Retain the Claude Code session ID if the launcher resumes the same session.

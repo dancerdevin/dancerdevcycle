@@ -8,7 +8,7 @@
 2. Start with the [Tool Library profile](../examples/tool-library/project-profile.toml)
    and edit it for your project. Use the [version 1 profile reference](project-profile.md)
    to choose the workflows and provide the repository slug and base branch. Any
-   nonempty selection of the seven workflows is supported. Each gets a Codex entry,
+   nonempty selection of the eight workflows is supported. Each gets a Codex entry,
    a Claude Code entry, and one shared instruction file. If a later workflow is absent,
    the selected workflow hands its evidence back to the user.
 3. Point `guidance` and `hooks` at files owned by the project. Keep the chosen
@@ -25,7 +25,7 @@ Omit capabilities the project does not supply. The preview lists unconfigured ho
 and GitHub label mappings used by selected workflows. It validates declared guidance
 and hook paths, including paths with spaces, and warns when a reference is untracked.
 References to `.git` metadata are invalid. The helper performs no GitHub calls,
-harness invocations, or hook execution. For example, Design Pass can be selected without a
+harness invocations, or hook execution. For example, UX Design Pass can be selected without a
 browser procedure, and will report unavailable capture when run. Missing required
 verification stays unverified. A missing database hook is normal for a project
 without a test database. See the [optional capability rules](project-profile.md#project-owned-hooks-and-optional-capabilities).
@@ -105,7 +105,7 @@ selection below. Keep its other fields, including the focused procedure path.
 
 ```toml
 workflows = [
-    "shape-issue", "issue-preflight", "issue-pipeline", "design-pass",
+    "shape-issue", "issue-preflight", "technical-design", "issue-pipeline", "design-pass",
     "bugs-and-chores", "cluster-review-and-fix", "surface-bugs",
 ]
 ```
@@ -115,14 +115,14 @@ checkout and compare the complete previews.
 
 ```sh
 profile="$scratch/all-workflows.toml"
-preview="$scratch/all-seven"
+preview="$scratch/all"
 python3 tools/preview_scaffold.py --project "$project" --profile "$profile" --output "$preview"
 python3 tools/preview_scaffold.py --project "$project" --profile "$profile" --output "$scratch/repeat"
 git diff --no-index -- "$preview" "$scratch/repeat"
 git -C "$project" status --short
 ```
 
-Expect 21 files per preview, no differences between previews, and a clean fixture
+Expect 24 files per preview, no differences between previews, and a clean fixture
 status. Each full preview reports eight `Unconfigured` notices. The fixture omits
 the hosted, manual, database, and browser hooks and the four GitHub label mappings
 (`bug`, `chore`, `deferred`, and `sweep_complete`). Its focused-check hook is configured.

@@ -10,7 +10,7 @@ The first snapshot is documented in the [v0.1 release notes](docs/releases/v0.1.
 
 See [v0.1 workflow support](docs/v0.1-support.md) for both harnesses' entry points, prerequisites, verification evidence, and upgrade guidance.
 
-- **Issue to design review** · Shape Issue, Issue Preflight, Issue Pipeline, and Design Pass take a request through decisions, readiness, implementation, and a review of the built experience.
+- **Issue to design review** · Shape Issue and Issue Preflight establish the work. Use Technical Design when you want to talk through implementation choices, Issue Pipeline to implement and verify, and UX Design Pass to review the built experience.
 - **Maintenance** · Bugs and Chores handles a batch of ready issues. Surface Bugs audits merged changes for regressions. Cluster Review and Fix reviews related open pull requests and applies authorized repairs.
 
 See the [issue-to-design workflow contracts](docs/issue-to-design.md), [maintenance workflow contracts](docs/maintenance-workflows.md), and [shared workflow contracts](docs/shared-workflow-contracts.md).
@@ -23,7 +23,7 @@ The [template layout and Shape Issue pilot](docs/template-layout.md) show how to
 The [issue-to-design](docs/issue-to-design-templates.md#review-the-installed-files) and [maintenance](docs/maintenance-template-setup.md#review-the-rendered-files) checklists include example profiles and cases to trace through the previews.
 The [Git source contract](docs/git-source.md) covers pinned revisions, owned worktrees, and PR unions.
 The [GitHub operations contract](docs/github-operations.md) covers shared handoffs and interrupted writes.
-The [Design Pass capture contract](docs/design-pass-capture.md) covers optional browser setup and evidence for a design review.
+The [UX Design Pass capture contract](docs/design-pass-capture.md) covers optional browser setup and evidence for a design review.
 
 ## Verification
 

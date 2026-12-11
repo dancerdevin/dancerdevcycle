@@ -1,6 +1,6 @@
 # Fictional render preview. The named roles and paths are substitution inputs.
 version = 1
-workflows = ["shape-issue", "issue-preflight", "issue-pipeline", "design-pass"]
+workflows = ["shape-issue", "issue-preflight", "technical-design", "issue-pipeline", "design-pass"]
 
 [repository]
 slug = "example-tool-library/lending-catalog"

@@ -11,7 +11,7 @@ from pathlib import Path
 
 KIT = Path(__file__).resolve().parents[1]
 ALL_WORKFLOWS = (
-    "shape-issue", "issue-preflight", "issue-pipeline", "design-pass",
+    "shape-issue", "issue-preflight", "technical-design", "issue-pipeline", "design-pass",
     "bugs-and-chores", "cluster-review-and-fix", "surface-bugs",
 )
 
@@ -61,7 +61,7 @@ class PreviewScaffoldTest(unittest.TestCase):
                 "hooks.hosted", "hooks.manual",
             ))
 
-        self.assertEqual(len(list(full.rglob("*.md"))), 21)
+        self.assertEqual(len(list(full.rglob("*.md"))), 24)
         subprocess.run(["git", "diff", "--no-index", "--", full, repeat], check=True)
         for workflow_id in ALL_WORKFLOWS:
             shared = full / f"docs/workflows/{workflow_id}.md"
@@ -79,6 +79,24 @@ class PreviewScaffoldTest(unittest.TestCase):
         self.assertIn("- Focused check procedure **`docs/Focused checks.md`**", pipeline.read_text())
         status = subprocess.check_output(["git", "-C", self.project, "status", "--short"], text=True)
         self.assertEqual(status, "")
+
+    def test_technical_design_is_opt_in(self):
+        for selection in (("technical-design",), ("issue-preflight", "issue-pipeline", "design-pass")):
+            with self.subTest(workflows=selection):
+                profile = self.scratch / "selected.toml"
+                workflows = ", ".join(f'"{workflow}"' for workflow in selection)
+                profile.write_text(self.profile.read_text().replace('"shape-issue"', workflows))
+                output = self.scratch / selection[0]
+                result = self.preview(output, profile)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                paths = {path.relative_to(output).as_posix() for path in output.rglob("*.md")}
+                expected = {f"docs/workflows/{workflow}.md" for workflow in selection}
+                expected.update(
+                    f"{harness}/skills/{workflow}/SKILL.md"
+                    for harness in (".agents", ".claude")
+                    for workflow in selection
+                )
+                self.assertEqual(paths, expected)
 
     def test_configured_profiles_preserve_harness_values_and_project_references(self):
         for name in ("issue-to-design", "maintenance"):

@@ -17,8 +17,9 @@ effect for a new decision.
 | --- | --- |
 | Shape Issue | A regular shaping request produces a draft. Approval of the exact publication can authorize a decision comment, a new issue with its decision record, or attribution on a covering issue. Include any proposed metadata change in the approval. |
 | Issue Preflight | A readiness assessment produces evidence and a recommendation. An approved disposition can authorize the specified issue edits, sub-issue changes, relationships, or closure. |
+| Technical Design | A design discussion produces sketches and a Markdown handoff. Save it where the project keeps decisions when requested. Publishing it to GitHub requires approval. |
 | Issue Pipeline | An implementation request supports local work on one ready issue and an eligible claim where the project uses claims and the run grants that authority. PR publication and filing deferred issues are separately authorized effects. |
-| Design Pass | A review produces findings. Approval of specified fixes authorizes local changes on the verified source and their recheck. Use the project's publication authority for pushes, PRs, comments, or follow-up issues. |
+| UX Design Pass | A review produces findings. Approval of specified fixes authorizes local changes on the verified source and their recheck. Use the project's publication authority for pushes, PRs, comments, or follow-up issues. |
 | Bugs and Chores | A standalone implementation run authorizes eligible claims and initial publication of the reviewed, verified branch heads, including the normal push and PR creation. Follow the required CI. Deferred sibling filings have their own authority. A selection-only request returns the proposed cohort and rationale. |
 | Cluster Review and Fix | A write-enabled review run authorizes scoped review comments and deduplicated follow-ups for confirmed findings. A normal repair push requires a same-repository branch owned by the authenticated user, explicitly named by the user in that repair run, or opted in by its PR author. Recheck that authority before pushing the exact eligible head. Other PRs remain review-only. |
 | Surface Bugs | An audit can establish exact issue coverage through reads. Filing or commenting on findings needs issue-write authority. Shared completion needs separate authority for the selected cohort, with a verified receipt comment before the completion label. |
@@ -123,6 +124,7 @@ same decisions, authority, and evidence are required in either harness.
 
 | Case | Expected behavior |
 | --- | --- |
+| Technical Design | A design discussion produces sketches and a Markdown handoff. Save it where the project keeps decisions when requested. Publishing it to GitHub requires approval. |
 | Issue Pipeline encounters an open product decision | The affected work pauses before implementation. The approved answer and verified source travel with the continuation. |
 | Bugs and Chores receives a selection-only request, then a normal implementation request | Selection does not assign or publish. The authorized implementation can claim eligible issues and publish their verified heads without a second approval for effects already covered. |
 | A local-only implementation and an advisory review are requested with a signed-in GitHub account | Local-only work may prepare scoped changes and inspect eligibility. The advisory run reports findings. Neither run makes GitHub writes. |

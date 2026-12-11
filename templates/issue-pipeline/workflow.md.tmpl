@@ -32,6 +32,13 @@ under the project's convention. Check current assignees and linked work before r
 eligibility. An advisory run reports its assessment.
 A local-only run checks eligibility through reads and leaves remote state unchanged.
 
+If the user or Preflight handoff supplies a Technical Design record, read it and verify
+its issue, scope, and source. Recheck affected decisions against the pinned base when
+source has moved. Discuss any conflict or missing evidence with the user before relying on
+the affected decision. Keep accepted decisions, rationale, and verification implications
+in the plan. Surface any open choice that affects implementation and pause dependent
+work until the user settles it. A ready issue can also start directly from Preflight.
+
 Carry forward approved decisions, constraints, and exclusions. Ask about outstanding
 product or policy choices and any later conflicts, including whether newly discovered
 related scope belongs in this change or should be deferred. State the options and affected
@@ -131,10 +138,10 @@ read leaves the effect unknown. Retry at most once after affirmative evidence of
 non-application and rechecking the same authority, target and source. Respect provider
 conflicts and policy refusals.
 
-When Design Pass is installed for the active harness and the change is user-facing,
-hand over the exact reviewed candidate to build, affected journeys, states and approved
-decisions, and known verification gaps. If Design Pass is absent, give the same evidence
-to the user. With authorization, put a shareable summary on the issue, PR, or versioned
+When UX Design Pass (`design-pass`) is installed for the active harness and the change
+is user-facing, hand over the exact reviewed candidate to build, affected journeys,
+states and approved decisions, and known verification gaps. If UX Design Pass is
+absent, give the same evidence to the user. With authorization, put a shareable summary on the issue, PR, or versioned
 project record for another clone. Keep private drafts, raw evidence, and worktree and
 database ownership with the original run.
 

@@ -19,8 +19,9 @@ and the [shared workflow contracts](shared-workflow-contracts.md).
 | `repository.branch_prefix` | Optional string, default `issue-`. Name issue branches `<prefix><issue-number>-<slug>`, with a positive issue number and a nonempty lowercase slug using letters, digits, and hyphens. Validate the resulting Git branch name and check for an existing branch before use. A project can use `work/issue-` for names such as `work/issue-42-catalog-filter`. The [Git source contract](git-source.md) covers operational refs and worktree ownership. |
 | `workflows` | Required nonempty list of distinct workflow IDs from the list below. Guided setup installs the selected workflows for both harnesses. Workflows can hand off to the next stage when it is installed. Otherwise, retain the same handoff evidence for the user. |
 
-Supported workflow IDs are `shape-issue`, `issue-preflight`, `issue-pipeline`, `design-pass`,
-`bugs-and-chores`, `surface-bugs`, and `cluster-review-and-fix`.
+Supported workflow IDs are `shape-issue`, `issue-preflight`, `technical-design`,
+`issue-pipeline`, `design-pass` (UX Design Pass), `bugs-and-chores`, `surface-bugs`,
+and `cluster-review-and-fix`.
 
 ## Labels, claims, and guidance
 
@@ -66,7 +67,7 @@ Use the optional `roles` table within each harness to map these shared roles.
 | `coordinator` | Own the workflow, its decisions, the accepted plan, and the handoff. |
 | `implementer` | Carry out the approved change within its scope. |
 | `reviewer` | Independently assess the plan, code, or repair as required. |
-| `fresh_reader` | Read Design Pass evidence with only the persona, task, and captures. |
+| `fresh_reader` | Read UX Design Pass evidence with only the persona, task, and captures. |
 
 Each role value is a nonempty harness-specific agent reference or `"default"`. An omitted
 role also uses the harness's default agent and model selection for that role. Use a named
@@ -106,7 +107,7 @@ details, and database lifecycle in those hooks and the project's guidance.
 | `hosted` | Observe the project's required hosted checks for the exact PR revision. |
 | `manual` | Name operator-run checks and describe how to record their evidence. |
 | `database` | Provide optional isolated database setup and cleanup for applicable checks. |
-| `browser` | Provide the project setup and capture procedure under the [Design Pass capture contract](design-pass-capture.md). |
+| `browser` | Provide the project setup and capture procedure under the [UX Design Pass capture contract](design-pass-capture.md). |
 
 Omit an unused optional hook. For example, a project without a test database omits
 `database`. An enabled workflow can still encounter unavailable capabilities. Design

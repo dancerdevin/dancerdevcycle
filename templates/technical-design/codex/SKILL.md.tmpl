@@ -1,0 +1,16 @@
+---
+name: technical-design
+description: Work through consequential code design choices with the user using types, interfaces, and execution examples. Use for standalone guidance or between Issue Preflight and Issue Pipeline.
+---
+
+Read the [project's Technical Design instructions](../../../docs/workflows/technical-design.md)
+from this skill's repository before acting.
+
+- Codex coordinator **{{CODEX_COORDINATOR}}**
+- Supported modes **{{CODEX_MODES}}**
+
+Use the default agent and model for `default`. For a named coordinator, use
+the project's Codex configuration and report an unavailable role before continuing.
+Ask the user in the interactive conversation. In configured `background-handoff` mode,
+return the open question and provisional record to the launcher. Retain the Codex
+session ID if the launcher resumes the same session.
