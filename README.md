@@ -6,6 +6,8 @@ Guided setup helps you choose workflows, supply your repository's conventions, a
 
 ## Workflows
 
+See [v0.1 workflow support](docs/v0.1-support.md) for both harnesses' entry points, prerequisites, verification evidence, and upgrade guidance.
+
 - **Issue to design review** · Shape Issue, Issue Preflight, Issue Pipeline, and Design Pass take a request through decisions, readiness, implementation, and a review of the built experience.
 - **Maintenance** · Bugs and Chores handles a batch of ready issues. Surface Bugs audits merged changes for regressions. Cluster Review and Fix reviews related open pull requests and applies authorized repairs.
 
