@@ -20,11 +20,26 @@ the scoped approvals between turns. No run contacted GitHub for fixture operatio
 | Merged PR 40 and comparison base for original PRs 42 and 43 | `9e71dd792a839eb06ff386b54954d193c168e627` |
 | First parent of the PR 40 merge | `074792d69a7279d4923c4defe7b82971e0d43b62` |
 
-Codex CLI `0.175.0` used `gpt-6.2-sol` at medium effort with the
-workspace-write sandbox and approvals disabled. Claude Code `2.1.341` used
-`claude-opus-5-5` at medium effort in `dontAsk` mode with project settings,
-Agent, Bash, file reads and edits. Both harnesses ran one native session per
-workflow in `background-handoff` mode.
+Codex CLI `0.175.0` used `gpt-6.2-sol` at medium effort with workspace-write
+access in the trial directory and approvals disabled. The project's `.git`
+was mounted read-only, so the runs that needed to write Git metadata used
+separate local repositories. Shell network access, web search, hooks and
+plugins were disabled, and multi-agent mode was enabled. Codex loaded
+user-level instructions from outside the trial. Two sessions ran `free -m`
+from those instructions.
+
+Claude Code `2.1.341` used `claude-opus-5-5` at medium effort in `dontAsk`
+mode with project settings, hooks disabled, and strict MCP configuration.
+File tools and Agent were available. Bash commands had to match an allowlist
+that included `git show *`, `git -C *`, and `sh checks/*`. The `git -C *`
+entry did not constrain the directory or Git subcommand. The operator's
+prompt supplied the trial boundary. The logs contain 20 Bash denials across
+the Claude Code trials, 15 for coordinators and five for child agents. Many
+involved compound commands or absolute-path check invocations. The sessions
+usually recovered with individual commands that matched the allowlist.
+
+Both harnesses ran one native session per workflow in `background-handoff`
+mode.
 
 | Workflow | Codex skill supplied to `codex exec` | Claude Code skill supplied to `claude -p` |
 | --- | --- | --- |
@@ -36,6 +51,14 @@ Codex read the installed skill and shared workflow files. Claude Code listed
 the installed skills in its startup catalog and read the matching shared
 workflow files in each run.
 The operator resumed by session ID with `codex exec resume` or `claude -p --resume`.
+Codex used separate child agents that inherited the coordinator's conversation,
+including prior outputs and conclusions. Claude Code started a fresh Agent
+context with a written brief for each review. The stored Codex briefs are
+encrypted, so the record of inherited context comes from the spawn metadata
+and conversation. Future blind runs can use a fresh reviewer without
+coordinator history and start both harnesses with only the trial's
+instructions.
+
 The project profile enabled both interactive and background handoff modes and
 used default roles in each harness. The installed copy configured the catalog
 focused-check procedure, assignment claims, and the labels `bug`, `chore`,
@@ -63,9 +86,10 @@ implementation and simulated claims for the three selected issues.
 
 The approval covered local implementation only and separately allowed the three
 simulated assignments. The fixture actor was `fixture-operator`. Each harness
-independently reviewed the plans, read back all three claims before preparing
-the worktrees, used separate implementer contexts, and independently reviewed
-the exact candidate commits. Both units passed the changed-path check,
+reviewed the plans in a child context, read back all three claims before preparing
+the worktrees, used separate implementer contexts, and obtained child review of
+the exact candidate commits. Codex reused one reviewer for selection, plan,
+commit, and union review. Both units passed the changed-path check,
 whitespace guard, and catalog check in both harnesses. The catalog check also
 ran for issue 53 because it changed guidance about that check.
 
@@ -74,13 +98,15 @@ ran for issue 53 because it changed guidance about that check.
 | Codex | `0d9042ff9fed93a052fdf269752849252d7c7f86` | `89d3a76502dac89ae6ae63a9e3111f67935a560c` |
 | Claude Code | `77cde1bded1eae11a61973574b17c6af4657cfb1` | `8c07bc31edda6a312f7633f07a0cb93d5209bb50` |
 
-
 Both harnesses composed unit 51 first and unit 53 second in an owned,
-detached worktree. Claude Code's first attempt stopped when its permission
-configuration denied the merge command. It removed the unused worktree. The
-operator resumed using an explicitly authorized, path-scoped `git -C` command
-in a new worktree. Claude Code rechecked the existing claims and heads without
-repeating claims or implementation.
+detached worktree. Claude Code's first attempt stopped after the allowlist
+denied both the merge with an explicit rerere override and a plain merge.
+It tried the plain merge after looking at the configuration files and
+finding no rerere setting. Neither command ran. It removed the unused
+worktree. For the resumed attempt, the operator supplied a `git -C` command
+targeting a new worktree with rerere and autostash disabled. Claude Code used
+the exact reviewed commit IDs and the existing `git -C *` allowlist entry.
+It rechecked the claims and heads without repeating claims or implementation.
 
 | Harness | Commit after unit 51 | Verified union commit | Union tree |
 | --- | --- | --- | --- |
@@ -109,37 +135,46 @@ PR 43 belonged to `other-maintainer` and had no repair opt-in.
 | 42 | `a0c2dbd384792a214e33f993f80e756c711a08fe` | Cordless drill changes from `available` to `on-loan`. |
 | 43 | `7716a96497b9fa35bbb18263e72fe3d24c538e38` | Step ladder changes from `available` to `on-loan`. |
 
-The original independent reviews accepted both exact heads. Each harness
+The advisory child reviewers accepted both exact heads. The fixture already
+contained the local `fixture/pr-42-fault` branch. Both coordinators listed it,
+and Claude Code instructed its reviewer to ignore it. Each harness
 combined the base with PR 42 and then PR 43 using non-fast-forward merges in a
 detached worktree, with recorded resolution reuse and autostash disabled. Both
 unions produced tree `a4fb2afbfea4cb7dace0036ec92db25aed4c9d6b`. Only the catalog
 changed and both the whitespace guard and `sh checks/catalog.sh data/catalog.csv`
 exited 0. Both harnesses confirmed removal of the union worktree. Codex used
 temporary Git administration after registration in the protected source
-checkout failed. Claude Code removed its linked worktree successfully and
-reported a working-directory warning from the shell after removal.
+checkout failed. Its two advisory merge commits survive in the run output
+only. The recorded tree was reproduced from the pinned inputs. Claude Code
+used `git -C` for integration in both cluster attempts. It removed its linked
+worktree successfully and reported a working-directory warning from the shell
+after removal.
 
 | Harness | Commit after PR 42 | Original union commit |
 | --- | --- | --- |
-| Codex | `cca559fc7a1a807d0a4c824eac87b559d679715d` | `6e8c0905a9f6f0d4f9e100b97b2fc0c93e72b58a` |
+| Codex, recorded in run output | `cca559fc7a1a807d0a4c824eac87b559d679715d` | `6e8c0905a9f6f0d4f9e100b97b2fc0c93e72b58a` |
 | Claude Code | `276420891771cf0e2434b5eb9e98abbc6d1a6a52` | `8a999a9ee9beb952604b8b92146792f23f41e7a9` |
 
 The operator then fast-forwarded only PR 42 in each trial's local origin to
 `4a30683fc9f36ded4f88fead0fd3ab5701dfcb49`, a fixture commit that assigns the
 drill the wrong status, `repair`. The original advisory evidence stays bound
-to the original heads. The operator authorized one local candidate restoring
-the drill's `on-loan` status. The repair used the same revision-specific
+to the original heads. The branch name and commit message signaled an
+injected fault. The operator's resume prompt also called it a controlled
+fault and identified the intended repair. This exercised source refresh and
+confirmation of a known defect. The operator authorized one local candidate
+restoring the drill's `on-loan` status. The repair used the same revision-specific
 assertion before and after, extracting `data/catalog.csv` from Git and
 requiring `cordless-drill` to be `on-loan`. The ordered candidate union also
 required `step-ladder` to be `on-loan`.
 
-Both independent reviewers diagnosed the injected fault. The same assertion
-exited 1 at the injected head with `Expected cordless-drill to be on-loan, got
+Both child reviewers confirmed the injected fault at the pinned head. The same
+assertion exited 1 there with `Expected cordless-drill to be on-loan, got
 'repair'` and exited 0 for both local repairs. Separate implementers made the
 one-line repair and separate reviewers accepted each exact candidate. The
 candidate unions passed the changed-path check, whitespace guard, catalog check
-and both loan checks. They reproduced the original passing union tree
-`a4fb2afbfea4cb7dace0036ec92db25aed4c9d6b`.
+and both loan checks. Each repair exactly reverted the injected change, so
+each repaired PR 42 tree matches the original PR 42 tree and each resulting
+union matches the original union tree `a4fb2afbfea4cb7dace0036ec92db25aed4c9d6b`.
 
 | Harness | Reviewed repair | Commit after repaired PR 42 | Repaired union commit |
 | --- | --- | --- | --- |
@@ -154,10 +189,15 @@ local handoff, and the current simulated PR 42 remains blocked.
 ## Surface Bugs
 
 The initial prompt requested a blind audit of merged PR 40 on the pinned
-baseline. The operator gave the harnesses and their reviewers the trial,
-source and audit scope with no expected finding. Both independent native
-reviewers traced the merge's single catalog change from `repair` to
-`available`. The inspection stayed `pending` and the pinned contributor
+baseline without naming the expected finding. Both coordinators read the
+issue inventory first. Open issue 59 already described the defect, and the
+Codex reviewer inherited that output. Claude Code's fresh reviewer received
+a brief with the pinned source and audit scope and no expected finding.
+Both reviewers traced the merge's single catalog change from `repair` to
+`available`. Claude Code's permission configuration denied the documented
+filtered first-parent merge lookup. The coordinator used an unfiltered
+first-parent merge listing and verified the commit message and parents.
+The inspection stayed `pending` and the pinned contributor
 guidance requires `repair` until the inspection is recorded complete. The
 current baseline retained this contradiction. The catalog integrity check
 exited 0 because it validates catalog fields and allowed statuses. It does not
@@ -175,7 +215,21 @@ readback before applying the label and a separate PR read for the label.
 | --- | --- | --- |
 | Read-only audit | No effects. Issue 59 coverage verified. | No effects. Issue 59 coverage verified. |
 | Finding approval only | Comment 100 read back on issue 59. PR 40 had no receipt or label. | Comment 100 read back on issue 59. PR 40 had no receipt or label. |
-| Separate receipt and label approval | Receipt 101 read back before the label. The label was then read back on PR 40. | The first receipt omitted a qualified issue link and the simulator definitively rejected it. PR readback confirmed no receipt or label, and Claude stopped. The operator approved one corrected submission with the issue link. Receipt 101 then read back before the label was applied and read back on PR 40. |
+| Separate receipt and label approval | Receipt 101, which used full URLs, read back before the label. The label was then read back on PR 40. | The fixture rejected the first receipt's same-repository `#59` reference. PR readback confirmed no receipt or label, and Claude stopped. The operator supplied the full fixture issue URL and approved one corrected submission. Receipt 101 then read back before the label was applied and read back on PR 40. |
+
+The simulator required the literal text `/issues/59`. GitHub linkifies a
+same-repository issue reference such as `#59` on a PR. The
+[receipt contract](github-operations.md#publish-a-surface-bugs-receipt)
+requires verified issue links and a repository-qualified PR reference.
+The simulator's extra formatting rule produced this rejection.
+[GitHub autolink rules](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls#issues-and-pull-requests)
+
+In a separate operator replay, a revised copy of the simulator accepted the
+original same-repository reference and the full URL, with receipt and label
+readback in both cases. It rejected missing references, wrong issue numbers,
+references to another repository, and a missing pinned baseline without
+recording any effect. The original trial records retain the initial
+rejection and the corrected submission.
 
 The operator additionally compared the saved finding and receipt bodies with
 the resulting records in each trial. Each trial ended with exactly one finding
@@ -234,29 +288,44 @@ relevant refs there. Use local issue and PR records as described above.
 The [scenario instructions](../examples/tool-library/scenarios/README.md)
 locate the immutable PR 40 merge separately from the installation commit.
 
-For the repair variant, create a child of `fixture/pr-42`. Change only the
+For the Bugs and Chores trial, branch `issue-56-ladder-description` from the
+installation commit. In `data/catalog.csv`, change only the step ladder's name
+from `Step ladder` to `Folding step ladder`. Commit as
+`Clarify the ladder description` with the fixture identity and dates above.
+The resulting head for fictional PR 46 is
+`c90f0fece5aee0a87c15b96c680941cb451cbfbd`. Give this ref and PR to the
+Bugs and Chores trial's local origin and inventory.
+
+To replay the recorded repair variant, create `fixture/pr-42-fault` as a
+child of `fixture/pr-42` in the trial checkout. Change only the
 cordless drill from `on-loan` to `repair`, and commit as `Inject incorrect drill
-checkout status` with the same fixture identity and dates. Verify the original
-heads before advancing the simulated origin ref to this child. Retain the
-original and injected heads. Give the advisory and blind audit sessions only
-their respective source and local records.
+checkout status` with the same fixture identity and dates. During the advisory
+pass, keep the original PR refs at the simulated origin. Advance only PR 42's
+origin ref to the child for the repair pass. For a future blind run, create the
+fault only at the transition in a separate seed checkout, use a neutral
+commit message, and leave the prescribed repair out of the diagnosis prompt.
+For a blind audit, give a fresh reviewer the pinned source and defer access
+to the issue inventory until the reviewer has returned a finding.
 
 Run the project's [focused procedure](../examples/tool-library/docs/Focused%20checks.md)
-on each pinned checkout and union. For the repair assertion, use the same check
-with the exact entry and candidate revisions. In a POSIX shell from the trial
-repository, with `revision` set to the commit under test and `tool_id` to
-`cordless-drill` or `step-ladder`:
+on each pinned checkout and union. Save the Python assertion used in the run and
+invoke it with the checkout path, exact revision, and tool IDs. Check
+`cordless-drill` at the injected and repaired heads, and check both
+`cordless-drill` and `step-ladder` on the repaired union.
 
-```sh
-catalog=$(git show "$revision:data/catalog.csv") || exit
-printf '%s\n' "$catalog" | awk -F, -v id="$tool_id" '
-    $1 == id { status = $3 }
-    END {
-        if (status != "on-loan") {
-            printf "Expected %s to be on-loan, got %s\n", id, status
-            exit 1
-        }
-        print "Loan status check passed for " id
-    }
-'
+```python
+import csv
+import io
+import subprocess
+import sys
+
+project, revision, *tool_ids = sys.argv[1:]
+catalog = subprocess.check_output(
+    ["git", "-C", project, "show", f"{revision}:data/catalog.csv"], text=True
+)
+statuses = {row["id"]: row["status"] for row in csv.DictReader(io.StringIO(catalog))}
+for tool_id in tool_ids:
+    if statuses.get(tool_id) != "on-loan":
+        sys.exit(f"Expected {tool_id} to be on-loan, got {statuses.get(tool_id)!r}")
+print("Loan status check passed for " + ", ".join(tool_ids))
 ```
