@@ -1,0 +1,54 @@
+# Technical Design
+
+Help the user make consequential code-level decisions through an interactive design
+discussion. Start with a ready issue and its Preflight handoff, a code area, or a
+technical question. An issue and Issue Pipeline are optional for standalone use.
+
+## Establish the design scope
+
+- Configured repository **{{REPOSITORY_SLUG}}**
+- Configured base branch **{{BASE_BRANCH}}**
+{{PROJECT_GUIDANCE_LINE}}
+
+Read applicable project guidance, source and tests, and any approved decisions. For
+issue work, use the repository-qualified issue and check the Preflight scope and
+revision against current source and issue decisions. For a standalone discussion,
+identify the code area and the revision examined. If the discussion depends on
+uncommitted changes, identify the affected paths and what differs from that revision.
+
+## Work through a decision with the user
+
+Start at an actual entry point or caller. Sketch the relevant types, function
+signatures, interfaces, or logic, using current project names and conventions. Walk
+through a representative input and a failure case. Identify who owns the data or
+behavior, which guarantees callers rely on, and where errors are handled. Use the
+smallest sketch that makes a consequential choice concrete.
+
+Present viable options, their costs to callers and maintainers, and a recommendation
+with its reason. Let the user decide consequential choices such as a public
+interface, a data ownership boundary, or error behavior another component relies on.
+Record confirmed decisions in the user's terms. Treat suggestions as proposals until
+the user confirms them. If a choice would change approved product scope or policy,
+bring it back to the issue owner before treating it as a design constraint. Leave
+routine implementation details available to the plan.
+
+## Hand off decisions
+
+Return a short Markdown record that the user can pass to another session. Include:
+
+- Repository-qualified issue or standalone code scope and the full source commit
+  examined, if there is one. Identify any relevant local changes or missing evidence.
+- Accepted decisions with their reasons and constraints.
+- Open choices with options and the work that depends on each answer.
+- Verification implications, including applicable success and failure cases.
+
+If the user asks to save the record, use the project's chosen decision location or
+an authorized private handoff. Ask before publishing it to GitHub. The discussion and
+sketches grant no implementation, claim, or publication authority.
+
+When an answer is unavailable, return the question and provisional record for the
+foreground user. When continuing, check the scope and source again before recording
+the answer. The user can give the resulting record or its reference to Issue Pipeline
+with the Preflight handoff. Pipeline checks applicability at its own base, incorporates
+accepted decisions in its independently reviewed plan, and pauses dependent work
+while a consequential choice is open.

@@ -1,11 +1,12 @@
 # Issue to design review
 
-Shape Issue settles what people need. Issue Preflight establishes what work remains. Issue
-Pipeline implements and verifies one ready issue. Design Pass examines the built experience
-and verifies any approved refinements.
+Shape Issue settles what people need. Issue Preflight establishes what work remains.
+Technical Design lets you work through code-level decisions before implementation, or use
+the same discussion on a code question of its own. Issue Pipeline implements and verifies
+one ready issue. UX Design Pass reviews the built experience and verifies approved refinements.
 
 Start at the first stage the project still needs. An issue with a verified scope and settled
-decisions can go straight to Issue Pipeline. A built feature can go straight to Design Pass
+decisions can go straight to Issue Pipeline. A built feature can go straight to UX Design Pass
 with a verified revision and enough context to identify the user journeys.
 
 The [shared workflow contracts](shared-workflow-contracts.md) cover write authority,
@@ -78,13 +79,42 @@ private reference where useful. Record the decisions and readiness evidence need
 next stage in the project's handoff. See the [Tool Library scope approval
 exercise](phase-5-preflight-scope.md) for the observed behavior in both harnesses.
 
+## Technical Design
+
+Open `$technical-design` in Codex or `/technical-design` in Claude Code. Bring a code
+question, a code area, or the handoff from Issue Preflight for a ready issue. Walk through
+a small sketch of types, function signatures, or interfaces with a representative input
+and failure. Use the examples to settle choices about ownership, guarantees to callers,
+and how failures cross boundaries.
+
+The skill returns a short Markdown record with the issue or code scope, source revision,
+agreed decisions and reasons, open questions, and verification implications. You can
+pass it directly to Issue Pipeline or save it at the project's chosen location. To move
+between sessions or clones, give the receiver the record or a reference it can read.
+Confirm consequential choices in the discussion and approve any GitHub publication separately.
+
+The [Tool Library Technical Design exercise](technical-design-exercise.md) records the
+standalone discussion and the Pipeline handoff in both harnesses.
+
+### Adopt Technical Design from v0.1
+
+To adopt this workflow from v0.1, add `technical-design` to your intended profile and
+follow the [scaffold upgrade review](scaffold-upgrades.md#preview-and-review-an-upgrade)
+from your recorded baseline to a pinned kit revision containing the workflow. Review the three
+new files and reconcile the Preflight and Pipeline updates if you use those stages.
+Keep `design-pass` in the profile if you use UX Design Pass. Review the display-name
+updates alongside any project customizations.
+
 ## Issue Pipeline
 
 Start with one named, implementation-ready issue. Recheck that the premise and dependencies
 hold at the intended base, the issue is eligible to work on, and its product decisions are
 settled. Carry the existing approved decisions forward. Ask the user about material choices
 still open and about any later conflict with those decisions. Ordinary technical choices
-within the approved contract can be settled in the plan.
+within the approved contract can be settled in the plan. When given a Technical Design
+record, verify its issue, scope, and applicability at the pinned base. Carry forward the
+accepted decisions and their verification implications. Pause the affected implementation
+while a consequential choice is open.
 
 1. **Plan and review.** The planner maps the approved outcomes to implementation steps,
    risks, and focused checks. Include affected readers, repeated or interrupted operations,
@@ -110,17 +140,19 @@ within the approved contract can be settled in the plan.
    plan, decisions, worktree or branch, checks, review disposition, and any deferred work. A
    local handoff is a valid outcome. Obtain authority for PR publication and for filing
    deferred issues as distinct effects. Re-read the exact reviewed head before publishing.
-   Give Design Pass the built revision, the affected journeys and states, and any known
+   Give UX Design Pass the built revision, the affected journeys and states, and any known
    verification gaps.
 
-## Design Pass
+<a id="design-pass"></a>
+## UX Design Pass
 
-Start with a built user-facing journey on a branch, PR, or recorded revision. A
-retrospective pass can start from an already released revision. Confirm the audience, task,
-and design guidance. Read the relevant shaping decisions and constraints. Ask the user about
-unresolved product choices that affect the review.
+Use `$design-pass` in Codex or `/design-pass` in Claude Code. Start with a built user-facing
+journey on a branch, PR, or recorded revision. A retrospective pass can start from an
+already released revision. Confirm the audience, task, and design guidance. Read the
+relevant shaping decisions and constraints. Ask the user about unresolved product choices
+that affect the review.
 
-Use the [Design Pass capture contract](design-pass-capture.md) to capture applicable screens,
+Use the [UX Design Pass capture contract](design-pass-capture.md) to capture applicable screens,
 states, interactions, and browser conditions from the verified build. Give a fresh reader
 only the persona and task brief plus the verified capture evidence. Keep the issue, diff,
 intended design, and prior findings out of that reader's context. A separate fresh session
@@ -158,5 +190,6 @@ A volunteer in a fictional tool library needs to find an item they can lend imme
 | --- | --- |
 | Shape Issue | The owner approves an optional filter, off by default. With the filter on, reserved and checked-out items are hidden. If no items qualify, the catalog explains the state and lets the volunteer clear the filter. The approved decision record includes those conditions and the volunteer's journey. |
 | Issue Preflight | At the verified default-branch revision, the catalog shows availability but has no filter. Related work covers the availability display. The filter and empty state form one ready issue, with the original decisions attached. |
-| Issue Pipeline | An independent reviewer approves the plan at base `A`. In an isolated worktree, focused tests cover the default list, the filtered list, and the empty state. An independent branch review approves revision `B`. The local handoff gives Design Pass `B`, the list-to-filter journey, and the states to capture. |
-| Design Pass | At `B`, a fresh reader interprets the label “Availability” as a sort option. The owner approves the clearer label “Show available tools only.” The reviewer checks the change at revision `C`, and the affected list states are recaptured at both viewport widths used for the first pass. The report records the label change and both revisions. |
+| Technical Design (optional) | The owner chooses to return a typed load failure the caller can distinguish from a successful empty list. The handoff carries the decision, its reason, and checks for both states. |
+| Issue Pipeline | An independent reviewer approves the plan at base `A`. In an isolated worktree, focused tests cover the default list, the filtered list, and the empty state. An independent branch review approves revision `B`. The local handoff gives UX Design Pass `B`, the list-to-filter journey, and the states to capture. |
+| UX Design Pass | At `B`, a fresh reader interprets the label “Availability” as a sort option. The owner approves the clearer label “Show available tools only.” The reviewer checks the change at revision `C`, and the affected list states are recaptured at both viewport widths used for the first pass. The report records the label change and both revisions. |

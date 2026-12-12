@@ -72,6 +72,6 @@ catalog smoke check is independent of this hook. Use the
 [cleanup replay tools](cleanup/README.md) to rerun the local SQLite and
 worktree interruption cases with a registered consumer.
 
-The [Design Pass browser exercise](../../docs/phase-4-design-pass.md#reproduce-the-browser-exercise)
+The [UX Design Pass browser exercise](../../docs/phase-4-design-pass.md#reproduce-the-browser-exercise)
 adds the optional local catalog view, browser setup, and capture procedure to
-a scratch checkout. Follow the [Design Pass capture contract](../../docs/design-pass-capture.md).
+a scratch checkout. Follow the [UX Design Pass capture contract](../../docs/design-pass-capture.md).

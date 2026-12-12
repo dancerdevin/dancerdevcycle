@@ -14,7 +14,7 @@ from pathlib import Path
 
 KIT = Path(__file__).resolve().parents[1]
 WORKFLOWS = (
-    "shape-issue", "issue-preflight", "issue-pipeline", "design-pass",
+    "shape-issue", "issue-preflight", "technical-design", "issue-pipeline", "design-pass",
     "bugs-and-chores", "cluster-review-and-fix", "surface-bugs",
 )
 DESTINATIONS = {

@@ -1,6 +1,6 @@
 # Fictional render preview of the lifecycle with profile defaults.
 version = 1
-workflows = ["shape-issue", "issue-preflight", "issue-pipeline", "design-pass"]
+workflows = ["shape-issue", "issue-preflight", "technical-design", "issue-pipeline", "design-pass"]
 
 [repository]
 slug = "example-tool-library/lending-catalog"

@@ -1,8 +1,8 @@
-# Design Pass capture
+# UX Design Pass capture
 
-Design Pass uses project-owned setup to observe a built user journey. The capture
+UX Design Pass uses project-owned setup to observe a built user journey. The capture
 contract applies in both Codex and Claude Code. Use the [project profile](project-profile.md)
-for setup and the [Design Pass workflow](issue-to-design.md#design-pass) for review and
+for setup and the [UX Design Pass workflow](issue-to-design.md#ux-design-pass) for review and
 approval. The project supplies its app and browser tools. A versioned instruction file
 can satisfy the same contract as an executable adapter.
 
