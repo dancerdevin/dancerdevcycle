@@ -9,6 +9,8 @@ Claude Code. The harness controls how it asks questions and resumes work. Mergin
 human action. [Shared workflow contracts](shared-workflow-contracts.md)
 
 Use the [maintenance template setup guide](maintenance-template-setup.md) to render these workflows into a project.
+The [Maintenance Pipeline extraction recommendation](maintenance-pipeline-extraction.md)
+describes a future serial coordinator for the installed workflows.
 
 ## Bugs and Chores
 
