@@ -90,6 +90,9 @@ totals and a private report reference. Summarizing a confirmed report for
 display is safe. Losing required evidence before capture leaves the verdict
 unknown. Separate setup and runner errors from observed assertion failures.
 
+See the [Tool Library exercise](focused-evidence.md) for a failure followed
+by 64 passing controls and two exit-zero runs with different evidence gaps.
+
 ### Prove a regression at the exact entry revision
 
 When regression proof is required, run the same focused regression test against
