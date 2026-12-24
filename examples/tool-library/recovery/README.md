@@ -4,6 +4,63 @@ The local replay needs Git and Python 3.11 or newer with POSIX file locks.
 Use a scratch directory you own. It uses local Git transport and a modeled
 provider. The optional live reader uses the GitHub CLI for reads.
 
+## Read an interrupted operation
+
+Start here for a standalone exercise without a remote or an earlier
+installation. The [example record](operation.json) is fictional. Its
+version is independent of the project profile. The [reader](operations.py)
+and [tests](test_operations.py) illustrate one project's storage choices.
+The installed workflows need only the consuming project's own procedures.
+
+From the kit root, run the tests and then inspect the private report.
+
+```sh
+replay=examples/tool-library/recovery
+python3 -B -m unittest discover -s "$replay" -p test_operations.py
+python3 -B "$replay/operations.py" "$replay/operation.json"
+```
+
+Expect the reader to print JSON and exit **1**. Only `create-pr` is
+blocked. The push was verified and the owner released the temporary union.
+The original PR request may have been running when the reply was lost.
+The provider later confirmed it stopped. A partial search still leaves the
+effect unknown. Read all PR states and compare the creator, repositories,
+refs and approved fields before deciding whether to adopt an existing PR.
+
+### What survives a restart
+
+- The private record identifies the run, unit, original owner, actor,
+  grants and pinned source. The operation keys identify distinct effects.
+  Each intent keeps its precondition, effect and ordered attempts. There
+  is no parent requirement.
+- A reference names an entry in the same durable evidence map. The PR
+  operation needs a verified push to the same repository, full branch
+  and exact head. Keep this minimum evidence outside disposable scratch.
+  For real work, verify the evidence against the original target using
+  the [operation-specific checks](../../../docs/github-operations.md#reference-operations).
+- The reader returns each original history alongside its current state,
+  retry count and next action. Use the same `blocked` list to hold
+  conflicting selections and direct recovery. A broken observation keeps
+  its row unresolved and preserves other results. Pass several record
+  paths to keep readable reports even if another file is lost.
+- `dispatch_pr` models the PR step after the owner has checked current
+  authority and source. For a new proposal, exclusive file creation
+  represents reserving the slot. The intent and attempt are saved before
+  the test callback runs. On resume, load the existing record. A missing
+  attempt or file cannot establish non-dispatch.
+- `observe` appends evidence to a specific attempt. Replaying an identical
+  acknowledgement changes nothing. Only confirmed non-dispatch or terminal
+  non-application permits considering a retry. Count the original attempt
+  plus at most one retry across sessions. A permission refusal still stands.
+
+Use `shared(read(path))` only for facts approved for sharing. It keeps
+the repository, branch, revisions and operation outcomes and refers open
+work to the original owner. The second clone cannot use this summary as
+a private record. The example models a single writer with operator-supplied
+observations. It does no live provider checks or resource management.
+
+[Installed workflow exercise](../../../docs/operation-recovery.md)
+
 ## Recreate the controlled inputs
 
 Start with a local repository containing the pinned

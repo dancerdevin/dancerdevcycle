@@ -48,11 +48,16 @@ Size the batch for independent review and verification. Record inclusions and
 exclusions. For selection-only, return this record before any claim, worktree, or
 other change.
 
+For implementation, draft each unit's plan against the pinned base and
+approved decisions. Include the exact branch for every unit. Validate the
+whole batch, including branch names and existing refs, before reserving
+any slot, sending plans for independent review or making claims. Return an
+incomplete batch for correction. Have the configured reviewer assess each
+plan independently against the issue, base and batch.
+
 ## Claim, implement, and verify each unit
 
-For an implementation run, the coordinator drafts a plan for each unit against the
-pinned base and the issue's approved decisions. Have the configured reviewer assess
-each plan independently against the issue, base, and batch. Where assignment is configured and authorized, verify the actor,
+Where assignment is configured and authorized, verify the actor,
 eligibility, and target, then assign and read back the assignment before creating
 an isolated worktree. Otherwise perform the eligibility read and record the claim
 as skipped. Reassess conflicting assignments or linked work.
@@ -122,3 +127,5 @@ branches and commits, scoped branch and union results, cleanup, and verified PR
 and CI state. Carry forward unresolved decisions and effects with the source,
 evidence, and next action or owner. Share only authorized summaries. Keep raw
 logs, write attempts, and ownership records with the original run.
+
+{{OPERATION_RECORD}}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "run": "batch-7",
+  "unit": "issue-51",
+  "owner": "desk-1",
+  "actor": "fixture-operator",
+  "repository": "example-tool-library/lending-catalog",
+  "base": "9e71dd792a839eb06ff386b54954d193c168e627",
+  "head": "a0c2dbd384792a214e33f993f80e756c711a08fe",
+  "branch": "refs/heads/issue-51-drill",
+  "grants": ["push", "create-pr", "cleanup"],
+  "evidence": {
+    "plan": "Desk approved the reviewed drill loan change for issue 51 and its initial publication.",
+    "tip": {
+      "repository": "example-tool-library/lending-catalog",
+      "branch": "refs/heads/issue-51-drill",
+      "head": "a0c2dbd384792a214e33f993f80e756c711a08fe"
+    },
+    "timeout": "Create request sent. Client lost the reply.",
+    "stopped": "Provider reports request finished. Response unavailable.",
+    "search": "Only the first page of open PRs was readable. No match there.",
+    "released": "Original owner verified consumers stopped and removal of union-7."
+  },
+  "operations": {
+    "push": {
+      "intent": "publish-51",
+      "expected": "absent",
+      "effect": "set branch to head",
+      "reference": "plan",
+      "attempts": [
+        {"id": "send-1", "result": "verified", "reference": "tip", "observations": []}
+      ]
+    },
+    "create-pr": {
+      "intent": "open-51",
+      "expected": "published head and no matching PR",
+      "effect": {"base_ref": "refs/heads/main", "title": "Record the cordless drill loan", "body": "Closes #51"},
+      "reference": "tip",
+      "readback": "Check all PR states for a unique exact match to the original creator, refs and fields.",
+      "attempts": [
+        {
+          "id": "send-2", "result": "possibly-running", "reference": "timeout",
+          "observations": [
+            {"result": "stopped-unknown", "reference": "stopped"},
+            {"result": "stopped-unknown", "reference": "search"}
+          ]
+        }
+      ]
+    },
+    "cleanup": {
+      "intent": "release-7",
+      "expected": "owned and quiescent",
+      "effect": "remove union-7",
+      "reference": "plan",
+      "attempts": [
+        {"id": "release-1", "result": "verified", "reference": "released", "observations": []}
+      ]
+    }
+  }
+}

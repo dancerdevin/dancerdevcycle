@@ -1,0 +1,28 @@
+## Resume interrupted operations
+
+For work with effects, use a versioned record in project-owned private
+storage outside scratch. Standalone runs need no parent. Before reserving
+work or claiming a unit, validate the entire proposal against the next
+operation's requirements. Check the version, required fields and evidence
+references. Resolve each reference and verify its scope. Return incomplete
+plans for correction before spending a slot.
+
+Keep run, unit, operation, intent and attempt IDs, owner, actor, input
+revisions, grants, exact target, expected state and intended effect.
+Save the intent and a fresh attempt ID before dispatch. Retain evidence
+that survives scratch loss. Keep separate results for each effect,
+including cleanup. Append observations and next actions without replacing
+the original result. Repeated acknowledgements must preserve that result
+and the retry count across restarts.
+
+Distinguish confirmed non-dispatch, possibly running, stopped with unknown
+effect, verified effect and confirmed non-application. Missing records
+prove none of these. Check for live work first, then read back an uncertain
+effect. Retry only after confirmed non-dispatch or terminal non-application,
+within the same intent's finite limit (one retry by default) and with fresh
+authority, target and source checks.
+
+Use the same outstanding obligations for selection, recovery and reporting.
+On a read failure, keep the partial report, block dependent work and name
+the next read or owner. A second clone may inspect approved shared facts.
+Private attempts and resource control stay with the original owner.
