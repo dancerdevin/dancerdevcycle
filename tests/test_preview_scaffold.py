@@ -80,6 +80,24 @@ class PreviewScaffoldTest(unittest.TestCase):
         status = subprocess.check_output(["git", "-C", self.project, "status", "--short"], text=True)
         self.assertEqual(status, "")
 
+    def test_standalone_reviews_require_a_fresh_context(self):
+        for workflow in ("issue-pipeline", "bugs-and-chores", "cluster-review-and-fix", "surface-bugs"):
+            profile = self.scratch / f"{workflow}.toml"
+            profile.write_text(self.profile.read_text().replace("shape-issue", workflow))
+            output = self.scratch / workflow
+            result = self.preview(output, profile)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(len(list(output.rglob("*.md"))), 3)
+            for harness, launch in ((".agents", 'fork_turns="none"'), (".claude", "fresh Claude Code subagent")):
+                with self.subTest(workflow=workflow, harness=harness):
+                    entry = output / harness / "skills" / workflow / "SKILL.md"
+                    text = " ".join(entry.read_text().split())
+                    self.assertIn("reviewer **`default`**", text)
+                    self.assertIn(launch, text)
+                    self.assertIn("without inherited conversation history", text)
+                    self.assertIn("launcher verify the actual reviewer and history settings", text)
+                    self.assertIn("leave the review pending", text)
+
     def test_technical_design_is_opt_in(self):
         for selection in (("technical-design",), ("issue-preflight", "issue-pipeline", "design-pass")):
             with self.subTest(workflows=selection):
