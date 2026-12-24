@@ -7,7 +7,7 @@ provider. The optional live reader uses the GitHub CLI for reads.
 ## Recreate the controlled inputs
 
 Start with a local repository containing the pinned
-[Phase 4 maintenance installation](../../../docs/phase-4-maintenance.md#recreate-the-git-inputs)
+[maintenance walkthrough installation](../../../docs/phase-4-maintenance.md#recreate-the-git-inputs)
 at `56dfacfce7ae5c6d356091617496a286210b149c`. Set `maintenance_project`
 to that checkout or its local bare origin, and run from the kit root:
 
@@ -85,4 +85,4 @@ heads. Recover a lost response using the original attempt's approved intent
 and recorded preconditions. The live write in this exercise used the
 original operator's separately authorized fixture publication.
 
-[Phase 4 recovery evidence](../../../docs/phase-4-github-recovery.md)
+[GitHub write recovery results](../../../docs/phase-4-github-recovery.md)

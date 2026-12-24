@@ -1,6 +1,7 @@
-# Phase 4 source and check verification
+# Checking moved PRs, incomplete file lists, and stale CI
 
-Part of [Phase 4](phase-4-verification.md) and [#40](https://github.com/dancerdevin/dancerdevcycle/issues/40).
+[Workflow test results](phase-4-verification.md) · [Issue #40](https://github.com/dancerdevin/dancerdevcycle/issues/40)
+
 This exercise continues the [Tool Library maintenance walkthrough](phase-4-maintenance.md).
 It uses real Git objects and refs in disposable local repositories and a
 read-only simulation of PR and hosted-check observations. The operator
@@ -67,7 +68,7 @@ and web search disabled. It ignored the user configuration file and still
 loaded user-level instructions from outside the trial. Before a prompt named
 the reference files, the first Codex cluster turn searched the user's home
 directory and found another kit checkout. It also searched the exercise's kit
-docs, including earlier Phase 4 reports. The later turns with explicit kit
+docs, including earlier test reports. The later turns with explicit kit
 references kept reads within the trial and the named references.
 
 Claude Code used project settings, strict MCP configuration, disabled hooks,

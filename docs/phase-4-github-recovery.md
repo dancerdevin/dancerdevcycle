@@ -1,4 +1,4 @@
-# Phase 4 GitHub write recovery
+# Recovering interrupted GitHub writes
 
 Both harnesses exercised uncertain-write recovery and recovered shared records
 in fresh Tool Library clones. Live operations used the existing private
@@ -6,7 +6,7 @@ disposable fixture. Controlled operations reused the fictional provider and
 the pinned evidence from the earlier maintenance exercise.
 
 [Issue #42](https://github.com/dancerdevin/dancerdevcycle/issues/42) ·
-[Phase 4 verification index](phase-4-verification.md) ·
+[Workflow test results](phase-4-verification.md) ·
 [GitHub operations](github-operations.md)
 
 ## Source and entry points

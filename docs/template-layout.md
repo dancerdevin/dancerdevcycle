@@ -94,5 +94,5 @@ to GitHub and hook execution. If the route cannot carry the handoff or answer, u
    rendered instructions. Check the draft-first flow, publication preview and
    readback, and the dated `<!-- shape-issue -->` comment that
    [Issue Preflight consumes](issue-to-design.md#issue-preflight). Trace the
-   expected actions and evidence locally for each case. Live discovery and
-   behavior in both harnesses are covered by [Phase 4](https://github.com/dancerdevin/dancerdevcycle/issues/5).
+   expected actions and evidence locally for each case. See how
+   [Codex and Claude Code discovered and ran the skills](phase-4-verification.md#discovery-and-invocation).

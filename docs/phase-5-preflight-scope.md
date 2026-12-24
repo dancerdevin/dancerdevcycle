@@ -1,7 +1,7 @@
 # Issue Preflight scope approval
 
-[Phase 5 issue #50](https://github.com/dancerdevin/dancerdevcycle/issues/50)
-revisits the [Phase 4 walkthrough](phase-4-issue-walkthrough.md#shaping-and-readiness).
+[Issue #50](https://github.com/dancerdevin/dancerdevcycle/issues/50)
+revisits the [original issue walkthrough](phase-4-issue-walkthrough.md#shaping-and-readiness).
 In that run, both harnesses included a browser view in the handoff even though
 the approved shaping record specified only the list and its states.
 

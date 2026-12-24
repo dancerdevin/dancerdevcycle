@@ -1,35 +1,45 @@
 # dancerdevcycle
 
-dancerdevcycle is a versioned source kit for creating project-owned development workflows for Codex and Claude Code.
+Use dancerdevcycle to give Codex and Claude Code the same instructions for planning, implementing, and reviewing changes in your repository. For each workflow you choose, your project owns three files — a shared Markdown guide, a Codex skill, and a Claude Code skill. Edit the guide once to change how both tools work.
 
-Guided setup helps you choose workflows, supply your repository's conventions, and review the resulting files before adding them to your project. Your project owns those files and can adapt them as it changes. The kit's source, docs, and examples should give you everything you need to use and improve it.
+[Try a preview in the fictional Tool Library](docs/guided-setup.md#try-both-selections-on-the-disposable-fixture) or [set up your own project](docs/guided-setup.md).
 
-The first snapshot is documented in the [v0.1 release notes](docs/releases/v0.1.md). For reproducible setup and upgrades, use a release tag and [record the exact commit it resolves to](docs/v0.1-support.md#pin-and-review-an-upgrade).
+## How the workflows approach a change
+
+A volunteer asks for a list of tools available to lend. Does that mean building a browser view? In the [Tool Library walkthrough](docs/phase-5-preflight-scope.md), both assistants assumed it did. The request settled what the list should show, but left the interface open. The revised workflow pauses to ask before handing that extra work to an implementer.
+
+- **Check what’s still needed.** Compare the request and its discussion with the current code. A later change may already cover part of the issue.
+- **Keep decisions visible.** Record what the user approved, what they deferred, and which questions still block work. Carry those answers into the next session.
+- **Keep review independent.** Give the reviewer the approved scope, exact revision, and evidence. Let them reach their own conclusion.
+- **Prove the fix.** For a bug, keep the new test in place and show it fails for the expected reason before the fix and passes afterward. Run focused checks locally and leave broader checks to project CI or named manual checks.
+- **Check before retrying.** If GitHub stops responding during PR creation, look for the exact PR. Retry only after confirming the first request had no effect and permission still applies. If the outcome is unclear, record who can check it and how.
+
+See the [shared workflow rules](docs/shared-workflow-contracts.md) for what each workflow can publish. For example, Surface Bugs needs separate permission to file a bug and to mark a PR as audited. A maintainer decides when to merge.
 
 ## Workflows
 
-See the [v0.1 workflow support guide](docs/v0.1-support.md) for the entry points, prerequisites, and verification evidence for that release. Technical Design was added after v0.1. To install it in a project using v0.1, [review the Technical Design scaffold upgrade](docs/issue-to-design.md#adopt-technical-design-from-v01).
+Start wherever you need help. Each workflow can be used on its own.
 
-- **Issue to design review** · Shape Issue and Issue Preflight establish the work. Use Technical Design when you want to talk through implementation choices, Issue Pipeline to implement and verify, and UX Design Pass to review the built experience.
-- **Maintenance** · Bugs and Chores handles a batch of ready issues. Surface Bugs audits merged changes for regressions. Cluster Review and Fix reviews related open pull requests and applies authorized repairs.
-
-See the [issue-to-design workflow contracts](docs/issue-to-design.md), [maintenance workflow contracts](docs/maintenance-workflows.md), and [shared workflow contracts](docs/shared-workflow-contracts.md).
+| I want to… | Use |
+| --- | --- |
+| Turn a request into an agreed scope | [Shape Issue](docs/issue-to-design.md#shape-issue) |
+| Check whether an existing issue is ready, needs splitting, or can close | [Issue Preflight](docs/issue-to-design.md#issue-preflight) |
+| Talk through a code-level decision | [Technical Design](docs/issue-to-design.md#technical-design) |
+| Implement and verify a ready issue | [Issue Pipeline](docs/issue-to-design.md#issue-pipeline) |
+| Review a built experience from the user’s perspective | [UX Design Pass](docs/issue-to-design.md#ux-design-pass) |
+| Tackle a batch of ready fixes | [Bugs and Chores](docs/maintenance-workflows.md#bugs-and-chores) |
+| Check related open PRs together and make authorized repairs | [Cluster Review and Fix](docs/maintenance-workflows.md#cluster-review-and-fix) |
+| Look for regressions in merged PRs | [Surface Bugs](docs/maintenance-workflows.md#surface-bugs) |
 
 ## Project setup
 
-Follow the [guided setup](docs/guided-setup.md) to choose workflows, prepare a version 1 [project profile](docs/project-profile.md), and preview the files for both harnesses. The guide demonstrates the process on the disposable Tool Library fixture.
-Use the [scaffold upgrade guide](docs/scaffold-upgrades.md) to record the baseline and review later kit revisions alongside project customizations.
-The [template layout and Shape Issue pilot](docs/template-layout.md) show how to turn kit sources into project-owned files.
-The [issue-to-design](docs/issue-to-design-templates.md#review-the-installed-files) and [maintenance](docs/maintenance-template-setup.md#review-the-rendered-files) checklists include example profiles and cases to trace through the previews.
-The [Git source contract](docs/git-source.md) covers pinned revisions, owned worktrees, and PR unions.
-The [GitHub operations contract](docs/github-operations.md) covers shared handoffs and interrupted writes.
-The [UX Design Pass capture contract](docs/design-pass-capture.md) covers optional browser setup and evidence for a design review.
+Use Git and Python 3.11 or newer to [preview the files](docs/guided-setup.md#preview-and-review) from your [project profile](docs/project-profile.md). Review them before copying them into your repository. [Record the approved version](docs/scaffold-upgrades.md) so you can compare future upgrades with your own edits.
+
+The [v0.1 release](docs/releases/v0.1.md) includes seven workflows. Technical Design came later. Follow the [Technical Design upgrade guide](docs/issue-to-design.md#adopt-technical-design-from-v01) to add it to a v0.1 installation.
+
+- **Review the generated files** using the [template layout](docs/template-layout.md), [issue and design checklist](docs/issue-to-design-templates.md#review-the-installed-files), and [maintenance checklist](docs/maintenance-template-setup.md#review-the-rendered-files).
+- **Connect your project’s procedures** for [Git checkouts](docs/git-source.md), [verification](docs/verification.md), [GitHub operations](docs/github-operations.md), and [optional browser captures](docs/design-pass-capture.md).
 
 ## Verification
 
-Workflows use focused local checks chosen by the project. The project owns broader verification through its CI or named manual checks. For example, a UI fix might run the affected component tests locally while CI checks the rest of the app.
-
-See the [Phase 4 verification index](docs/phase-4-verification.md) for the tested harness versions, observed workflow behavior, and remaining exercises.
-The [v0.1 clean-clone verification](docs/phase-5-clean-clone.md) records setup and public replay results for the tested revision.
-
-The [v0.1 tracker](https://github.com/dancerdevin/dancerdevcycle/issues/1) records the milestone and the intended first real port.
+The [v0.1 support guide](docs/v0.1-support.md) lists commands, prerequisites, and limits for the seven original workflows. See [what ran in Codex and Claude Code](docs/phase-4-verification.md), [what worked from a clean clone](docs/phase-5-clean-clone.md), and the separate [Technical Design walkthrough](docs/technical-design-exercise.md).

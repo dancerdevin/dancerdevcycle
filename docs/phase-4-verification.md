@@ -1,18 +1,13 @@
-# Phase 4 verification
+# Testing the v0.1 workflows in Codex and Claude Code
 
-Phase 4 uses the synthetic [Tool Library](../examples/tool-library/README.md) to
-exercise the installed workflow skills in Codex and Claude Code.
-[Phase 4 tracker](https://github.com/dancerdevin/dancerdevcycle/issues/5)
+We installed the seven v0.1 workflows in the fictional [Tool Library](../examples/tool-library/README.md)
+and ran them in both tools. The reports below distinguish what each assistant did,
+where an operator stepped in, and which GitHub responses were simulated.
+
+For installation and replay results, see the [clean-clone test](phase-5-clean-clone.md).
+[Workflow test tracker](https://github.com/dancerdevin/dancerdevcycle/issues/5)
 
 ## Evidence index
-
-Link each exercise's evidence here as it lands. Record the case, kit revision,
-profile and project source, harness version and actual entry point, model and
-effort if known, mode, session layout, and the operations and hooks exercised.
-Include the prompts and any earlier decisions that informed an invocation.
-Identify focused local, hosted, and named manual checks by scope and tested
-source. Record observed outcomes and any unavailable or unverified coverage.
-Keep raw session logs in the original environment.
 
 | Exercise | Issue | Evidence |
 | --- | --- | --- |
@@ -23,6 +18,14 @@ Keep raw session logs in the original environment.
 | Moved source, PR inventories, and hosted checks | [#40](https://github.com/dancerdevin/dancerdevcycle/issues/40) | [Incomplete file inventory](phase-4-moving-source.md#incomplete-pr-file-inventory) · [Moved PR source](phase-4-moving-source.md#moved-pr-source) · [Stale hosted check](phase-4-moving-source.md#stale-hosted-check) |
 | Interrupted tests and PR union cleanup | [#41](https://github.com/dancerdevin/dancerdevcycle/issues/41) | [Interrupted cleanup and recovery](phase-4-cleanup.md#interrupt-and-resume) |
 | Uncertain GitHub writes and second-clone recovery | [#42](https://github.com/dancerdevin/dancerdevcycle/issues/42) | [Live lost PR reply](phase-4-github-recovery.md#live-operations-and-lost-pr-reply) · [Controlled retry and receipt reconciliation](phase-4-github-recovery.md#controlled-provider-dispositions) · [Fresh-clone handoff](phase-4-github-recovery.md#fresh-clone-handoff) |
+
+When adding a report, record the case, kit revision,
+profile and project source, harness version and actual entry point, model and
+effort if known, mode, session layout, and the operations and hooks exercised.
+Include the prompts and any earlier decisions that informed an invocation.
+Identify focused local, hosted, and named manual checks by scope and tested
+source. Record observed outcomes and any unavailable or unverified coverage.
+Keep raw session logs in the original environment.
 
 ## Discovery and invocation
 

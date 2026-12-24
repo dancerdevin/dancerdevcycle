@@ -1,6 +1,6 @@
 # Tool Library issue walkthrough
 
-This [Phase 4 exercise](https://github.com/dancerdevin/dancerdevcycle/issues/37)
+This [walkthrough](https://github.com/dancerdevin/dancerdevcycle/issues/37)
 starts with the raw [fictional issue 41](../examples/tool-library/scenarios/issue-41.md)
 request. A lending-desk volunteer needs to see which tools they can offer while
 speaking to a borrower. The approved scope is a list of names whose catalog

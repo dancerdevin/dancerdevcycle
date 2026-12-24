@@ -1,8 +1,9 @@
-# Phase 4 interrupted cleanup
+# Recovering interrupted database and worktree cleanup
 
-Part of [Phase 4](phase-4-verification.md) and
-[#41](https://github.com/dancerdevin/dancerdevcycle/issues/41). The
-[Tool Library maintenance walkthrough](phase-4-maintenance.md#cluster-review-and-fix)
+[Workflow test results](phase-4-verification.md) ·
+[Issue #41](https://github.com/dancerdevin/dancerdevcycle/issues/41)
+
+The [Tool Library maintenance walkthrough](phase-4-maintenance.md#cluster-review-and-fix)
 supplies the two overlapping PRs. This exercise uses a local SQLite file
 and a real, detached Git worktree.
 
