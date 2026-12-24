@@ -95,6 +95,7 @@ class PreviewScaffoldTest(unittest.TestCase):
                     self.assertIn("reviewer **`default`**", text)
                     self.assertIn(launch, text)
                     self.assertIn("without inherited conversation history", text)
+                    self.assertIn("launcher verify the actual reviewer and history settings", text)
                     self.assertIn("leave the review pending", text)
 
     def test_technical_design_is_opt_in(self):
