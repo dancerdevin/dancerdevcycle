@@ -1,4 +1,4 @@
-# Phase 4 maintenance walkthrough
+# Tool Library maintenance walkthrough
 
 This exercise uses the three installed [maintenance workflows](maintenance-workflows.md)
 in Codex and Claude Code, with a fresh copy of the fictional Tool Library for each
@@ -8,7 +8,7 @@ and returned IDs for records written to a local state file. The operator supplie
 the scoped approvals between turns. No run contacted GitHub for fixture operations.
 
 [Issue #39](https://github.com/dancerdevin/dancerdevcycle/issues/39) ·
-[Phase 4 verification index](phase-4-verification.md)
+[Workflow test results](phase-4-verification.md)
 
 ## Inputs and execution
 
@@ -246,7 +246,7 @@ operator also reran the catalog and loan checks, verified the unchanged
 origin refs after each harness run, checked simulated record contents, and
 replayed the documented profile installation and injected commit. These
 trials exercised healthy complete inventories and local, deterministic checks.
-The [remaining Phase 4 exercises](phase-4-verification.md#evidence-index) cover
+The [related tests](phase-4-verification.md#evidence-index) cover
 incomplete inventories, stale CI, interrupted cleanup and uncertain writes.
 
 ## Recreate the Git inputs

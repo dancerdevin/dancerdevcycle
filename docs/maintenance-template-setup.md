@@ -67,7 +67,8 @@ Walk through these decisions with the installed instructions.
 | Surface Bugs finds a covering issue and the next audit requests finding writes or separately authorizes receipts. | Verify coverage even on a read-only run. Finding-write authority alone leaves shared completion pending. With separate receipt authority and complete evidence, confirm the receipt before applying the label and read back the label independently. |
 | A later Surface Bugs audit reads a receipt and completion label for an earlier sweep. | A valid receipt from the current verified actor counts without project guidance. A listed publisher also counts. A different account, wrong merge, or missing label leaves shared completion pending. |
 
-Use the [maintenance workflows](maintenance-workflows.md), [shared workflow contracts](shared-workflow-contracts.md), [Git source contract](git-source.md), [verification contract](verification.md), and [GitHub operations contract](github-operations.md) as the review references. Run the live discovery and controlled PR history exercises in both harnesses during [Phase 4](https://github.com/dancerdevin/dancerdevcycle/issues/5).
+Use the [maintenance workflows](maintenance-workflows.md), [shared workflow contracts](shared-workflow-contracts.md), [Git source contract](git-source.md), [verification contract](verification.md), and [GitHub operations contract](github-operations.md) as the review references.
 
-Start the Phase 4 walkthrough from the [Tool Library fixture](../examples/tool-library/)
-and expand its profile for the maintenance workflows being exercised.
+To repeat the [maintenance walkthrough](phase-4-maintenance.md), start with the
+[Tool Library fixture](../examples/tool-library/) and add the maintenance workflows to its profile.
+Check skill discovery and run the controlled PR scenarios in both Codex and Claude Code.

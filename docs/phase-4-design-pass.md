@@ -1,6 +1,6 @@
 # Tool Library Design Pass
 
-[Phase 4 issue #38](https://github.com/dancerdevin/dancerdevcycle/issues/38)
+[Issue #38](https://github.com/dancerdevin/dancerdevcycle/issues/38)
 continues the [#37 issue walkthrough](phase-4-issue-walkthrough.md#design-pass-handoff).
 The persona is a lending desk volunteer deciding what they can offer a borrower
 right now. The approved job is a read-only list of available tool names in

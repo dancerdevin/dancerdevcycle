@@ -22,7 +22,7 @@ optional database hook and appends the selected check to the focused
 procedure. The read-only `provider.py` exposes the trial's pinned
 repository, complete PR list and per-PR file lists. Issue #41's exact
 historical pins and template inputs are in the
-[Phase 4 report](../../../docs/phase-4-cleanup.md#recreate-the-inputs).
+[interrupted cleanup report](../../../docs/phase-4-cleanup.md#recreate-the-inputs).
 
 ## Compose and check the union
 

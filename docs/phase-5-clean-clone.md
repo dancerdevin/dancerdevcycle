@@ -26,7 +26,7 @@ and follow the [guided setup](guided-setup.md#try-both-selections-on-the-disposa
 | `python3 -B -m unittest discover -s tests -v` from the kit | All 10 scaffold tests passed. |
 
 The review follow-up reran both catalog probes and saved the readbacks for both
-checkouts. The [Phase 4 index](phase-4-verification.md) records workflow
+checkouts. The [workflow test index](phase-4-verification.md) records workflow
 invocations and their results.
 
 ## Public replay results
@@ -55,4 +55,4 @@ was deferred because it needs an authorized disposable private GitHub repository
 and recorded operation inputs. The private walkthrough commits and original
 harness transcripts were outside this replay. Hosted-provider operations and
 model-driven workflow behavior are covered only to the extent recorded in the
-[Phase 4 evidence](phase-4-verification.md#evidence-index).
+[workflow test results](phase-4-verification.md#evidence-index).

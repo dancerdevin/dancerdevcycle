@@ -135,5 +135,5 @@ git -C "$project" add -N -- docs/workflows .agents/skills .claude/skills
 git -C "$project" diff
 ```
 
-Normal skill discovery and behavior in both harnesses are covered by
-[Phase 4](https://github.com/dancerdevin/dancerdevcycle/issues/5).
+To see what happened after installation, read the
+[Codex and Claude Code workflow tests](phase-4-verification.md).

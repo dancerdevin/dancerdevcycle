@@ -64,7 +64,7 @@ Trace at least these cases in the rendered instructions:
   the fix unverified. An accepted fix gets a revision-bound recapture. A retrospective
   fix can use the project's non-issue branch convention when it has no issue.
 
-For the v0.1 [Phase 4 exercise](https://github.com/dancerdevin/dancerdevcycle/issues/5), start with the
+To repeat the [v0.1 issue walkthrough](phase-4-issue-walkthrough.md), start with the
 [disposable Tool Library fixture](../examples/tool-library/) and its project profile.
 Use the recorded v0.1-era revisions, expand the workflow selection, and add the project-owned capabilities required for
 each live case. The preview profiles above exercise substitution independently of

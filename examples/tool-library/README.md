@@ -50,8 +50,8 @@ to recover a baseline from a fresh clone and review overlapping kit and project 
 Use [fictional issue 41](scenarios/issue-41.md)
 for its approved shaping handoff and the [scenario table](scenarios/README.md)
 for open, overlapping, and merged PR inputs. These records stand in for GitHub
-metadata during local review. Live harness and GitHub exercises are covered by
-[Phase 4](https://github.com/dancerdevin/dancerdevcycle/issues/5).
+metadata during local review. See the [workflow test results](../../docs/phase-4-verification.md) for
+which steps used the installed skills and which contacted GitHub.
 
 ## Expected merged-change audit finding
 
@@ -63,7 +63,7 @@ The change breaks the rule in the project guidance and could lead a volunteer
 to lend the glasses before inspection. The catalog check accepts both status
 values because it checks file integrity.
 
-## Extend the fixture for Phase 4
+## Try database cleanup and browser capture
 
 The fixture runs without a database by default. The
 [optional SQLite lending exercise](database/README.md) adds a focused check
