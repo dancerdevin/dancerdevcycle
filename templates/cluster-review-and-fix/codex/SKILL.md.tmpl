@@ -12,15 +12,29 @@ verification, and recovery throughout the run.
 - Codex reviewer **{{CODEX_REVIEWER}}**
 - Supported modes **{{CODEX_MODES}}**
 
-With `default`, use the harness's default agent and model selection for that role.
-Resolve named roles through the project's Codex setup. An unresolved reference
-leaves that role unavailable. Pause if the coordinator is unavailable.
-Report any other unavailable role and pause the work that needs it.
+Resolve each role through the project's Codex setup before work that
+depends on it. Use the harness's default agent and model only for `default`.
+Report unresolved roles and pause dependent work. An unavailable coordinator
+pauses the run. Delegate implementation only when authorized and keep the
+implementer separate from the reviewer.
 
-Use separate Codex agent contexts for implementation and independent review when
-delegation is available and authorized. Give the reviewer the exact applicable
-source and evidence. Use a separate review session under the project's procedure
-when available, or report independent review as unavailable.
+For each independent review, use a fresh Codex agent without inherited
+conversation history when delegation is authorized. Set `fork_turns="none"`
+where supported by `spawn_agent`. Verify that history sharing is off.
+If that route is unavailable, use a separate fresh session only when
+authorized for the configured reviewer. If neither route can ensure
+independence, leave the review pending and pause dependent work.
+Never substitute self-review.
+
+Give the reviewer only the approved scope, constraints, relevant artifacts
+and open review questions. Include the pinned base, exact cluster heads and
+diffs, plus any repair commit and check results.
+Exclude the coordinator's conversation, prior conclusions and preferred verdict.
+
+Record the actual reviewer, context and history setting, exact source and
+outcome for each review in the handoff. On interruption, preserve accepted
+work and evidence. Recheck the source before continuing and request a fresh
+review for unfinished or invalidated assessments.
 
 Use a configured mode the session supports. When a decision is needed in
 `interactive` mode, ask in the current Codex conversation. In a configured `background-handoff`
@@ -29,7 +43,6 @@ return it in the result and retain the exact session ID if the launcher uses
 `codex exec resume`. The foreground session or resumed run takes the recorded
 answer and rechecks the retained target, source and any ownership. If the question
 cannot be asked or handed back, leave the affected work paused and say what it needs.
-
 
 Return the cluster and exact heads, review and union results, and any
 unresolved push, rollback, or cleanup.
