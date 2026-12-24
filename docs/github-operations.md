@@ -5,6 +5,10 @@ repository, claim convention, and labels. The [shared workflow contracts](shared
 define what each invocation authorizes. The [Git source contract](git-source.md) defines pinned
 revisions and local ownership. A project can perform the operations manually or through an adapter.
 
+The [Tool Library record and reader](../examples/tool-library/recovery/README.md#read-an-interrupted-operation)
+show how one standalone run retains separate outcomes for a push, a PR and cleanup.
+See the [recovery exercise in both harnesses](operation-recovery.md).
+
 ## Bind the operation
 
 Resolve the profile's repository on `github.com` and verify its identity against the selected

@@ -91,6 +91,16 @@ separately from the ordinary check result.
 See the [GitHub operations contract](github-operations.md) for the evidence required by each
 remote operation and for second-clone continuation examples.
 
+Before reserving work, check the whole proposal against the receiving operation's
+requirements, including its branch where applicable. Reject incompatible versions
+and unresolved or mismatched evidence. Preserve a versioned record outside scratch
+in project-owned storage. Identify the run, unit, operation, intent, attempt and
+owner. A standalone run needs no parent. Keep the original result and append later
+observations. Use one list of outstanding obligations for reporting, selection and
+recovery. Preserve partial results when a read fails. The
+[Tool Library example](../examples/tool-library/recovery/README.md#read-an-interrupted-operation)
+shows how to replay an acknowledgement without consuming or resetting retry allowance.
+
 For a write, retain the original intent and attempt identity within the appropriate evidence
 boundary. Include the repository, target, expected source, and intended effect. Preserve any
 returned identity even if another step fails.
