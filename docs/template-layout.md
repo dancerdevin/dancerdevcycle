@@ -26,6 +26,12 @@ Markdown inline code and preserve full paths, including spaces. In the harness e
 render mode values in order, formatting each as inline code and separating them with commas.
 Use the harness-specific value from `harnesses.codex` or `harnesses.claude_code`.
 
+Replace `{{OPERATION_RECORD}}` with the complete
+[recovery instructions](../templates/operation-record.md.tmpl) in each
+shared workflow. This fixed text needs no profile field or additional
+installed file. It applies to operations with effects, including an
+authorized save or publication after a design discussion.
+
 For a token on its own optional line, render a bullet with the indicated plain label
 and a bold inline-code value. For example, `guidance.project = "AGENTS.md"` renders as
 the following bullet. Remove the line when the field is omitted.

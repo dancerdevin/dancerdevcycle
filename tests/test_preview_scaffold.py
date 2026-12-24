@@ -80,6 +80,26 @@ class PreviewScaffoldTest(unittest.TestCase):
         status = subprocess.check_output(["git", "-C", self.project, "status", "--short"], text=True)
         self.assertEqual(status, "")
 
+    def test_standalone_workflows_include_operation_recovery(self):
+        for workflow in ALL_WORKFLOWS:
+            with self.subTest(workflow=workflow):
+                profile = self.scratch / f"{workflow}.toml"
+                profile.write_text(self.profile.read_text().replace("shape-issue", workflow))
+                output = self.scratch / workflow
+                result = self.preview(output, profile)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(len(list(output.rglob("*.md"))), 3)
+                guide = (output / f"docs/workflows/{workflow}.md").read_text()
+                text = " ".join(guide.split())
+                self.assertIn("Before reserving work", text)
+                self.assertIn("before dispatch", text)
+                self.assertIn("stopped with unknown effect", text)
+                self.assertIn("retry count across restarts", text)
+                self.assertIn("partial report", text)
+                self.assertIn("original owner", text)
+                if workflow in ("bugs-and-chores", "issue-pipeline"):
+                    self.assertLess(text.index("exact branch"), text.index("## Claim"))
+
     def test_standalone_reviews_require_a_fresh_context(self):
         for workflow in ("issue-pipeline", "bugs-and-chores", "cluster-review-and-fix", "surface-bugs"):
             profile = self.scratch / f"{workflow}.toml"

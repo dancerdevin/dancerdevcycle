@@ -188,6 +188,9 @@ def inline_code(value):
 
 def substitutions(profile):
     values = {
+        "OPERATION_RECORD": (KIT / "templates/operation-record.md.tmpl").read_text(
+            encoding="utf-8"
+        ).rstrip(),
         "REPOSITORY_SLUG": inline_code(profile["repository.slug"]),
         "BASE_BRANCH": inline_code(profile["repository.base_branch"]),
         "BRANCH_PREFIX": inline_code(profile["repository.branch_prefix"]),
