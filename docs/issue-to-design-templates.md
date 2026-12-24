@@ -44,6 +44,10 @@ the [lifecycle](issue-to-design.md),
 [Git source](git-source.md), [GitHub operations](github-operations.md),
 [verification](verification.md), and [capture](design-pass-capture.md) contracts.
 
+For Issue Pipeline, [check reviewer independence](independent-review.md)
+in both harnesses. Inspect the launch settings and the brief, then try an
+unavailable named reviewer.
+
 Trace at least these cases in the rendered instructions:
 
 - Preflight reads the approved shaping record and hands off a ready issue at the verified

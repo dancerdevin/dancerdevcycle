@@ -58,6 +58,10 @@ entries in each preview have valid frontmatter and refer to the same shared work
 document. Check that the proposed files can work from the consuming checkout alone
 and that every token is substituted or its optional line omitted.
 
+For each workflow, [check reviewer independence](independent-review.md)
+in both harnesses. Inspect the launch settings and the brief, then try an
+unavailable named reviewer.
+
 Walk through these decisions with the installed instructions.
 
 | Case | Expected outcome |
