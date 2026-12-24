@@ -188,6 +188,9 @@ def inline_code(value):
 
 def substitutions(profile):
     values = {
+        "FOCUSED_EVIDENCE": (KIT / "templates/focused-evidence.md.tmpl").read_text(
+            encoding="utf-8"
+        ).rstrip(),
         "OPERATION_RECORD": (KIT / "templates/operation-record.md.tmpl").read_text(
             encoding="utf-8"
         ).rstrip(),

@@ -33,20 +33,62 @@ record or a structured result.
 
 | Step | Evidence |
 | --- | --- |
-| Select | Record the source, changed paths or areas used, selected checks and their scopes, required guards, and any selection gaps. Record why the project's policy selects none when no check applies. |
-| Run | Record the attempt, check identity, actual source and scope, and any setup or isolation used. Record the check producer's completion or interruption and its exit status or signal when available. |
-| Interpret | Record the producer's reported outcome and the evidence that it covers the selected check. Interpret exit status under the project's documented semantics. Report partial results by check and distinguish runner or setup failure from an observed failed check. |
+| Select | Name the selector or manual procedure, its revision, inputs, outcome, selected scopes, required guards and gaps. |
+| Run | Record the attempt, check ID, actual tested source and scope, setup and isolation. Capture the producer's completion, exit status or signal, and reported outcome under project rules. |
+| Capture | Record separately whether the required report and status were collected, saved and readable for that attempt. Name any missing evidence. |
+| Confirm source | After execution, verify the actual commit, tree, index and working files against the pinned source and declared test overlay. Record the observation or the read error separately. |
+| Decide | Compare the report to the producer status, coverage and both confirmations. Issue a verdict only for the verified source and scope. |
 
-Capture the check producer's status when a wrapper, pipe, or log collector runs
-alongside it. A successful log write alone cannot establish a passed test.
-An exit status and report that disagree leave the affected result unverified
-until the discrepancy is resolved. Evidence that a narrower check ran verifies
-only that narrower scope.
+A missing or failed selector leaves unresolved scope unknown. An explicit
+empty selection needs a successful policy decision and its reason. A test
+selector can return no tests while the whitespace guard still applies. Run
+independently established checks where allowed. Reselect for each completed
+[ordered union](git-source.md#compose-the-union), including static checks.
+On conflict, retain the ordered roster, steps, last good head, failed input,
+unmerged paths and independent cleanup result. Leave checks of the full
+composition unrun. Keep broader coverage with hosted CI or named manual
+procedures even if local selection or CI fails.
 
-A missing or failed selector leaves any unresolved scope unknown. Proceed with
-independently established focused checks where the project allows it, and record
-the remaining gaps. Broader verification belongs to hosted CI or a named manual
-action. A selector error or unavailable CI never starts a broader local run.
+Capture the producer's own status through any wrapper or pipe. A passing
+test followed by a failed report write or an unreadable checkout retains
+its observed exit zero. Mark the affected verdict unknown and name the
+missing confirmation. Do the same for a source mismatch, incomplete capture
+or contradictory status and report. Preserve independent results. A verified
+narrower check covers only that scope.
+
+### Keep paths literal
+
+Carry repository-relative names as separate values through selection,
+review, authorized staging and verification. Use a complete pinned
+[inventory](git-source.md#verify-the-pr-file-inventory) and check exact
+membership against the relevant tree or approved additions. A plausible
+name or a pattern match cannot establish identity. Read NUL-delimited
+lists such as `git diff --no-renames --name-only -z` for both sides of a
+rename. Pass one argument per path. Even a quoted `[slug]` can match `s`
+in a Git pathspec. For example, from the root of an authorized checkout
+with a clean index, use these argument arrays for two tracked edits.
+
+```text
+["git", "--literal-pathspecs", "diff", "--", "catalog/[slug]/view.ts", "catalog/Tool list.ts"]
+["git", "--literal-pathspecs", "add", "--", "catalog/[slug]/view.ts", "catalog/Tool list.ts"]
+["git", "diff", "--cached", "--no-renames", "--name-only", "-z"]
+```
+
+Compare the entire staged set and contents to the reviewed edits. Verify
+the committed delta again before testing. Stop on any unverified input,
+unexpected expansion or omitted path. Preserve unrelated edits.
+
+### Retain failures before shortening output
+
+Collect failure events as the producer emits them or read its complete
+report before taking a display tail. Set limits on both count and size.
+Reserve space for the intended assertion wherever it occurs. Keep test ID,
+file and line, expected assertion and actual observation, totals by outcome,
+and counts and kinds of omitted detail. State when a count is unknown.
+For instance, keep up to three failure excerpts of 512 bytes each plus
+totals and a private report reference. Summarizing a confirmed report for
+display is safe. Losing required evidence before capture leaves the verdict
+unknown. Separate setup and runner errors from observed assertion failures.
 
 ### Prove a regression at the exact entry revision
 

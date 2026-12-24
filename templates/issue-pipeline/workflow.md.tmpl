@@ -21,6 +21,8 @@ they apply. Resolve paths from the repository root and preserve each as a single
 The project selects applicable checks and guards, test environments, and CI or operator-run
 requirements.
 
+{{FOCUSED_EVIDENCE}}
+
 ## Establish readiness and pin source
 
 Bind the checkout's common Git directory and selected fetch remote to the configured
@@ -80,12 +82,8 @@ unrelated changes and save a clean candidate commit for verification and review.
 ## Verify the candidate
 
 - **Focused local checks.** Use the configured project procedure to select check names,
-  scopes and required guards against the exact base and candidate commits. Record the
-  attempt, actual tested source, check producer's completion and exit status or signal,
-  and observed result for each check. An exit status and report that disagree leave that
-  check unverified. Report what passed, failed, was skipped, or remains unverified.
-  A missing or broken selector leaves its scope unknown. Use “no applicable checks” only
-  when the project's policy explicitly selects none.
+  scopes and required guards against the exact base and candidate commits. Report
+  what passed, failed, was skipped, or remains unverified for each attempt.
 - **Regression proof.** For a bug fix, retain the same focused regression test and
   required test-only fixtures on both sides. In isolation, compare the fixed candidate to
   the exact unfixed production source, including the presence or absence of changed

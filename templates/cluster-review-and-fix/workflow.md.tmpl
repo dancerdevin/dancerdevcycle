@@ -38,6 +38,8 @@ and that the approval still applies to the head being repaired. Treat a branch
 without verified repair authority as review-only. Review-only PRs still participate
 in review and integration when their sources can be verified.
 
+{{FOCUSED_EVIDENCE}}
+
 ## Select and review the cluster
 
 Inventory all open PRs in the requested scope. Record the pinned base and each
@@ -79,11 +81,12 @@ Compose the exact cluster heads in ascending PR-number order on the pinned base
 in a detached, owned worktree. Record the order, pre-merge source and result for
 each head, and the final integration commit and tree. Use ordinary non-fast-forward merges for new
 contributions with recorded resolution reuse and autostash disabled. Record
-already-included heads and stop on conflicts. Run the project-selected focused
-checks and required guards on the exact union. Record selected scope,
-actual source, producer status, and reported result. If an integration failure
-implicates an eligible branch, allow one bounded repair round and repeat selection
-and union verification. Keep the cluster blocked if the recheck fails or the fix
+already-included heads. Stop on conflict and retain the partial composition,
+conflicting PR and paths, last head and separate cleanup result. Reselect and
+run focused checks and required guards on the exact completed union.
+If an integration failure implicates an eligible branch, allow one bounded
+repair round and repeat selection and union verification.
+Keep the cluster blocked if the recheck fails or the fix
 belongs to a review-only branch. Use project-selected verification for broader
 coverage and keep missing required evidence unverified.
 
