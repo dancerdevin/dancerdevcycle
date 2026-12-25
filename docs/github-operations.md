@@ -113,6 +113,9 @@ implementation. Preserve the push proof separately.
   later settlement separately. Retirement alone cannot clear a path claim,
   establish non-application or authorize a replacement.
 
+The [Tool Library exercise](partial-publication.md) covers an interrupted
+create and a separate batch with one failed branch in both harnesses.
+
 ## Publish a Surface Bugs receipt
 
 Issue-write authority covers approved finding filings or updates. Receipt authority covers
