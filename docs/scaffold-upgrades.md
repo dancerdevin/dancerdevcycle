@@ -198,6 +198,38 @@ upgrade.
 Once the review is complete, remove the detached worktrees with
 `git worktree remove` from their owning clones before clearing the scratch files.
 
+## Recheck the adopted scaffold
+
+A new preview can still point at an older project procedure. Before using
+it to resume work, compare the installed guide, both entries, referenced
+guidance and hooks, and the procedure that reads existing private records.
+Verify that the reader understands the retained versions and can resolve
+the original evidence. Keep dependent work pending on disagreement.
+Preserve the original record for its owner.
+
+Use both the kit and project diffs to select checks. Include moved and
+deleted paths. For example, the [Tool Library procedure](../examples/tool-library/verification/scaffold.md)
+checks these dependencies.
+
+- For a renderer, shared template or fragment, profile, project guidance
+  or hook change, recheck both harnesses.
+- For either entry, recheck that harness, even for a name or description
+  edit alone. Combine the requirements for overlapping changes.
+- In each case preview both the existing v1 profile and the intended
+  selection. Compare the entire adopted file set from a clean project
+  clone against a fresh render. Account for each local customization,
+  deferred edit and obsolete file. Verify each entry's discovery fields,
+  roles, modes and link to the intended installed workflow.
+- Check the native skill list from that clone. Separately invoke the
+  installed workflow with a sample interruption. Verify the expected
+  decisions with the project's current procedure, including what a second
+  clone may read and what only the original owner may do. A listing
+  alone proves no recovery behavior.
+
+Record the kit, profile, project and procedure revisions, exact checks,
+operator steps, simulated inputs and any missing coverage. See the
+[clean upgrade and recovery exercise](scratch-recovery.md) for a replay.
+
 ## Review without the original baseline
 
 If the recorded kit revision, profile, or historical project inputs are

@@ -75,6 +75,13 @@ conflict. The extra check and CSV stay outside the default fixture.
 The [hosted rerun exercise](../../docs/hosted-reruns.md) compares the
 reported jobs with those selected on resume after a verified publication.
 
+## Recover after an upgrade
+
+The [scratch loss exercise](../../docs/scratch-recovery.md) replays the
+same interrupted batch from the owner's private record and from an
+approved summary in a fresh clone. It includes an optional bounded
+history example and checks for changes to installed skills.
+
 ## Try database cleanup and browser capture
 
 The fixture runs without a database by default. The

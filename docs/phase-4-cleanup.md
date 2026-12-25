@@ -7,6 +7,10 @@ The [Tool Library maintenance walkthrough](phase-4-maintenance.md#cluster-review
 supplies the two overlapping PRs. This exercise uses a local SQLite file
 and a real, detached Git worktree.
 
+The [scratch loss exercise](scratch-recovery.md) extends this case to a
+missing directory, a replacement at the same commit, lost check evidence,
+and recovery through an upgraded scaffold.
+
 ## Source and setup
 
 The kit baseline is `25bace854a7c04c649ed1cf5238b4a36466d0a7f`,
