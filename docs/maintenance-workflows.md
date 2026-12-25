@@ -51,6 +51,13 @@ on those commits. For fixes, record regression evidence against the applicable p
 source. If a unit grows, conflicts with another unit, or exposes an unresolved decision,
 preserve the work and defer that unit.
 
+**Preserve independent work.** Keep [path claims per branch](git-source.md#keep-path-claims-with-their-branches)
+and [recover each PR](github-operations.md#recover-pr-creation) separately.
+After a required check fails, retain the failed branch and owner. Recheck
+independence, renew plan and exact head review independently and repeat
+branch checks before verifying the reduced union, even for one survivor.
+See the [one-head publication exercise](partial-publication.md#failed-sibling-before-publication).
+
 **Verify the batch and follow CI.** Compose one integration union from the selected base and
 the exact reviewed branch heads in ascending issue-number order. Use the lowest issue
 number for a bundled unit. Recompute the applicable focused check scope for

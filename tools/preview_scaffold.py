@@ -191,6 +191,9 @@ def substitutions(profile):
         "FOCUSED_EVIDENCE": (KIT / "templates/focused-evidence.md.tmpl").read_text(
             encoding="utf-8"
         ).rstrip(),
+        "PR_PUBLICATION": (KIT / "templates/pr-publication.md.tmpl").read_text(
+            encoding="utf-8"
+        ).rstrip(),
         "OPERATION_RECORD": (KIT / "templates/operation-record.md.tmpl").read_text(
             encoding="utf-8"
         ).rstrip(),

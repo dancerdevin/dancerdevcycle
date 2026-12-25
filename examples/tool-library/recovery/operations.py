@@ -12,6 +12,7 @@ NEXT = {
     "possibly-running": "check original request liveness",
     "stopped-unknown": "read back the exact effect",
     "verified": None,
+    "retired-unverified": "suppress replay and retain for late creation evidence",
     "not-dispatched": "recheck authority, source and target before retry",
     "not-applied": "recheck authority, source and target before retry",
 }
@@ -90,7 +91,12 @@ def replay(record, name, op, seen, rows):
             result = field(event, "result")
             require(result in NEXT, "unknown result")
             evidence(record, event, tip=name == "push" and result == "verified")
-            if state is not None:
+            if result == "retired-unverified":
+                require(name == "create-pr" and state == "stopped-unknown",
+                        "retirement requires a stopped unresolved PR creation")
+            elif state == "retired-unverified":
+                require(result == "verified", "retired creation accepts only late confirmation")
+            elif state is not None:
                 require(state in ("possibly-running", "stopped-unknown"), "already terminal")
                 if state == "stopped-unknown":
                     require(result not in ("possibly-running", "not-dispatched"), "invalid transition")

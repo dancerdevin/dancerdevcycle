@@ -1,0 +1,28 @@
+## Reconcile branch and PR publication
+
+Use separate operations for the push and PR creation under this workflow's
+publication authority. Before pushing, verify the transport actor, destination,
+full ref, expected old tip or absence and reviewed commit. Guard the update
+against that expected state. Confirm the exact remote tip before creating a
+PR. Keep the push result even if creation is uncertain.
+
+Save the original PR actor, head and base repositories and refs, pinned commits,
+approved title, multiline body and other fields before dispatch. Confirm the
+returned PR ID against that intent. After a lost reply, check for live work
+first. With no ID, require a unique exact match across open, closed and merged
+PRs. Verify the original source and fields using historical evidence if they
+have moved or changed. A conflicting ID, multiple matches or incomplete
+search leaves creation unresolved. Never substitute a different PR for a
+recorded ID. Even a complete empty listing cannot justify another create.
+Apply the interrupted operation retry rules below.
+
+A merged PR after branch deletion can confirm historical creation. Record
+its ID and evidence. Check current refs, CI and repair authority separately.
+Do not recreate the branch or infer current readiness from that history.
+
+Only where project policy permits, an authorized operator may stop pursuing
+a stopped, unresolved create. Record the exact run, unit, intent and attempt,
+target, operator, authority, reason and evidence as retired unverified.
+Preserve the original result and suppress replay across restarts. Append
+later exact settlement separately. Retirement proves neither success nor
+non-application and grants no release or new write by itself.

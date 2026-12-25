@@ -92,6 +92,51 @@ class OperationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "retry blocked"):
             dispatch_pr(self.path, "retry", self.fail)
 
+    def test_retired_create_stays_unverified_until_separate_late_proof(self):
+        self.path.write_bytes(EXAMPLE.read_bytes())
+        attempt = ("create-pr", "send-2")
+        observe(self.path, *attempt, "stopped-unknown", "empty",
+                "Complete open, closed and merged listing found no match.")
+        with self.assertRaisesRegex(ValueError, "retry blocked"):
+            dispatch_pr(self.path, "repeat", self.fail)
+
+        retirement = (*attempt, "retired-unverified", "desk-retired",
+                      "Desk lead approved retirement under project policy after empty readback.")
+        observe(self.path, *retirement)
+        retired = read(self.path)
+        self.assertEqual(retired["blocked"], ["create-pr"])
+        row = retired["operations"]["create-pr"]
+        self.assertEqual(row["state"], "retired-unverified")
+        self.assertFalse(row["can_retry"])
+        self.assertEqual(retired["operations"]["push"]["state"], "verified")
+        with self.assertRaisesRegex(ValueError, "retry blocked"):
+            dispatch_pr(self.path, "repeat", self.fail)
+
+        with self.assertRaisesRegex(ValueError, "only late confirmation"):
+            observe(self.path, *attempt, "not-applied", "reset", "Operator asks to reopen")
+        observe(self.path, *attempt, "verified", "late",
+                "Merged PR 61 after branch deletion. Unique exact historical match.")
+        observe(self.path, *retirement)
+        settled = read(self.path)
+        self.assertEqual(settled["blocked"], [])
+        row = settled["operations"]["create-pr"]
+        self.assertEqual(row["state"], "verified")
+        history = row["original"]["attempts"][0]
+        self.assertEqual(history["result"], "possibly-running")
+        self.assertEqual([e["reference"] for e in history["observations"]],
+                         ["stopped", "search", "empty", "desk-retired", "late"])
+        with self.assertRaisesRegex(ValueError, "retry blocked"):
+            dispatch_pr(self.path, "repeat", self.fail)
+
+    def test_retirement_requires_a_stopped_unresolved_create(self):
+        self.pr["attempts"][0]["observations"] = []
+        self.path.write_text(json.dumps(self.record))
+        before = self.path.read_bytes()
+        for name, attempt in (("create-pr", "send-2"), ("push", "send-1"), ("cleanup", "release-1")):
+            with self.assertRaises(ValueError):
+                observe(self.path, name, attempt, "retired-unverified", "stop", "Operator request")
+        self.assertEqual(self.path.read_bytes(), before)
+
     def test_only_affirmative_terminal_evidence_allows_one_retry_across_restarts(self):
         for state in ("not-dispatched", "not-applied"):
             with self.subTest(state=state):

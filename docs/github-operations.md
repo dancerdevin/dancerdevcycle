@@ -92,6 +92,30 @@ to the exact remote ref, the observed pushed tip, and the approved restoration t
 If the ref has moved or restoration is unconfirmed, retain the observed state and keep the
 affected head out of readiness decisions. Record cleanup separately under the original owner.
 
+## Recover PR creation
+
+Use the same readback in Bugs and Chores and Issue Pipeline. Issue Pipeline
+requires explicit publication authority even after a successful local
+implementation. Preserve the push proof separately.
+
+- Verify the returned ID first. Keep any conflicting ID unresolved even if
+  a different PR looks right. Without an ID, check open, closed and merged
+  PRs for exactly one match. Verify the original creator, repositories,
+  head and base refs, original commits, title, body and other approved
+  fields. Use creation-time evidence for fields that have changed.
+- A timeout, partial read, ambiguous match or complete empty listing
+  cannot authorize another create. Use the [retry rules](#reconcile-an-interrupted-write).
+  An exact merged record can settle creation after branch deletion.
+  Check current source, CI and permission for repairs independently.
+- Where project policy allows retirement, record the operator, authority,
+  reason, evidence, target and exact stopped run, unit, intent and attempt.
+  Keep it retired unverified and prevent replay on resume. Append any
+  later settlement separately. Retirement alone cannot clear a path claim,
+  establish non-application or authorize a replacement.
+
+The [Tool Library exercise](partial-publication.md) covers an interrupted
+create and a separate batch with one failed branch in both harnesses.
+
 ## Publish a Surface Bugs receipt
 
 Issue-write authority covers approved finding filings or updates. Receipt authority covers

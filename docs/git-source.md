@@ -68,6 +68,23 @@ establish what each PR changed. A truncated, stale, or unverifiable inventory st
 incomplete. Keep the affected review or publication readiness unresolved even if a
 diagnostic merge is clean.
 
+## Keep path claims with their branches
+
+For Bugs and Chores, keep an owner-held map outside worktrees from each
+unit and issue to its branch, reviewed base and head, intended repository,
+target ref and publication operations. Start with planned paths and update
+from the complete individual comparisons. Keep unresolved planned work,
+both sides of renames and behavioral dependencies. Distinguish exclusive
+paths from shared ones before using the map to admit later work.
+
+A potentially live writer or incomplete attribution retains the whole
+claim. After confirmed stop, keep the unresolved branches, paths they
+share and dependent work on hold. To release a settled sibling's exclusive
+paths, record independent scope, confirmed publication, required checks
+and resource release. Recheck linked work and active claims before reuse.
+This changes the run's path reservation only. Preserve the original
+attempt and the [publication evidence](github-operations.md#recover-pr-creation).
+
 ## Compose the union
 
 Use the exact base and the workflow's ordered list of verified PR heads. Record the
