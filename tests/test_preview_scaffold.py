@@ -170,6 +170,24 @@ class PreviewScaffoldTest(unittest.TestCase):
         if len(recovery) == 2:
             self.assertEqual(recovery["bugs-and-chores"], recovery["issue-pipeline"])
 
+    def test_standalone_cluster_recovers_push_group_and_comments_separately(self):
+        workflow = "cluster-review-and-fix"
+        self.profile.write_text(self.profile.read_text().replace("shape-issue", workflow))
+        output = self.scratch / "repair"
+        result = self.preview(output)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(list(output.rglob("*.md"))), 3)
+        guide = (output / f"docs/workflows/{workflow}.md").read_text()
+        text = " ".join(guide.split())
+        for rule in ("short page", "transitive", "singleton", "exact prescription",
+                     "original attempt", "expected replacement", "sibling moves",
+                     "recompose", "even if integration passes", "defer the final verdict",
+                     "last verified revision", "own claim", "confirmed comments"):
+            self.assertTrue(rule in text, f"Missing cluster recovery rule {rule!r}")
+        for folder in (".agents", ".claude"):
+            entry = output / folder / "skills" / workflow / "SKILL.md"
+            self.assertIn(f"../../../docs/workflows/{workflow}.md", entry.read_text())
+
     def test_standalone_sweep_retains_partial_publication_rules(self):
         base = self.profile.read_text().replace("shape-issue", "surface-bugs")
         for label in ("", "sweep complete"):
