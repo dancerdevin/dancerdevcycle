@@ -138,7 +138,7 @@ while a consequential choice is open.
    ownership cannot be verified, or a product decision is needed.
 4. **Hand off and publish if authorized.** Record the exact reviewed revision, accepted
    plan, decisions, worktree or branch, checks, review disposition, and any deferred work. A
-   local handoff is a valid outcome. Obtain authority for PR publication and for filing
+   local handoff is a valid outcome. Obtain authority for [PR publication](github-operations.md#recover-pr-creation) and for filing
    deferred issues as distinct effects. Re-read the exact reviewed head before publishing.
    Give UX Design Pass the built revision, the affected journeys and states, and any known
    verification gaps.

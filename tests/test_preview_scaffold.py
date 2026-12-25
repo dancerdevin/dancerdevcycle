@@ -139,6 +139,37 @@ class PreviewScaffoldTest(unittest.TestCase):
                              "keep the reason local", "multiline body", "label separately"):
                     self.assertTrue(rule in text, f"Missing batch rule {rule!r}")
 
+    def test_standalone_publication_recovery_and_scope(self):
+        recovery = {}
+        for workflow in ("bugs-and-chores", "issue-pipeline", "surface-bugs"):
+            with self.subTest(workflow=workflow):
+                profile = self.scratch / f"{workflow}.toml"
+                profile.write_text(self.profile.read_text().replace("shape-issue", workflow))
+                output = self.scratch / workflow
+                result = self.preview(output, profile)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                guide = (output / f"docs/workflows/{workflow}.md").read_text()
+                title = "## Reconcile branch and PR publication"
+                if workflow == "surface-bugs":
+                    self.assertNotIn(title, guide)
+                    continue
+                self.assertEqual(guide.count(title), 1, "missing or repeated publication rules")
+                section = guide.split(title)[1].split("\n## ")[0]
+                recovery[workflow] = " ".join(section.split())
+                for rule in ("open, closed and merged", "conflicting ID",
+                             "complete empty listing", "branch deletion",
+                             "retired unverified", "suppress replay"):
+                    self.assertIn(rule, recovery[workflow])
+                text = " ".join(guide.split())
+                if workflow == "issue-pipeline":
+                    self.assertIn("PR publication requires explicit authority", text)
+                else:
+                    for rule in ("exclusive paths", "shared dependencies",
+                                 "full claim", "one-head union"):
+                        self.assertTrue(rule in text, f"Missing batch rule {rule!r}")
+        if len(recovery) == 2:
+            self.assertEqual(recovery["bugs-and-chores"], recovery["issue-pipeline"])
+
     def test_standalone_reviews_require_a_fresh_context(self):
         for workflow in ("issue-pipeline", "bugs-and-chores", "cluster-review-and-fix", "surface-bugs"):
             profile = self.scratch / f"{workflow}.toml"

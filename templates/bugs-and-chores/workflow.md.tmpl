@@ -106,6 +106,26 @@ any slot, sending plans for independent review or making claims. Return an
 incomplete batch for correction. Have the configured reviewer assess each
 plan independently against the issue, base and batch.
 
+## Track the batch's path claims
+
+Before work starts, save the full claim outside scratch. Map each unit,
+all its issues, owner and branch to the intended repository and target ref.
+Record planned paths and dependencies. Update from each complete reviewed
+base-to-head inventory, retaining both sides of renames, deletions and any
+outstanding planned work. Bind the map to the exact commits and publication
+intents. Distinguish exclusive paths from paths used by multiple units.
+Record shared dependencies even across disjoint paths. A final union diff
+cannot establish ownership.
+
+Consult this record on selection, resume and handoff. While any writer
+might be live, keep the full claim. Missing or stale attribution also
+keeps the broader hold. Once stopped, hold unresolved members, shared
+paths they need and dependent work. Release only a settled sibling's
+exclusive paths after confirming its independence, push and PR outcomes,
+required checks and resource release. Record the evidence and remaining holds with
+their owners. Recheck current claims and linked work before reuse. A path
+release never unassigns an issue or removes a branch.
+
 ## Claim, implement, and verify each unit
 
 On resume, before each claim and again before starting each unit, recheck
@@ -159,33 +179,35 @@ Before cleanup, reconcile any interruption and verify the original worktree and
 optional database identities and that their consumers have stopped or released
 them. Confirm cleanup independently of composition and tests. A conflict, a failed
 or unverified required local check, or unresolved integration cleanup blocks affected
-publication. If independent units can proceed, compose and verify their new exact
-roster. Re-review and recheck affected results after any repair or relevant source move.
+publication.
+
+If a sibling fails, retain its branch, owner, evidence and next action.
+Verify that remaining units can ship without it. Revalidate selection and
+obtain fresh independent review of the reduced plan and exact heads. Repeat
+branch checks. For a single survivor, compose a fresh one-head union.
+For several, compose their exact reduced union. Record the new roster,
+run its selected checks and guards and confirm release of
+its integration resources before publishing only eligible verified heads.
+Keep the original outcome. Re-review and recheck after repairs or relevant
+source moves.
 
 Before publishing, compare the base and relevant heads to the recorded inputs.
 If they moved, retain the prior evidence and reverify the affected scope. If
-currency is unknown, leave the affected publication pending. Verify
-publication authority, the push destination, the actor on the push transport, the
-full ref, expected old tip or absence, and intended commit. Use the applicable
-update guard for that expected ref state. Confirm the exact remote tip before
-opening the PR, then verify the PR identity, creator, head and
-base repositories and refs, and published fields. Release test resources before
-waiting for hosted checks. Observe required CI on the current PR head and record
+currency is unknown, leave the affected publication pending. Verify publication
+authority and follow the push and PR checks below. Release test resources
+before waiting for hosted checks. Observe required CI on the current PR head and record
 the attempt and tested merge or base when available. Refresh source before relying
 on results. Follow required CI while the run can observe it. If a check is pending
 at handoff, record the PR, current head, outstanding check, and next observation. A missing selector or hosted
 observation leaves the applicable requirement unverified. Use broader checks
 through hosted CI or the project's named manual checks.
 
+{{PR_PUBLICATION}}
+
 ## Recover and hand off
 
-Record each remote write's run and attempt, actor and authority, original target,
-expected state and source, and exact intended effect before dispatch. Keep returned
-IDs. For an uncertain acknowledgement, verify the effect on the original target
-by ID or a unique exact match. An incomplete read or search miss leaves it unknown.
-Retry only after affirmative evidence the original attempt ended without effect,
-with the same authority and current target. Use the project's finite retry limit
-or one retry by default.
+For any uncertain write, keep returned IDs. Require the exact effect on the
+original target by ID or unique match. A search miss leaves it unknown.
 
 Return the ordered selection, exclusions, holds and next checks, separate
 assessment and label outcomes, claims, reviewed branches and commits,

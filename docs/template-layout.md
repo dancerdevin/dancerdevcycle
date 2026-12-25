@@ -32,6 +32,11 @@ shared workflow. This fixed text needs no profile field or additional
 installed file. It applies to operations with effects, including an
 authorized save or publication after a design discussion.
 
+Replace `{{PR_PUBLICATION}}` with the shared
+[publication instructions](../templates/pr-publication.md.tmpl)
+in Bugs and Chores and Issue Pipeline. Keep each workflow's own grants.
+This text requires no additional profile values or runtime files.
+
 Replace `{{FOCUSED_EVIDENCE}}` with the
 [focused evidence instructions](../templates/focused-evidence.md.tmpl)
 in Issue Pipeline, Design Pass and the three maintenance workflows.
