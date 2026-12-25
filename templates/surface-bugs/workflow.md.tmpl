@@ -47,6 +47,19 @@ completion together. Use that evidence to distinguish already-swept PRs when
 selecting unswept work. Keep shared completion pending if the receipt, publisher,
 supporting evidence, or label is missing or ambiguous.
 
+For a new window, report total pending, held, eligible, selected and
+beyond-cap counts and PRs in merge order. Identify the oldest pending and
+oldest eligible PR with dates. Flag inventory gaps instead of claiming
+complete counts. Pending includes holds plus eligible work. Apply the cap
+only to eligible PRs. Hold unresolved prior work with its reason, owner
+and next observation. Keep it unswept and out of new selections. A complete
+independent window may proceed. No eligible PRs means no batch or completion
+credit, even if the only pending PR has exhausted its retries.
+
+Pin the complete ordered cohort before review. For each PR retain the merge,
+first parent, baseline, review coverage and any gaps. Never shrink a partial
+cohort to declare it complete or silently substitute a later selection.
+
 ## Trace findings and verify issue coverage
 
 Have the configured reviewer independently examine the selected changes and trace
@@ -70,16 +83,29 @@ inventory. Require a complete read of the relevant issue inventory, including
 closed issues, before concluding that no match exists. If finding writes are
 authorized, add useful evidence to a verified covering issue or file a new issue
 after verified absence. Use the configured bug label on a new issue when the
-authorized filing includes that exact label. Read back each exact effect. Keep deferred filings, unknown
+authorized filing includes that exact label. Save any unique marker and
+returned IDs. Read back each exact effect. Keep deferred filings, unknown
 writes, and unknown coverage visible.
 
 ## Publish shared completion
 
-Check that the selected reviews and synthesis are complete and current, any
+Record synthesis across the entire cohort, including an explicit result for
+each PR with zero findings. Before each publication step, check that the
+selected reviews and synthesis are complete and current, any
 additional verification has settled, and each confirmed finding has a verified
 disposition. A verified covering issue can establish a disposition through reads.
+A later check, changed source or missing disposition must invalidate
+publication readiness. Revalidate affected reviews, checks, dispositions
+and cohort synthesis before continuing. Preserve historical results.
 Use separate receipt authority and verify the completion label mapping before
 publishing. A local report can be complete with shared completion still pending.
+
+Before the first receipt send, record separate comment and label intents
+for every PR in the private operation record below. Track finding writes
+separately.
+Keep affirmative evidence for unstarted rows, such as a sealed dispatch
+log showing where the sole writer stopped. An empty attempt list alone
+proves nothing.
 
 Publish one PR conversation comment per audited PR for the run, starting with
 `<!-- dancerdevcycle:surface-bugs-receipt:v1 -->`. Include the run ID, qualified PR
@@ -91,16 +117,36 @@ run ID, source, and body before applying the completion label. Read back that
 label as its own effect. If only the label remains unresolved, reconcile it
 against the confirmed receipt and current label state.
 
-## Recover and hand off
+## Resume a partial sweep
 
-Before each write, record the attempt, actor and authority, original target,
-expected state and source, and exact intended effect. Retain the original intent,
-including any unique marker used to distinguish a new text write, and returned IDs.
-Reconcile an uncertain write against the original target through a returned ID
-or unique exact match. An ambiguous or incomplete read leaves the effect unknown.
-Retry only after affirmative evidence the original attempt ended without effect and
-the same authority and target still apply. Use the project's finite retry limit or
-one retry by default.
+Preserve the original partial result. Append each recovery observation
+and outcome to the same run. Reconcile each effect separately. Keep
+returned IDs. For uncertain finding writes, read the original target by ID
+or require a unique exact match from a complete read.
+
+1. Recover the original owner's record and confirm the prior writer and
+   any outstanding requests stopped before taking over. Missing ownership
+   evidence or a possible live writer permits observation only. Recheck
+   the actor, current grant for each remaining effect, pinned cohort and
+   source, publisher policy and exact configured label.
+2. Refresh the merged PR, exact merge, receipt and label together. Compare
+   the original comment ID, author metadata and full approved content as
+   above. For a lost ID require a unique exact match on the original target
+   from a complete read. Never repeat a confirmed comment. A stale read,
+   mismatch, ambiguous match or missing label cannot establish non-application.
+   Keep the affected work pending and get fresh evidence.
+3. Skip verified pairs. For a verified comment with an uncertain label,
+   observe the label only after rechecking the receipt. Retry just the label
+   after proven non-application within the retry budget. Never infer permission
+   to continue later rows from a label-only grant. Resume proven unstarted
+   effects in order under current authority, checking prerequisites again
+   before each send. Hold ambiguous effects without redispatch.
+4. At the retry limit, stop. Where project recovery policy permits, only
+   an operator may mark a stopped attempt unresolved. Record who approved
+   it, why, the exact attempt, evidence and next observation. Keep the PR
+   unswept and block duplicate publication across runs. Append later exact
+   evidence and recheck the pair before crediting completion. A fresh audit
+   or label intervention requires explicit scope and project recovery policy.
 
 Hand off the exact cohort coverage, audit baseline, confirmed findings and verified
 issue dispositions, plausible concerns, and receipt and label outcomes by PR.

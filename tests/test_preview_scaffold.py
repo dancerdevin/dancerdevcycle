@@ -170,6 +170,25 @@ class PreviewScaffoldTest(unittest.TestCase):
         if len(recovery) == 2:
             self.assertEqual(recovery["bugs-and-chores"], recovery["issue-pipeline"])
 
+    def test_standalone_sweep_retains_partial_publication_rules(self):
+        base = self.profile.read_text().replace("shape-issue", "surface-bugs")
+        for label in ("", "sweep complete"):
+            with self.subTest(label=label):
+                mapping = f'\n[github.labels]\nsweep_complete = "{label}"\n' if label else ""
+                self.profile.write_text(base + mapping)
+                output = self.scratch / (label or "no-label")
+                result = self.preview(output)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(len(list(output.rglob("*.md"))), 3)
+                guide = (output / "docs/workflows/surface-bugs.md").read_text()
+                self.assertEqual("Sweep completion label **" in guide, bool(label))
+                text = " ".join(guide.split())
+                for rule in ("oldest pending and oldest eligible", "no batch or completion credit",
+                             "ordered cohort", "zero findings", "invalidate publication readiness",
+                             "unstarted", "stale read", "Never repeat a confirmed comment",
+                             "operator", "unswept", "original partial result"):
+                    self.assertTrue(rule in text, f"Missing sweep rule {rule!r}")
+
     def test_standalone_reviews_require_a_fresh_context(self):
         for workflow in ("issue-pipeline", "bugs-and-chores", "cluster-review-and-fix", "surface-bugs"):
             profile = self.scratch / f"{workflow}.toml"
