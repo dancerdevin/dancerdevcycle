@@ -122,6 +122,23 @@ run-specific database. A replaced worktree or an unverified owner leaves cleanup
 unknown. Keep retries bounded and preserve the outcome of permission or safety refusals.
 Use a supported fallback within the original scope and authority when one is available.
 
+After scratch loss, recover the smallest private record that still resolves
+each original operation, result, owner and resource receipt. Check the
+[installed recovery procedure](../templates/operation-record.md.tmpl)
+against the project's current reader. Prior evidence that the exact owner
+stopped and a fresh consumer check are both required for interrupted
+cleanup. A surviving revision can support a fresh checkout under new
+ownership. It cannot authorize pruning a stale registration.
+
+Projects that rotate history need a consistent view across the change.
+For example, pin one generation while resolving both sides of each link,
+or check a monotonic generation before and after the complete read and
+discard mixed reads. Include archived owners and unresolved obligations.
+Revalidate under writer exclusion. Account for outstanding reservations
+and bounded final results, including closeout, before the first write.
+Leave incompatible, incomplete or over-capacity records for the owner.
+Standalone work needs neither a history service nor a parent.
+
 Record the primary result, cleanup, publication, and rollback independently. A failed test
 can coexist with pending cleanup. A local repair can exist alongside an unconfirmed push.
 An independently rejected repair remains blocked until the resulting remote head is verified

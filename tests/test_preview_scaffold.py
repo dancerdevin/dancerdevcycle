@@ -97,6 +97,11 @@ class PreviewScaffoldTest(unittest.TestCase):
                 self.assertIn("retry count across restarts", text)
                 self.assertIn("partial report", text)
                 self.assertIn("original owner", text)
+                self.assertIn("stopped owner", text)
+                self.assertIn("regression source", text)
+                self.assertIn("result and closeout", text)
+                self.assertIn("parent and child", text)
+                self.assertIn("earlier evidence gaps", text)
                 if workflow in ("bugs-and-chores", "issue-pipeline"):
                     self.assertLess(text.index("exact branch"), text.index("## Claim"))
 
@@ -365,6 +370,78 @@ class PreviewScaffoldTest(unittest.TestCase):
         result = self.preview(self.scratch / "tracked", profile)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotIn("Untracked: guidance.project:", result.stderr)
+
+    def test_upgrade_detects_drift_in_adopted_files(self):
+        # The desk compares both v1 selections even for a metadata-only edit.
+        kit = self.scratch / "candidate"
+        shutil.copytree(KIT / "templates", kit / "templates")
+        (kit / "tools").mkdir()
+        renderer = "tools/preview_scaffold.py"
+        shutil.copyfile(KIT / renderer, kit / renderer)
+        expanded = self.scratch / "expanded.toml"
+        expanded.write_text(self.profile.read_text().replace(
+            '"shape-issue"', '"shape-issue", "bugs-and-chores"'))
+        for profile in (self.profile, expanded):
+            output = self.scratch / profile.stem
+            result = self.preview(output, profile)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        shutil.copytree(self.scratch / expanded.stem, self.project, dirs_exist_ok=True)
+        guide = "docs/workflows/shape-issue.md"
+        original = (self.project / guide).read_text()
+        local = original.replace("Shape one request", "Shape one catalog request")
+        self.assertNotEqual(original, local)
+        (self.project / guide).write_text(local)
+
+        # Reconcile just the approved wording when checking the installed files.
+        def drift(preview, profile):
+            approved = self.scratch / profile.stem
+            self.assertEqual({p.relative_to(preview) for p in preview.rglob("*.md")},
+                             {p.relative_to(approved) for p in approved.rglob("*.md")})
+            changed = set()
+            for path in preview.rglob("*.md"):
+                name = path.relative_to(preview).as_posix()
+                expected = path.read_text()
+                if name == guide:
+                    expected = expected.replace("Shape one request", "Shape one catalog request")
+                if expected != (self.project / name).read_text():
+                    changed.add(name)
+            return changed
+
+        codex = ".agents/skills/shape-issue/SKILL.md"
+        claude = ".claude/skills/shape-issue/SKILL.md"
+        entries = {codex, claude}
+        shared = "templates/operation-record.md.tmpl"
+        mutations = [
+            (shared, "Resume interrupted operations", "Resume desk operations", {guide}),
+            (renderer, 'roles.{role}", "default"', 'roles.{role}", "desk"', entries),
+        ]
+        for harness, entry in (("codex", codex), ("claude-code", claude)):
+            source = f"templates/shape-issue/{harness}/SKILL.md.tmpl"
+            mutations.extend([
+                (source, "Read the", "Consult the", {entry}),
+                (source, "description: ", "description: Desk. ", {entry}),
+                (source, "name: shape-issue", "name: different", {entry}),
+            ])
+        for profile in (self.profile, expanded):
+            self.assertEqual(drift(self.scratch / profile.stem, profile), set())
+            for index, (source, old, new, expected) in enumerate(mutations):
+                with self.subTest(profile=profile.name, source=source, edit=old):
+                    path = kit / source
+                    content = path.read_text()
+                    self.assertIn(old, content)
+                    path.write_text(content.replace(old, new, 1))
+                    try:
+                        preview = self.scratch / f"{profile.stem}-{index}"
+                        result = self.preview(preview, profile, kit=kit)
+                        self.assertEqual(result.returncode, 3, result.stderr)
+                        affected = expected.copy()
+                        if profile == expanded and source in (shared, renderer):
+                            affected.update(name.replace("shape-issue", "bugs-and-chores")
+                                            for name in expected)
+                        self.assertEqual(drift(preview, profile), affected)
+                        self.assertEqual((self.project / guide).read_text(), local)
+                    finally:
+                        path.write_text(content)
 
     def test_modified_kit_source_warns_about_revision(self):
         kit = self.scratch / "kit"
