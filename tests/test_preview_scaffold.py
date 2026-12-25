@@ -118,6 +118,27 @@ class PreviewScaffoldTest(unittest.TestCase):
                              "before truncation", "omitted", "repair-entry revision"):
                     self.assertTrue(rule in text, f"{workflow} missing {rule!r}")
 
+    def test_standalone_batch_keeps_hold_rules_with_or_without_guidance(self):
+        base = self.profile.read_text().replace("shape-issue", "bugs-and-chores")
+        for configured in (False, True):
+            with self.subTest(configured=configured):
+                profile = base if configured else base.split("[guidance]")[0]
+                self.profile.write_text(profile)
+                output = self.scratch / str(configured)
+                result = self.preview(output)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                guide = (output / "docs/workflows/bugs-and-chores.md").read_text()
+                self.assertEqual("Project guidance **" in guide, configured)
+                self.assertIn("Claim convention **`none`**", guide)
+                self.assertNotIn("Deferred issue label **", guide)
+                text = " ".join(guide.split())
+                for rule in ("explicit restrictions", "every bundled member",
+                             "before each claim", "next independent unit",
+                             "Changed premise", "Consequential decision",
+                             "Missing prerequisite", "Another claim", "Insufficient time",
+                             "keep the reason local", "multiline body", "label separately"):
+                    self.assertTrue(rule in text, f"Missing batch rule {rule!r}")
+
     def test_standalone_reviews_require_a_fresh_context(self):
         for workflow in ("issue-pipeline", "bugs-and-chores", "cluster-review-and-fix", "surface-bugs"):
             profile = self.scratch / f"{workflow}.toml"

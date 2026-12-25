@@ -46,6 +46,35 @@ author metadata matches the expected account. Shared completion also needs the
 matching receipt evidence and configured label. Continue to require separate
 authority for publishing.
 
+## Map issue holds
+
+Optionally put a mapping like this in the consuming project's versioned
+contributor guidance, for example the file named by `guidance.project`.
+Use exact existing labels. This leaves the v1 profile unchanged.
+
+```markdown
+## Bugs and Chores assessments
+
+- Changed premise → `triage: reassess`
+- Consequential decision → `triage: decision`
+- Missing prerequisite → `triage: dependency`
+```
+
+A mapping describes where to share a reason. It grants no write authority.
+The deferred label still excludes an issue from selection. Its presence or
+absence alone cannot establish whether a prerequisite or decision is settled.
+
+For a write-enabled implementation with explicit approval for the assessment
+and label, use the [issue comment and label checks](github-operations.md#reference-operations).
+Keep the approved multiline text intact, for example by sending it from a
+file. Recover the exact comment before acting on the label. If someone
+removes the label, check what changed and verify restoration authority.
+Preserve the original outcome and record any authorized restoration as
+a distinct effect. Without a mapping or approval, report the reason locally.
+
+See the [Tool Library replay](issue-holds.md) for a claim that changes
+after selection and a comment recovered after a lost reply.
+
 ## Review the rendered files
 
 Use the [minimal profile](../examples/maintenance/minimal.toml) and

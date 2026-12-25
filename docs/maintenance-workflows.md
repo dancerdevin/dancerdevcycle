@@ -25,6 +25,22 @@ size the batch to leave time for independent review and verification. Bundle ove
 only when it can be reviewed and shipped as one bounded change. Otherwise defer the affected
 issues and explain why. For a selection-only request, return the proposed batch and reasons.
 
+**Recheck the whole selection.** Record preferences separately from limits such
+as "only these issues" and keep the limits on resume. Before each claim and
+start, refresh the ordered units and every bundled member against current
+source, discussion, labels, assignees, refs and linked work. Named issues
+must still qualify. Hold blocked bundles and their dependents, revalidate
+the remaining batch and repeat affected review. Continue with independent
+work that fits.
+
+**Explain each hold.** Give the evidence and next check. Identify the changed
+behavior, unanswered question and decision owner, missing prerequisite, or
+competing claim. A short budget defers work for this run only. Keep time
+and claim skips local. For other reasons, sharing an assessment requires
+[versioned guidance](maintenance-template-setup.md#map-issue-holds) and
+explicit authority. Track the comment and label independently in the
+[operation record](shared-workflow-contracts.md#recovery-and-readback).
+
 **Claim and review each unit.** The coordinator drafts a plan for each implementation unit.
 Independently review every plan against the issue, selected base, and batch scope. Where the run authorizes claims, assign each
 eligible issue and confirm the assignment before creating isolated worktrees. Under

@@ -35,20 +35,69 @@ separate authority for deferred sibling-issue filings.
 
 ## Select a batch
 
-Start with the issues named by the user or the project's open issue inventory.
-Use the configured bug and chore labels to identify candidates in those categories,
-and exclude issues carrying the configured deferred label. For an unmapped category,
-use the project's documented selection criteria or verified issue evidence of a bug
-or routine chore. Apply the same readiness and deferral checks to named issues.
-Read the full issues and discussion, including the latest approved decisions.
-Confirm each issue is open, the reported behavior still holds, prerequisites are
-present at the pinned base, and decisions are settled. Check deferral labels,
-assignees, active branches, and linked PRs. Another contributor's claim blocks
-selection. Compare the intended changes by path and behavior. Bundle overlap only
-when it forms one bounded, reviewable change. Otherwise defer the affected issues.
-Size the batch for independent review and verification. Record inclusions and
-exclusions. For selection-only, return this record before any claim, worktree, or
-other change.
+Start with the requested scope or the project's open issue inventory.
+Record preferences separately from explicit restrictions. "Prefer 41" ranks
+41 first. "Only 41 and 42" limits the eligible set. Preserve exclusions,
+limits and order constraints on resume unless the user changes them. Clarify
+ambiguous scope before expanding it. Even a named issue must qualify.
+
+Use configured bug and chore labels to identify candidates and exclude issues
+carrying the configured deferred label. For an unmapped category, use documented
+project criteria or verified evidence of a bug or routine chore. Read the full
+issues and discussion, including the latest approved decisions. Confirm each
+issue is open, its premise holds, prerequisites are present at the pinned base,
+and decisions are settled. Check labels, assignees, active branches and linked
+PRs. Compare intended changes by path and behavior. Bundle overlap only when
+it forms one bounded, reviewable change. Otherwise defer the affected issues.
+
+Record the ordered units, all member IDs, dependencies and reasons for including
+or excluding each issue. Leave time for review, verification, authorized
+publication and cleanup. For selection-only, return the proposal and reasons
+before any claim, worktree or other change.
+
+### Explain holds
+
+For each hold, give the issue, source, evidence, affected work and next check.
+Reassess against current evidence on resume. A missing read leaves eligibility
+unknown. Name the read needed to continue.
+
+| Reason | What to record and recheck |
+| --- | --- |
+| Changed premise | Show where current behavior differs from the report. Check the original steps on the current base and flag remaining scope for reassessment. Never auto-close. |
+| Consequential decision | State the unanswered question, its impact and decision owner. Ask or hand it back and wait for an explicit answer on that issue. Never infer policy from silence. |
+| Missing prerequisite | Name the dependency and how to verify it, such as a required change present on the base. |
+| Another claim | Identify the assignee or competing work. Skip the affected unit until release or coordination is verified. |
+| Insufficient time | Give remaining time and the estimate for the whole unit. Reconsider with a fresh budget. This affects only this run and says nothing about issue quality. |
+
+### Share an assessment only when authorized
+
+For a changed premise, decision or prerequisite, look for a reason mapped to
+an exact existing label in versioned project guidance at the current base.
+Without a verified mapping and explicit authority for the assessment and
+label, keep the reason local. Selection-only and local-only never write to
+GitHub. Neither a deferred label setting nor normal implementation grants
+assessment authority. Keep claim and time skips local.
+
+Use separate comment and label operations in the recovery record below.
+Retain the exact approved multiline body, including line breaks and a
+stable intent marker. Give the evidence, source, reason and next check
+or owner. Before posting or resuming,
+refresh the issue, guidance, reason, authority and discussion. Reuse an exact
+current assessment. Verify the repository, issue, author and full body by
+returned ID or a unique match to the intent. Record the comment ID. Create a
+comment only after a complete read establishes no match and no outstanding
+attempt could still have taken effect. If the premise or decision changes,
+preserve history and reassess before considering a new intent.
+
+On a lost reply check liveness and reconcile first. Ambiguous or incomplete
+reads block reposting. For an allowed retry send the same body unchanged.
+Only after confirming the current comment, verify the matching label separately.
+If removed, recheck why and whether restoration is authorized and still needed.
+Reconcile any uncertain label write first. Record an authorized restoration as
+a new effect. Add only the missing label and read back membership.
+Never repeat a comment to repair its label.
+
+## Plan the eligible batch
 
 For implementation, draft each unit's plan against the pinned base and
 approved decisions. Include the exact branch for every unit. Validate the
@@ -58,6 +107,21 @@ incomplete batch for correction. Have the configured reviewer assess each
 plan independently against the issue, base and batch.
 
 ## Claim, implement, and verify each unit
+
+On resume, before each claim and again before starting each unit, recheck
+the complete ordered selection including every bundled member. Compare scope,
+order, dependencies and remaining time with the plan. Refresh the base and
+relevant refs, full issues and decisions, labels, assignees and linked work.
+Reapply all eligibility checks, including the premise and prerequisites.
+Distinguish this run's verified claims from competing work. Apply the same
+checks when claims are skipped.
+
+Hold an affected bundle intact and block dependent work. Preserve prior
+claims, attempts and unfinished effects for reconciliation. Rebuild and
+validate the remaining selection, refreshing affected plans and independent
+reviews after source or roster changes. Continue with the next independent
+unit that qualifies within scope and time. If none qualifies, report the
+holds and next checks.
 
 Where assignment is configured and authorized, verify the actor,
 eligibility, and target, then assign and read back the assignment before creating
@@ -123,9 +187,10 @@ Retry only after affirmative evidence the original attempt ended without effect,
 with the same authority and current target. Use the project's finite retry limit
 or one retry by default.
 
-Return the selected, excluded, and deferred issues, claim outcomes, reviewed
-branches and commits, scoped branch and union results, cleanup, and verified PR
-and CI state. Carry forward unresolved decisions and effects with the source,
+Return the ordered selection, exclusions, holds and next checks, separate
+assessment and label outcomes, claims, reviewed branches and commits,
+scoped branch and union results, cleanup, and verified PR and CI state.
+Carry forward unresolved decisions and effects with the source,
 evidence, and next action or owner. Share only authorized summaries. Keep raw
 logs, write attempts, and ownership records with the original run.
 
