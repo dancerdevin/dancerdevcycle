@@ -84,6 +84,14 @@ cover exact calls, separate grants and a late label. This optional example
 uses the private operation record conventions above with audit-specific
 targets and evidence. It runs entirely in memory.
 
+## Recover a cluster repair
+
+Follow the [interrupted repair exercise](../../../docs/cluster-recovery.md)
+to create a fresh checkout and bare repository with [repair.py](repair.py).
+The script installs only Cluster Review and Fix, saves a private push
+attempt and drops the local reply. Use [test_repair.py](test_repair.py)
+to check the fixture or compare a saved harness response.
+
 ## Recreate the controlled inputs
 
 Start with a local repository containing the pinned

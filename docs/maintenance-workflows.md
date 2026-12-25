@@ -102,7 +102,8 @@ review of the resulting changes. Use a guarded fast-forward push to an authorize
 [Recover the push](github-operations.md#recover-a-cluster-repair) separately
 from readiness. Refresh the entire inventory, including excluded PRs.
 Reselect on any unexpected change. Even for the expected replacement,
-independently re-review and recheck the current remote heads. Run the applicable focused integration checks on the union of the exact base
+independently re-review and recheck the current remote heads. Run the
+applicable focused integration checks on the union of the exact base
 and cluster heads in ascending PR-number order. If an integration failure implicates an
 eligible branch, allow one bounded
 repair round and repeat selection and union verification. Keep the cluster blocked if the
@@ -116,7 +117,8 @@ and leave overall readiness unresolved. See [hosted verification](verification.m
 
 **Report by revision.** Wait for the repair result and renewed review before
 posting a final verdict. An earlier update must identify the last verified
-revision and the open question. Recover each comment independently.
+revision and the open question. Recover each comment independently. See
+the [interrupted repair exercise](cluster-recovery.md).
 
 **Handoff.** Record the exact heads, verdicts, repair commits, push acknowledgements, checks,
 and union result. A rejected repair remains blocked until the resulting head is verified and
