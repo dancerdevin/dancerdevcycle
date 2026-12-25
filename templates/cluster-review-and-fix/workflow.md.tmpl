@@ -35,7 +35,8 @@ for repair in this run, or covered by verified author opt-in. Use the project's
 guidance for where to find author opt-in. Verify the record's author against the PR
 author, its scope against the exact repository, branch and prescribed repair,
 and that the approval still applies to the head being repaired. Treat a branch
-without verified repair authority as review-only. Review-only PRs still participate
+without verified repair authority as review-only. Never push to a review-only
+branch. Review-only PRs still participate
 in review and integration when their sources can be verified.
 
 {{FOCUSED_EVIDENCE}}
@@ -44,14 +45,20 @@ in review and integration when their sources can be verified.
 
 Inventory all open PRs in the requested scope. Record the pinned base and each
 selected PR's target, source repository, head ref, and exact verified head. Read all
-file inventory pages for the exact comparison base and head. Keep both paths of
-renames and old paths of deletions. Detect provider caps and source movement.
-Use a local pinned comparison only when it establishes the exact comparison and
-coverage for that PR. An incomplete inventory leaves affected readiness unresolved.
+file inventory pages for the exact comparison base and head. Follow pagination
+to a verified end. A short page can have a successor. Check provider caps,
+coverage and source stability across pages. Discard mixed revisions and
+restart on movement. Fill a gap locally only with a complete comparison at
+the verified endpoints for that PR.
 
-Group PRs by intersecting paths and real behavioral dependencies. Keep required
-overlap groups together when clustering or deferring. Record selections and
-exclusions. Have the configured reviewer independently assess exact heads and trace
+Keep both paths of renames and old paths of deletions. Group by intersecting
+paths and real behavioral dependencies, including transitive neighbors.
+Record the complete roster, comparisons, selections and exclusions. If a
+missing PR or path could connect groups, hold the affected scope. Establish
+a group or singleton only after ruling out missing links. Keep each required
+group together when reviewing or deferring.
+
+Have the configured reviewer independently assess exact heads and trace
 their effects on the cluster. Give review-only findings to the author through the
 authorized route.
 
@@ -68,14 +75,32 @@ the same test and test-only fixtures against the repair's entry revision and the
 candidate, preserving earlier repairs and production path presence as applicable.
 A setup error leaves that proof unverified.
 
-In a write-enabled run, push a repair only after independent acceptance and
-required local verification. Before a normal push, recheck authority for the
-exact eligible head, the actor on the push transport, the destination and full
-ref, and the expected old remote tip. Use the applicable old-tip update guard
-and require a fast-forward push. If the expected tip changed before dispatch,
-reassess repair authority, opt-in scope, and verification on the new source.
-Read back the full remote ref after dispatch. After a confirmed push, refresh the
-complete selection and independently re-review and recheck the actual remote heads. Reassess the affected source if refs move.
+## Publish and recover a repair
+
+In a write-enabled run, push only after independent acceptance and required
+local verification. Save the exact prescription, entry head, proposed commit,
+reviewer decision and check evidence with the original attempt. Bind it to
+the selected roster, grant, actor, push destination, authorized full ref and
+expected old tip. Recheck those bindings on the push transport immediately
+before a guarded fast-forward push. If the tip changed, reassess authority,
+opt-in scope and verification on the new source before any dispatch.
+
+Read back that full ref on the same remote. After interruption, check for
+live work and append observations to the saved attempt. The exact proposed
+tip confirms the ref outcome. Keep the hold on an unreadable ref, the old
+tip or a different tip (even a descendant) unless stronger evidence settles
+the transition. Never infer permission to push again or restore a ref.
+
+Refresh **all** open PRs in scope, comparison endpoints, paths and
+dependencies after a push or interrupted dispatch. Compare with the saved
+roster allowing only the expected replacement. If a sibling moves, the base
+changes or membership shifts, preserve the push result, invalidate affected
+readiness and reselect the complete current group. Even for the expected
+replacement alone, independently re-review and recheck the actual remote
+heads and recompose the ordered union from the verified base. Keep a rejected
+repair blocked even if integration passes.
+
+## Verify the cluster
 
 Compose the exact cluster heads in ascending PR-number order on the pinned base
 in a detached, owned worktree. Record the order, pre-merge source and result for
@@ -99,19 +124,24 @@ required hosted and manual evidence. Compare the base and heads again before
 declaring readiness. A moved or unobservable ref leaves the affected result stale
 or unverified.
 
-## Recover and hand off
+## Report reviews and hand off
 
-Record the run and attempt, authority, actor, exact target, expected state and
-source, and intended effect before any remote write. Keep returned IDs and verify
-writes against the original target by ID or unique exact effect. For a review,
-verify author, content, event, and reviewed commit as applicable. For a repair
-push, require the exact intended remote tip. A moved ref, ambiguous match, or
-incomplete read leaves the effect unresolved unless stronger evidence verifies it.
-If a newer tip is observed, keep the original attempt unresolved and refresh
-the affected review and union for the new tip before declaring readiness.
-Retry only after affirmative evidence that the original attempt ended without
-effect and the same authority and target still apply. Use the project's finite
-retry limit or one retry by default.
+Before any remote write, record the authority, actor, exact target, expected
+state and source, and intended effect. Keep returned IDs and verify the
+effect against the original target.
+
+Bind each authorized review or comment to the PR and exact reviewed base
+and head. In repair mode defer the final verdict until the repair outcome
+and renewed review are known. If reporting earlier, name the last verified
+revision and explicitly describe the uncertainty. Recheck source before
+posting. A later head needs its own assessment.
+
+Keep a separate intent and attempt per write. Verify the returned ID or a
+unique exact effect on the original PR, including author, body, revision
+and applicable review event. For a lost reply with inconclusive readback,
+retain that comment's own claim and next read. Preserve confirmed comments
+on other PRs without reposting. Continue independent groups after verifying
+their scope and authority.
 
 Track local commit, push, review verdict, rollback, and cleanup independently.
 A rejected repair stays blocked until the resulting remote head is verified and

@@ -82,7 +82,10 @@ and authenticate the base and head of each selected PR. When a file inventory is
 or unverified, keep that gap visible and withhold readiness for the affected scope. Form
 groups from shared paths and real behavioral dependencies. Include both paths of a rename
 when finding overlaps. Keep required overlap groups together when clustering or deferring
-work. Record what was selected, excluded, or deferred.
+work. Follow short pages to a verified end and check caps and movement.
+Take the transitive closure of overlaps and dependencies. A missing comparison
+can conceal a link even to an apparent singleton. Record what was selected,
+excluded, or deferred.
 
 **Review under the right authority.** Inspect the exact PR heads independently and trace the
 affected behavior across the cluster. An advisory request is read-only. In a write-enabled
@@ -95,9 +98,11 @@ and hand their findings to the author.
 
 **Verify repairs and integration.** Apply only prescribed, authorized fixes. Bind each repair
 and regression check to its actual pre-fix and candidate revisions, and obtain an independent
-review of the resulting changes. Use normal pushes to authorized heads. After a confirmed
-push, refresh the complete selection and independently re-review and recheck the actual
-remote heads. Run the applicable focused integration checks on the union of the exact base
+review of the resulting changes. Use a guarded fast-forward push to an authorized head.
+[Recover the push](github-operations.md#recover-a-cluster-repair) separately
+from readiness. Refresh the entire inventory, including excluded PRs.
+Reselect on any unexpected change. Even for the expected replacement,
+independently re-review and recheck the current remote heads. Run the applicable focused integration checks on the union of the exact base
 and cluster heads in ascending PR-number order. If an integration failure implicates an
 eligible branch, allow one bounded
 repair round and repeat selection and union verification. Keep the cluster blocked if the
@@ -108,6 +113,10 @@ configured hosted procedure for each applicable published PR in scope. Bind
 observations to the current head and the tested base or merge when available.
 If required observations are unavailable or incomplete, report the local results
 and leave overall readiness unresolved. See [hosted verification](verification.md#observe-hosted-checks).
+
+**Report by revision.** Wait for the repair result and renewed review before
+posting a final verdict. An earlier update must identify the last verified
+revision and the open question. Recover each comment independently.
 
 **Handoff.** Record the exact heads, verdicts, repair commits, push acknowledgements, checks,
 and union result. A rejected repair remains blocked until the resulting head is verified and

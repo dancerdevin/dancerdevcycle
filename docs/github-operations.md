@@ -116,6 +116,25 @@ implementation. Preserve the push proof separately.
 The [Tool Library exercise](partial-publication.md) covers an interrupted
 create and a separate batch with one failed branch in both harnesses.
 
+## Recover a cluster repair
+
+Keep the approved prescription, exact branch grant, entry head, proposed
+commit, independent decision and check results with the original push
+attempt and roster. Apply [branch readback](#reference-operations) to that
+attempt. An unknown effect holds the affected work. Never restore or resend
+on inference. A verified tip settles only the ref outcome.
+
+Refresh the [whole inventory](git-source.md#verify-the-pr-file-inventory).
+Compare the current base, members and heads with the original group after
+substituting the expected new tip. Preserve confirmation if a sibling has
+moved or another PR joins. Reselect before fresh review, checks and ordered
+composition. A passing union cannot override a rejected repair.
+
+For each review or comment, keep its own claim through uncertain readback.
+Verify the reviewed revision even when the text still applies. Preserve
+other confirmed comments and their IDs. For verdict timing see
+[Cluster Review and Fix](maintenance-workflows.md#cluster-review-and-fix).
+
 ## Publish a Surface Bugs receipt
 
 Issue-write authority covers approved finding filings or updates. Receipt authority covers
