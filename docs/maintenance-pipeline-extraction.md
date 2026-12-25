@@ -1,11 +1,53 @@
 # Maintenance Pipeline extraction recommendation
 
-Defer the coordinator until a project has a recurring maintenance queue. Start
-with one serial run that calls the project's installed Surface Bugs, Bugs and
-Chores, and Cluster Review and Fix workflows. Each child owns its selection
-judgments, review, checks, and scoped writes. The coordinator owns which
-complete unit can run next, the shared budget, and the record needed to stop
-and resume.
+**Defer the pilot.** Keep using the [standalone workflows](maintenance-workflows.md).
+We have no comparison of two consecutive manual maintenance windows from a
+prospective adopter showing that coordinating them would save enough work.
+The food pantry soundboard, the [intended first port](https://github.com/dancerdevin/dancerdevcycle/issues/1),
+is a candidate for measurement if it needs maintenance. Its workload is unknown.
+
+An [earlier one-hour rehearsal](https://github.com/dancerdevin/dancerdevcycle/issues/71)
+finished a merged-PR audit and an independently reviewed fix in about 42
+minutes. No open PRs qualified for group review. Required CI and cleanup
+were confirmed, yet the parent run remained partial because an earlier
+reserved batch never started. That shows why a project might benefit from
+coordinating two workflows. It tells us little about the time an operator
+would save over running them by hand.
+
+## When to reconsider
+
+Compare [two consecutive manual windows](manual-maintenance.md) on the
+same project. Consider a bounded, opt-in pilot only when the project meets
+all three conditions below.
+
+1. At least two of the same workflows have a complete eligible unit in
+   both windows. Count whole Surface Bugs cohorts, Bugs and Chores
+   units and Cluster Review and Fix overlap groups. If only one workflow
+   recurs, use its standalone entry, however long its queue.
+2. In both windows the operator repeats material work that a coordinator
+   could remove. For example, rebuilding the list of held and finished
+   issues repeatedly delays the next batch. Identify the specific work and
+   time at stake. Required review, fresh eligibility checks and CI waits
+   still cost time. Try a clearer handoff first if that would solve it.
+3. Each window can fund a complete unit from each recurring workflow in
+   the proposed rotation, including independent review, required checks,
+   any authorized publication before its cutoff, applicable observation
+   or an explicit handoff, and cleanup. Budget for coordination too. Keep groups
+   intact and leave speculative savings out of the estimate.
+
+Keep the original **all three workflows in both windows** threshold when
+the project's reason to adopt is to guarantee a turn for each queue, for
+example when open PR reviews would otherwise be crowded out. Require the
+budget for that full rotation too. Always exercise all three together in
+the [controlled proof](#evidence-for-adoption).
+
+Record the maintainer's decision with the two window records, the specific
+handoff to improve, the proposed time limit and what would change the call.
+Until a maintainer explicitly opts in, [#72](https://github.com/dancerdevin/dancerdevcycle/issues/72)
+stays conditional. Approval to build a pilot grants no live run or write
+authority and establishes no harness support.
+
+## What to carry over
 
 The source review and retained runs showed several kinds of partial progress.
 An audit can finish its reviews and still have a pending publication receipt.
@@ -17,15 +59,13 @@ handoff so an operator can continue from the affected operation. Recheck
 that all required evidence is current at publication, including any checks
 started after the review was recorded.
 
-## What to carry over
-
 | Area | Recommendation |
 | --- | --- |
 | Admission and budgeting | Reuse the design for deterministic selection among reviewed units, complete cohorts, a single active child, and a completion reserve. Validate the handoff before reservation, including the identity fields the next operation needs. Forecast the remaining review, checks, publication, and cleanup from comparable work. Defer a unit that cannot fit intact. |
 | Checkpoint and resume | Preserve stable parent and child identities, the pinned input and authority, acknowledged outcomes, and exact outstanding obligations in a versioned run record. Keep completed work and later observations visible. Revalidate dependent evidence when a base, head, tested merge, cohort, or relevant configuration changes. |
 | Project-owned workflow hooks | Ask the installed children for eligible selections and exact outcomes. Let the project configure labels, claims, write authority, required checks, CI observation, and owned-resource release through its existing procedures. Pass those results through with their source and scope. |
 | Existing kit contracts | Use the existing rules for independent review, issue eligibility, complete audit cohorts and overlap groups, focused checks and regression proof, exact Git source and unions, write readback, and cleanup. Keep those rules with their owners. |
-| Deferred runtime mechanics | Leave native host installers, privileged helpers, quota tracking, historical ledger migrations, automatic hosted repair, and concurrent child scheduling outside the first port. Revisit them when a pilot identifies a concrete need. |
+| Deferred runtime mechanics | Keep credentials and the storage engine with the project. Leave host installers, privileged helpers, quota tracking, ledger migrations, automatic repair and parallel scheduling outside the pilot. |
 
 [Child workflows](maintenance-workflows.md) ·
 [Git source and cleanup](git-source.md#reconcile-and-clean-up) ·
@@ -39,6 +79,13 @@ implemented from the kit's public contracts with original code, examples, and
 tests.
 
 ## First serial port
+
+If approved, start with one harness. The coordinator chooses the next
+whole unit, keeps one child active at a time and owns the shared budget
+and handoff. The installed children own eligibility, review, checks and
+effects. Ask the project for authenticated inventory, source and ownership
+evidence, review roles, verification procedures, cleanup receipts and a
+durable [operation record](shared-workflow-contracts.md#recovery-and-readback).
 
 1. At startup, resolve the repository, default branch revision, installed
    child workflows, available roles and project procedures, explicit write
@@ -65,18 +112,19 @@ tests.
    outstanding effects before another dispatch. A resume uses explicit
    authority and a fresh budget.
 
-A project can start with review-only or local-only work. Shared receipts,
-issue and PR writes, and repair pushes each rely on the authority the
-installed workflow requires. A missing capability or incompatible evidence
-format leaves the dependent step pending and gives the operator a specific
-reason to resolve it.
+Use only effects covered by both the run grant and the
+[child's authority](shared-workflow-contracts.md#write-authority).
+Preserve read-only and local-only limits. Check claims, issue writes,
+audit receipts, branch pushes and PR creation against their exact targets.
+Permission to observe CI grants no repair push. A missing capability or
+incompatible record leaves the affected step pending. A human decides
+when to merge.
 
 ## Evidence for adoption
 
-Use the fictional Tool Library and the existing child exercises. Replay the
-serial coordinator against a controlled provider and owned local Git
-checkouts, then try it on a bounded project run. Verify the first supported
-harness end to end before documenting support for another.
+After implementation, [test the installed entry point](https://github.com/dancerdevin/dancerdevcycle/issues/73)
+with the fictional Tool Library, a controlled provider and owned local Git
+checkouts. Separate child exercises cannot prove recovery across workflows.
 
 | Case | Evidence to preserve |
 | --- | --- |
@@ -86,12 +134,10 @@ harness end to end before documenting support for another.
 [Existing maintenance exercises](phase-4-maintenance.md) ·
 [Interrupted GitHub write exercises](phase-4-github-recovery.md)
 
-Use two consecutive maintenance windows as an initial adoption threshold.
-In each window, the project should have at least one ready fix batch,
-one open PR review group, and one merged-PR cohort worth auditing. Time a
-manual round with the installed workflows before adding a coordinator. The
-project should be able to fund a bounded run that covers a complete unit of
-each kind, including independent review, required checks, applicable hosted
-observation, a bounded repair allowance, and time to close or hand off the
-run. If the workload or budget falls short, run the installed workflows
-individually and record where coordination would have saved operator time.
+With separate approval, compare a bounded project run against the manual
+windows. Look for two useful units under one parent with no operator rescue
+and verified closeout or an explicit continuation. Report assistance and
+partial outcomes even when the checks pass. Limit any support claim to the
+harness and behavior verified end to end. Revisit
+[automatic repair](https://github.com/dancerdevin/dancerdevcycle/issues/74)
+only after demonstrated need and separate approval.
