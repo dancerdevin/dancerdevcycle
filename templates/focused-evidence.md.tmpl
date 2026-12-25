@@ -1,0 +1,30 @@
+## Record focused evidence
+
+Carry exact repository-relative paths from the pinned inventory through
+selection, review, any authorized staging and verification. Check membership
+against the relevant tree or approved additions. Reject unverified paths
+and pattern expansion. Use NUL-delimited Git lists, one argument per path
+and `git --literal-pathspecs … --`. Compare the actual file set to the
+approved set. Quoting alone still lets Git expand `[slug]`.
+
+Record the selector, inputs, outcome, selected scopes and required guards
+for each source. A missing or failed selector leaves its scope unknown.
+Report no applicable checks only when project policy explicitly selects
+none and record why. Run independently established guards, including static
+checks, where permitted. Leave broader checks to configured hosted or
+named manual procedures.
+
+For each attempt record separately the actual tested source and scope,
+producer exit or signal and reported outcome, capture result, and final
+source confirmation. Verify that the saved report is complete and
+readable. After execution, match the commit, tree, index and working files
+to the pinned inputs and any declared test overlay. Incomplete capture,
+a contradictory report or failed source confirmation leaves that verdict
+unverified, even on exit zero. Preserve observations and independent results.
+
+Build a bounded failure summary before truncation. Keep test ID, location,
+expected assertion and observed failure, totals by outcome and what was
+omitted. Never infer success from a log tail. For regression proof, isolate
+the exact unfixed source (the repair-entry revision for a later fix) and
+retain identical tests and fixtures on both sides. Require the intended
+failure followed by a pass. Setup errors leave proof unverified.

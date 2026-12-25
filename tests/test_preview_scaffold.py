@@ -100,6 +100,24 @@ class PreviewScaffoldTest(unittest.TestCase):
                 if workflow in ("bugs-and-chores", "issue-pipeline"):
                     self.assertLess(text.index("exact branch"), text.index("## Claim"))
 
+    def test_focused_evidence_survives_standalone_install_without_a_hook(self):
+        # Missing configuration is itself a case the installed guide must handle.
+        profile = self.profile.read_text().split("[hooks]")[0]
+        for workflow in ("issue-pipeline", "design-pass", "bugs-and-chores",
+                         "cluster-review-and-fix", "surface-bugs"):
+            with self.subTest(workflow=workflow):
+                self.profile.write_text(profile.replace("shape-issue", workflow))
+                output = self.scratch / workflow
+                result = self.preview(output)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                guide = (output / f"docs/workflows/{workflow}.md").read_text()
+                self.assertNotIn("Focused check procedure **", guide)
+                text = " ".join(guide.split())
+                for rule in ("capture result", "explicitly selects none",
+                             "producer exit", "--literal-pathspecs", "final source confirmation",
+                             "before truncation", "omitted", "repair-entry revision"):
+                    self.assertTrue(rule in text, f"{workflow} missing {rule!r}")
+
     def test_standalone_reviews_require_a_fresh_context(self):
         for workflow in ("issue-pipeline", "bugs-and-chores", "cluster-review-and-fix", "surface-bugs"):
             profile = self.scratch / f"{workflow}.toml"

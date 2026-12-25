@@ -56,8 +56,9 @@ See the [verification contract](verification.md) for the evidence to collect fro
 project-owned focused, hosted, manual, and database procedures.
 
 Use focused local checks selected by the project. Record the check scope and exact source
-before execution. Capture the check producer's status and its reported result, and verify
-that the outcome matches the recorded source and scope. A branch result binds to its base
+before execution. Retain the producer status and report, evidence capture
+result and final source confirmation separately. An incomplete capture or
+unconfirmed source leaves the affected verdict unknown. A branch result binds to its base
 and head. An integration result also binds to the ordered input heads and resulting
 revision. If those inputs move, retain the old evidence with its original scope and obtain
 fresh evidence for the new source.

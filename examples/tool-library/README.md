@@ -63,6 +63,13 @@ The change breaks the rule in the project guidance and could lead a volunteer
 to lend the glasses before inspection. The catalog check accepts both status
 values because it checks file integrity.
 
+## Try focused verification
+
+The [focused evidence exercise](../../docs/focused-evidence.md) adds a
+blank-name regression and 64 passing controls in a disposable checkout.
+It covers literal paths, an isolated comparison, ordered PRs and a
+conflict. The extra check and CSV stay outside the default fixture.
+
 ## Try database cleanup and browser capture
 
 The fixture runs without a database by default. The

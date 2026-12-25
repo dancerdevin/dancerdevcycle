@@ -32,6 +32,12 @@ shared workflow. This fixed text needs no profile field or additional
 installed file. It applies to operations with effects, including an
 authorized save or publication after a design discussion.
 
+Replace `{{FOCUSED_EVIDENCE}}` with the
+[focused evidence instructions](../templates/focused-evidence.md.tmpl)
+in Issue Pipeline, Design Pass and the three maintenance workflows.
+Include them even if the project omits `hooks.focused` so the installed
+workflow knows how to report that gap.
+
 For a token on its own optional line, render a bullet with the indicated plain label
 and a bold inline-code value. For example, `guidance.project = "AGENTS.md"` renders as
 the following bullet. Remove the line when the field is omitted.

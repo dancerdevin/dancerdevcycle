@@ -31,6 +31,8 @@ A normal implementation invocation permits eligible claims and initial publicati
 of verified branches and PRs within its scope. Honor any narrower limits. Obtain
 separate authority for deferred sibling-issue filings.
 
+{{FOCUSED_EVIDENCE}}
+
 ## Select a batch
 
 Start with the issues named by the user or the project's open issue inventory.
@@ -72,12 +74,10 @@ ownership record outside the worktree.
 
 Have the implementer follow the reviewed plan and obtain independent review of the
 exact resulting commit. Select and run the project's focused checks and required
-guards on that base and head. Record selected scope, actual source, producer status,
-and reported result. For a bug fix, retain the same test and fixtures on the exact
-unfixed and fixed production sources, including path presence where relevant.
-Record the intended failing assertion and fixed result separately. A setup error
-leaves regression evidence unverified. Defer and preserve a unit that grows outside
-scope, conflicts with another unit, or exposes an unsettled decision.
+guards on that base and head. For a bug fix, include regression proof,
+preserving production path presence or absence on each side.
+Defer and preserve a unit that grows outside scope, conflicts with another
+unit, or exposes an unsettled decision.
 
 ## Verify the exact union and follow CI
 
@@ -87,7 +87,8 @@ owned worktree detached at the pinned base, merging in that order with ordinary
 non-fast-forward merges for new contributions. Disable recorded resolution reuse
 and autostash. Record each pre-merge head and outcome, including heads already
 reachable, and the final integration commit and tree. Stop on a conflict and
-retain the partial evidence. Select focused checks again for the union and bind
+retain the partial composition, conflicting unit and paths, and last head.
+Reselect focused checks and required guards for the completed union and bind
 their scope and results to that composition.
 
 Before cleanup, reconcile any interruption and verify the original worktree and
