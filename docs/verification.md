@@ -158,6 +158,9 @@ and check the original record. Append later provider evidence separately.
 A new green can establish a current job result without establishing which
 earlier observation was durably recorded.
 
+See the [Tool Library rerun exercise](hosted-reruns.md) for the same
+head with a queued rerun, a failing partial rerun and a replaced merge.
+
 ## Record named manual checks
 
 Through `hooks.manual`, the project names the operator-run checks, when they

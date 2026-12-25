@@ -70,6 +70,11 @@ blank-name regression and 64 passing controls in a disposable checkout.
 It covers literal paths, an isolated comparison, ordered PRs and a
 conflict. The extra check and CSV stay outside the default fixture.
 
+## Try hosted verification
+
+The [hosted rerun exercise](../../docs/hosted-reruns.md) compares the
+reported jobs with those selected on resume after a verified publication.
+
 ## Try database cleanup and browser capture
 
 The fixture runs without a database by default. The
