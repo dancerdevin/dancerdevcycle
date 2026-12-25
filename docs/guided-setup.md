@@ -1,21 +1,37 @@
 # Guided project setup
 
+## Pin the kit
+
+For new projects, use [v0.2](releases/v0.2.md) once the tag is available.
+From a fresh clone of the kit, resolve the tag to the exact commit you
+will preview and record in the project.
+
+```sh
+git switch --detach refs/tags/v0.2 &&
+  git rev-parse --verify HEAD &&
+  git status --porcelain
+```
+
+Expect the commit ID and no status entries. If the tag is unavailable,
+you can preview the [tested revision](v0.2-support.md#clean-installation-and-upgrade-checks)
+by its full commit ID. Keep the actual ID you used. An existing project
+should [reproduce its approved baseline](scaffold-upgrades.md#reproduce-the-baseline-from-a-fresh-clone)
+before reviewing an upgrade. The preview helper warns when its source or
+the templates differ from the checked-out revision.
+
 ## Choose workflows and prepare the profile
 
-1. Check out the kit revision you want to use. For repeatable previews, use an exact
-   commit in a clean kit checkout. `git rev-parse HEAD` prints the commit. The helper
-   warns when its source or the templates differ from the checked-out revision.
-2. Start with the [Tool Library profile](../examples/tool-library/project-profile.toml)
+1. Start with the [Tool Library profile](../examples/tool-library/project-profile.toml)
    and edit it for your project. Use the [version 1 profile reference](project-profile.md)
    to choose the workflows and provide the repository slug and base branch. Any
    nonempty selection of the eight workflows is supported. Each gets a Codex entry,
    a Claude Code entry, and one shared instruction file. If a later workflow is absent,
    the selected workflow hands its evidence back to the user.
-3. Point `guidance` and `hooks` at files owned by the project. Keep the chosen
+2. Point `guidance` and `hooks` at files owned by the project. Keep the chosen
    profile and the referenced instructions in project Git. Resolve named roles in
    each harness and use `background-handoff` only after checking the configured
    [continuation route](template-layout.md#check-background-continuation).
-4. Choose whether the project uses GitHub assignments for claims and which
+3. Choose whether the project uses GitHub assignments for claims and which
    existing labels the selected workflows can use. Check the profile's repository
    slug and base against the project checkout and GitHub before using the workflows.
    Verify configured labels before relying on them. The disposable fixture uses
@@ -135,5 +151,6 @@ git -C "$project" add -N -- docs/workflows .agents/skills .claude/skills
 git -C "$project" diff
 ```
 
-To see what happened after installation, read the
-[Codex and Claude Code workflow tests](phase-4-verification.md).
+See the [v0.2 installation and upgrade checks](v0.2-support.md#clean-installation-and-upgrade-checks)
+for the observed results and the [earlier workflow tests](phase-4-verification.md)
+for the original seven workflows.
