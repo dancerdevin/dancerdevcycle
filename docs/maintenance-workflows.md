@@ -124,6 +124,12 @@ swept from work still pending. Record the selected PRs, their exact merge commit
 immutable audited baseline. The merge commit identifies the change under review. The baseline
 identifies the source used to trace behavior and run any focused reproduction.
 
+Count pending PRs before applying the cap. Report holds separately and take the oldest
+eligible PRs first. Show both oldest entries and which eligible PRs fell beyond the cap.
+A held PR remains unswept while a complete independent window proceeds. An empty eligible
+window earns no batch or completion credit. Preserve the original ordered cohort and each
+review's coverage when resuming an interruption.
+
 **Review, confirm, and deduplicate.** Examine each selected change and trace the behavior
 through affected consumers and comparable paths at the audited baseline. Use focused tests
 or other project evidence when they help confirm a finding. If the source, metadata, or
@@ -141,8 +147,10 @@ findings when filing is deferred or its outcome is unknown.
 **Publish shared completion separately.** Obtain authority for completion receipts separately
 from issue writes. Publish only after the selected reviews and synthesis are complete and
 current, every confirmed finding has a verified disposition, and any later verification has
-settled. Read back each versioned receipt comment before applying its completion label.
-Confirm the label as its own effect. A read-only run can complete its local report and carry
+settled. Record synthesis even for zero findings. A new check, a source change or lost
+coverage requires revalidation before the next write. Read back each versioned receipt
+comment before applying its completion label. Confirm the label as its own effect.
+A read-only run can complete its local report and carry
 verified issue coverage forward. An incomplete cohort or an unconfirmed write leaves the
 affected shared completion pending.
 

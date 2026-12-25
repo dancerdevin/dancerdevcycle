@@ -147,6 +147,23 @@ the selected cohort. A missing or ambiguous receipt, missing label, or unsettled
 leaves completion pending. Keep the audit and each publication result visible so a confirmed
 receipt can be reused when only its label still needs reconciliation.
 
+### Resume a partial sweep
+
+Keep separate comment and label intents per PR in the original owner's
+[operation record](operation-recovery.md). Preserve the interrupted result.
+Recheck writer and request termination, source, publisher, exact receipt,
+label mapping and state, and authority for each remaining write. A stale
+or absent label leaves a lost reply unresolved. Retry only that effect
+after proof of non-application and within budget. A label-only grant covers
+no later rows. Require affirmative proof of non-dispatch and current
+authority for unstarted work.
+
+Only an operator under project policy may record a stopped attempt as
+unresolved. Retain the approval, reason and evidence. Keep that PR unswept
+and block duplicate publication even after retry exhaustion. Accept late
+exact confirmation after refreshing both effects. A fresh audit or label
+intervention needs explicit scope under the project's recovery policy.
+
 ## Continue from a second clone
 
 Start from the bound repository and versioned project guidance. Refresh the shared records before
