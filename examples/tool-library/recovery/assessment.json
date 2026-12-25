@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "run": "batch-8",
+  "unit": "issue-56",
+  "owner": "desk-1",
+  "actor": "fixture-operator",
+  "repository": "example-tool-library/lending-catalog",
+  "issue": 56,
+  "base": "2a65bbf6eb2d5d824ebd2a894caa17062350c486",
+  "grants": ["comment-56", "label-56"],
+  "evidence": {
+    "approval": "Approved the exact assessment and mapped label for issue 56 at this base.",
+    "before": "Open, no prior assessment, no matching label. The report says the glasses are still in repair.",
+    "timeout": "Reply lost after dispatch. No comment ID returned.",
+    "stopped": "Provider confirmed the request finished without reporting the result.",
+    "unsent": "Owner stopped before dispatching the label request."
+  },
+  "operations": {
+    "comment-56": {
+      "intent": "assess-56",
+      "expected": "before",
+      "effect": {
+        "body": "<!-- assess-56 -->\nThe catalog at 2a65bbf6eb2d5d824ebd2a894caa17062350c486 already lists the safety glasses as available.\n\nThe inspection is pending. Can the desk confirm the correct status before anyone changes the catalog?"
+      },
+      "reference": "approval",
+      "readback": "Check the full discussion for the original author, marker and exact body on this issue.",
+      "attempts": [
+        {
+          "id": "comment-1", "result": "possibly-running", "reference": "timeout",
+          "observations": [{"result": "stopped-unknown", "reference": "stopped"}]
+        }
+      ]
+    },
+    "label-56": {
+      "intent": "mark-56",
+      "expected": "confirmed current assessment and missing label",
+      "effect": {"add": "triage: reassess"},
+      "reference": "approval",
+      "readback": "Read current issue labels independently.",
+      "attempts": [
+        {"id": "label-1", "result": "not-dispatched", "reference": "unsent", "observations": []}
+      ]
+    }
+  }
+}

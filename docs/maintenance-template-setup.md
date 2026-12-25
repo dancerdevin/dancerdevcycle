@@ -72,6 +72,9 @@ removes the label, check what changed and verify restoration authority.
 Preserve the original outcome and record any authorized restoration as
 a distinct effect. Without a mapping or approval, report the reason locally.
 
+See the [Tool Library replay](issue-holds.md) for a claim that changes
+after selection and a comment recovered after a lost reply.
+
 ## Review the rendered files
 
 Use the [minimal profile](../examples/maintenance/minimal.toml) and

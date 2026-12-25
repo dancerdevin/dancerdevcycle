@@ -61,6 +61,13 @@ observations. It does no live provider checks or resource management.
 
 [Installed workflow exercise](../../../docs/operation-recovery.md)
 
+## Recover an issue assessment
+
+Use [assessment.json](assessment.json) with the [Bugs and Chores
+exercise](../../../docs/issue-holds.md#recover-an-assessment). This record
+tracks a comment and a label on an issue. Supply it to the installed
+workflow directly. The Python reader above expects the PR example.
+
 ## Recreate the controlled inputs
 
 Start with a local repository containing the pinned
