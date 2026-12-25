@@ -75,6 +75,15 @@ exercise](../../../docs/issue-holds.md#recover-an-assessment). This record
 tracks a comment and a label on an issue. Supply it to the installed
 workflow directly. The Python reader above expects the PR example.
 
+## Resume a partial sweep
+
+Use the [four-PR exercise](../../../docs/partial-sweep.md) to print an
+interrupted record and compare an installed harness's decisions against
+the [modeled provider](sweep.py). The [replay tests](test_sweep.py)
+cover exact calls, separate grants and a late label. This optional example
+uses the private operation record conventions above with audit-specific
+targets and evidence. It runs entirely in memory.
+
 ## Recreate the controlled inputs
 
 Start with a local repository containing the pinned

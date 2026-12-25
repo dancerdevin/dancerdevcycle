@@ -164,6 +164,8 @@ and block duplicate publication even after retry exhaustion. Accept late
 exact confirmation after refreshing both effects. A fresh audit or label
 intervention needs explicit scope under the project's recovery policy.
 
+See the [four-PR recovery exercise](partial-sweep.md#recover-one-effect-at-a-time).
+
 ## Continue from a second clone
 
 Start from the bound repository and versioned project guidance. Refresh the shared records before

@@ -9,6 +9,8 @@ the pinned evidence from the earlier maintenance exercise.
 [Workflow test results](phase-4-verification.md) ·
 [GitHub operations](github-operations.md)
 
+The [four-PR exercise](partial-sweep.md) extends the single lost label case.
+
 ## Source and entry points
 
 The coordinator used kit revision
