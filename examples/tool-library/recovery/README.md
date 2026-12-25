@@ -53,6 +53,13 @@ refs and approved fields before deciding whether to adopt an existing PR.
   non-application permits considering a retry. Count the original attempt
   plus at most one retry across sessions. A permission refusal still stands.
 
+The retirement tests model a project that allows an authorized operator
+to retire a stopped, uncertain PR create. Supply the operator, approval
+and reason as evidence on that exact attempt. The reader trusts these
+operator observations. It keeps `retired-unverified` blocked and suppresses
+retry. Only a later exact confirmation can settle creation. The original
+observations remain available. See [Recover PR creation](../../../docs/github-operations.md#recover-pr-creation).
+
 Use `shared(read(path))` only for facts approved for sharing. It keeps
 the repository, branch, revisions and operation outcomes and refers open
 work to the original owner. The second clone cannot use this summary as
