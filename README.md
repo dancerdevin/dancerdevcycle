@@ -33,13 +33,13 @@ Start wherever you need help. Each workflow can be used on its own.
 
 ## Project setup
 
-Use Git and Python 3.11 or newer to [preview the files](docs/guided-setup.md#preview-and-review) from your [project profile](docs/project-profile.md). Review them before copying them into your repository. [Record the approved version](docs/scaffold-upgrades.md) so you can compare future upgrades with your own edits.
+For new projects, [pin the v0.2 snapshot](docs/guided-setup.md#pin-the-kit) once tagged. Use Git and Python 3.11 or newer to [preview the files](docs/guided-setup.md#preview-and-review) from your [project profile](docs/project-profile.md). Review them before copying them into your repository. [Record the approved version](docs/scaffold-upgrades.md) so you can compare future upgrades with your own edits.
 
-The [v0.1 release](docs/releases/v0.1.md) includes seven workflows. Technical Design came later. Follow the [Technical Design upgrade guide](docs/issue-to-design.md#adopt-technical-design-from-v01) to add it to a v0.1 installation.
+Already using [v0.1](docs/releases/v0.1.md)? [Review the changes in v0.2](docs/releases/v0.2.md) and [upgrade with your existing version 1 profile](docs/v0.2-support.md#upgrade-from-v01). Adding Technical Design is optional.
 
 - **Review the generated files** using the [template layout](docs/template-layout.md), [issue and design checklist](docs/issue-to-design-templates.md#review-the-installed-files), and [maintenance checklist](docs/maintenance-template-setup.md#review-the-rendered-files).
 - **Connect your project’s procedures** for [Git checkouts](docs/git-source.md), [verification](docs/verification.md), [GitHub operations](docs/github-operations.md), and [optional browser captures](docs/design-pass-capture.md).
 
 ## Verification
 
-The [v0.1 support guide](docs/v0.1-support.md) lists commands, prerequisites, and limits for the seven original workflows. See [what ran in Codex and Claude Code](docs/phase-4-verification.md), [what worked from a clean clone](docs/phase-5-clean-clone.md), and the separate [Technical Design walkthrough](docs/technical-design-exercise.md).
+The [v0.2 support guide](docs/v0.2-support.md) lists the eight workflow commands, project prerequisites, and limits. See [clean installation and upgrade results](docs/v0.2-support.md#clean-installation-and-upgrade-checks) for what ran in Codex and Claude Code. The [v0.1 support guide](docs/v0.1-support.md) covers the seven original workflows.
