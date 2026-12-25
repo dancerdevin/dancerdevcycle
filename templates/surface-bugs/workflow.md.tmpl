@@ -60,6 +60,8 @@ Pin the complete ordered cohort before review. For each PR retain the merge,
 first parent, baseline, review coverage and any gaps. Never shrink a partial
 cohort to declare it complete or silently substitute a later selection.
 
+{{HOSTED_CHECKS}}
+
 ## Trace findings and verify issue coverage
 
 Have the configured reviewer independently examine the selected changes and trace
@@ -68,9 +70,8 @@ source, metadata, or a reproduction is unavailable, retain the verified evidence
 and leave the dependent judgment open. Use focused project checks or other
 evidence when they can confirm suspected defects. Record scope, actual source,
 result, and any missing evidence. A failed selector leaves applicable evidence
-unverified. Use broader checks through the project's CI or named manual checks. When using
-hosted evidence, follow the configured hosted procedure and record the check,
-attempt, and tested revision. Use results only for the source they verify.
+unverified. When citing hosted evidence, use the procedure above for
+the exact merge or audit baseline that the claim concerns.
 Keep plausible concerns distinct from confirmed findings and combine observations
 of the same cause. Record which PRs each confirmed finding applies to. If a local
 check uses an owned worktree or isolated database, record attempt and resource

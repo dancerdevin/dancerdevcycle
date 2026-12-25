@@ -21,6 +21,9 @@ they apply. Resolve paths from the repository root and preserve each as a single
 The project selects applicable checks and guards, test environments, and CI or operator-run
 requirements.
 
+For CI follow-up on an existing PR, skip new intake and use
+[the publication record](#resume-ci-on-an-existing-pr).
+
 {{FOCUSED_EVIDENCE}}
 
 ## Establish readiness and pin source
@@ -98,11 +101,9 @@ unrelated changes and save a clean candidate commit for verification and review.
   through the project procedure. Report cleanup separately from check outcomes.
 - **Hosted and manual.** Leave broader coverage to project CI or named operator-run
   checks. Record manual names, scope, exact source, required evidence, and outstanding
-  action. For hosted evidence, bind each required check and attempt to the exact PR,
-  head, target and tested base or merge revision when available. Report any required
-  observation that is pending, failed, missing, stale, or unknown. When CI requires
-  publication, carry that observation forward to the PR. Keep local work focused even
-  when CI or the local selector is unavailable.
+  action. When CI requires publication, carry that observation forward
+  to the PR. Keep local work focused even when CI or the local selector
+  is unavailable.
 
 ## Review and repair
 
@@ -116,6 +117,8 @@ source or ownership, or a blocker that survives the final review. Retain work an
 the review disposition, the repair rounds used, and what would unblock it.
 
 {{PR_PUBLICATION}}
+
+{{HOSTED_CHECKS}}
 
 ## Publish and hand off
 

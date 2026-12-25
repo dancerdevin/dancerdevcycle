@@ -66,9 +66,11 @@ check, or unresolved cleanup blocks the affected publication. When the remaining
 proceed independently, verify their new exact roster. Repeat affected review and checks after a
 repair. An authorized implementation run can publish the verified heads and follow their
 required PR CI. Keep deferred sibling-issue filings under their own authority. Release local
-test resources before waiting for CI. Tie hosted results to the current PR head and the
-tested merge when the provider exposes it. A pending or unavailable hosted result stays
-visible for follow-up. Broader coverage belongs to the project's CI or named manual checks.
+test resources before waiting for CI. Exclude covered issues from fresh
+intake. To resume CI, start at the verified publication, confirm ownership
+and the open PR's current refs, then follow the
+[required attempts](verification.md#observe-hosted-checks). A CI follow-up
+does not authorize another publication or a repair.
 
 **Handoff.** Return the selected and excluded issues, claims, reviewed branches and commits,
 scoped branch and union results, and cleanup outcome. For any published PR, record the

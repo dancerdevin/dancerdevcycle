@@ -31,6 +31,9 @@ A normal implementation invocation permits eligible claims and initial publicati
 of verified branches and PRs within its scope. Honor any narrower limits. Obtain
 separate authority for deferred sibling-issue filings.
 
+For CI follow-up on an existing PR, skip new intake and use
+[the publication record](#resume-ci-on-an-existing-pr).
+
 {{FOCUSED_EVIDENCE}}
 
 ## Select a batch
@@ -195,14 +198,12 @@ Before publishing, compare the base and relevant heads to the recorded inputs.
 If they moved, retain the prior evidence and reverify the affected scope. If
 currency is unknown, leave the affected publication pending. Verify publication
 authority and follow the push and PR checks below. Release test resources
-before waiting for hosted checks. Observe required CI on the current PR head and record
-the attempt and tested merge or base when available. Refresh source before relying
-on results. Follow required CI while the run can observe it. If a check is pending
-at handoff, record the PR, current head, outstanding check, and next observation. A missing selector or hosted
-observation leaves the applicable requirement unverified. Use broader checks
-through hosted CI or the project's named manual checks.
+before waiting for hosted checks. Follow required CI within the run's
+budget. Carry outstanding checks and next observations into the handoff.
 
 {{PR_PUBLICATION}}
+
+{{HOSTED_CHECKS}}
 
 ## Recover and hand off
 
