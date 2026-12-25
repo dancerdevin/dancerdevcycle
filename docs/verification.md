@@ -110,20 +110,53 @@ the proof unverified. Report that separately from the ordinary check result.
 
 ## Observe hosted checks
 
-Through `hooks.hosted`, the project names or locates the required checks and
-describes how to identify the authoritative attempt for a PR revision. Record
-the bound repository, PR and target branch, current head, each required check's
-identity, and the observed attempt and status. Include the provider's tested
-base or synthetic merge revision when available. When the project requires
-evidence for a particular tested base or merge and the provider cannot supply
-it, keep that requirement unverified.
+Use `hooks.hosted` or the project's documented policy to identify required
+jobs and order provider attempts. Record the policy revision. Use the
+same selection for the report, next poll and recovery. A stored success
+cannot answer whether a newer attempt needs attention.
 
-Match observations to the pinned PR and source. If a check was rerun, use the
-attempt identified by the project's policy for that source and record older
-attempts as history. If attempts or check names cannot be distinguished, mark
-the current result unknown. A previous green result stays with its original
-source and attempt. If CI is unavailable or a required observation is incomplete,
-report the gap and the next observation that could resolve it.
+### Select by source and job
+
+1. Bind the repository and PR ID, head repository, ref and commit,
+   target ref and commit, and provider's tested base or synthetic merge
+   when applicable. Verify required source evidence. A missing required
+   identity leaves the result unknown. For Surface Bugs check the
+   historical source that the finding concerns.
+2. Obtain a complete current inventory, including pages of runs, attempts
+   and jobs. Recheck the source and attempt inventory for movement during
+   the read. Preserve history and refresh on change. A replaced merge
+   can invalidate evidence even when the head stays fixed.
+3. For each required provider, workflow and job (including matrix values),
+   apply project ordering to the applicable attempts before inspecting
+   results. Keep run, attempt and job IDs, coverage, status, conclusion
+   and observation time. Queued work supersedes a previous pass. If a
+   partial rerun omits a job, require both project permission and provider
+   proof that the specific earlier result still covers this source and
+   attempt. Keep its original IDs. Unclear coverage or ordering is unknown.
+4. Name the next read for every gap. For a complete inventory without a
+   match, look for the missing job on the exact source. For a pending job,
+   refresh its status and check for superseding attempts. For truncated,
+   unavailable or regressing snapshots, obtain a consistent complete read.
+   Preserve confirmed independent outcomes, including failures.
+
+### Resume within budget
+
+Follow an existing PR via the verified creation attempt, even when a linked
+open PR excludes the issue from new intake. Recheck owner, actor, PR state,
+repository and both refs against that publication. Hold a changed destination
+or uncertain ownership for reconciliation. Rebind changed commits. Keep the
+original publication intact. Observing checks authorizes no new claim,
+publication, rerun or repair.
+
+Limit both elapsed time and request count across retries, pages and polls.
+Recompute the smaller of the observation window and remaining run time
+less handoff reserve before every wait and request. Stop if the provider's
+minimum delay and next read cannot fit. Persist the remaining allowance
+and next observation with the [operation record](operation-recovery.md).
+If a local acknowledgement could not be saved, keep that failure visible
+and check the original record. Append later provider evidence separately.
+A new green can establish a current job result without establishing which
+earlier observation was durably recorded.
 
 ## Record named manual checks
 

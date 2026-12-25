@@ -139,6 +139,37 @@ class PreviewScaffoldTest(unittest.TestCase):
                              "keep the reason local", "multiline body", "label separately"):
                     self.assertTrue(rule in text, f"Missing batch rule {rule!r}")
 
+    def test_standalone_hosted_follow_up_with_and_without_a_hook(self):
+        section = None
+        for workflow in ("bugs-and-chores", "issue-pipeline", "cluster-review-and-fix",
+                         "surface-bugs", "design-pass"):
+            for configured in (False, True):
+                with self.subTest(workflow=workflow, configured=configured):
+                    profile = self.scratch / "hosted.toml"
+                    hook = 'hosted = "docs/Hosted checks.md"\n' if configured else ""
+                    (self.project / "docs/Hosted checks.md").write_text("Check both jobs.")
+                    profile.write_text(self.profile.read_text().replace("shape-issue", workflow)
+                                       + "\n" + hook)
+                    output = self.scratch / f"{workflow}-{configured}"
+                    result = self.preview(output, profile)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    guide = (output / f"docs/workflows/{workflow}.md").read_text()
+                    title = "## Identify the current hosted checks"
+                    if workflow == "design-pass":
+                        self.assertNotIn(title, guide)
+                        continue
+                    self.assertEqual("Hosted check procedure **" in guide, configured)
+                    self.assertEqual(guide.count(title), 1, "missing or repeated CI procedure")
+                    current = " ".join(guide.split(title)[1].split("\n## ")[0].split())
+                    if section is None:
+                        section = current
+                    self.assertEqual(current, section)
+                    for rule in ("all pages", "partial rerun", "provider confirms",
+                                 "remaining time", "next observation", "acknowledgement"):
+                        self.assertIn(rule, current)
+                    self.assertEqual("original verified publication" in " ".join(guide.split()),
+                                     workflow in ("bugs-and-chores", "issue-pipeline"))
+
     def test_standalone_publication_recovery_and_scope(self):
         recovery = {}
         for workflow in ("bugs-and-chores", "issue-pipeline", "surface-bugs"):

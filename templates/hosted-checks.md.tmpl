@@ -1,0 +1,38 @@
+## Identify the current hosted checks
+
+When hosted evidence applies, use the same procedure for reporting,
+choosing what to refresh and resuming. Keep local, hosted and manual
+results separate. An absent procedure leaves requirements unknown
+unless project policy explicitly selects none.
+
+1. Pin the repository, PR ID, head ref and commit, target ref and commit,
+   and applicable tested base or merge. For historical evidence pin the
+   audited source. Record the project policy and required job identities
+   including provider, workflow and matrix variants where relevant.
+2. Read all pages of applicable runs, attempts and jobs. Verify coverage,
+   source and freshness again after reading and before relying on results.
+   A moved head, target or replaced merge needs a new selection and read.
+   Keep earlier evidence with its original source.
+3. For each job select the authoritative run and attempt under project
+   policy **before** considering its outcome. Record provider IDs, status
+   and conclusion. A newer applicable attempt supersedes an older pass
+   even on the same head and while jobs are still being queued. On a
+   partial rerun carry a job forward only if policy allows it and the
+   provider confirms that exact job result still applies. Record the
+   original attempt and that confirmation. Otherwise seek fresh evidence.
+4. Keep pending jobs open and surface confirmed failures. A complete read
+   with no matching required job means missing. Incomplete pages, ambiguous
+   scope or ordering, missing required source proof, unavailable reads or
+   snapshots that lose a known newer attempt leave affected results unknown.
+   Never fall back to an older pass. Retain independent results.
+5. Set a finite read and poll limit and deadline. Before every request,
+   retry or wait, recompute remaining time after reserving handoff time.
+   Cap timeouts and delays to fit. Respect provider backoff and stop when
+   the next read cannot fit or authority ends. Preserve the budget on
+   restart. For each gap record the next observation with exact source,
+   job, attempt if known and needed proof, or the owner who can obtain it.
+
+Append each observation to the private run history. If saving an
+acknowledgement fails, preserve the gap and reconcile the original
+attempt. A later provider result is a separate observation and cannot
+prove what was saved earlier. Observation grants no rerun or repair.

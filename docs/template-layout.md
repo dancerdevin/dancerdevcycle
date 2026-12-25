@@ -37,6 +37,11 @@ Replace `{{PR_PUBLICATION}}` with the shared
 in Bugs and Chores and Issue Pipeline. Keep each workflow's own grants.
 This text requires no additional profile values or runtime files.
 
+Replace `{{HOSTED_CHECKS}}` with the
+[hosted check instructions](../templates/hosted-checks.md.tmpl)
+in Issue Pipeline, Bugs and Chores, Cluster Review and Fix and Surface
+Bugs. Keep the procedure even without a configured `hooks.hosted`.
+
 Replace `{{FOCUSED_EVIDENCE}}` with the
 [focused evidence instructions](../templates/focused-evidence.md.tmpl)
 in Issue Pipeline, Design Pass and the three maintenance workflows.

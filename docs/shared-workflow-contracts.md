@@ -76,9 +76,10 @@ missing or invalid selector stays unverified. Keep the following outcomes distin
 
 Put broader coverage in the project's CI or explicit manual checks. If CI is missing, pending,
 or failed, carry that status into the handoff and keep routine local work focused. Run a full
-local suite only as a named operator action under the project's rules. For hosted CI, bind the
-observation to the current PR, head, required checks, and check attempt. Include the tested
-base or merge when the provider exposes it. Keep incomplete observations visible.
+local suite only as a named operator action under the project's rules. For hosted CI,
+[select the current attempt](verification.md#observe-hosted-checks) per required
+job on the exact PR source. Report and resume from the same obligations,
+including pending reruns and unreadable evidence.
 
 For a bug fix, use the same focused regression test to demonstrate the original failure and
 the repaired behavior when the project can run the comparison. Keep the new test in both

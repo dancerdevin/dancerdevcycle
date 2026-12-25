@@ -188,6 +188,9 @@ def inline_code(value):
 
 def substitutions(profile):
     values = {
+        "HOSTED_CHECKS": (KIT / "templates/hosted-checks.md.tmpl").read_text(
+            encoding="utf-8"
+        ).rstrip(),
         "FOCUSED_EVIDENCE": (KIT / "templates/focused-evidence.md.tmpl").read_text(
             encoding="utf-8"
         ).rstrip(),
