@@ -97,6 +97,11 @@ class PreviewScaffoldTest(unittest.TestCase):
                 self.assertIn("retry count across restarts", text)
                 self.assertIn("partial report", text)
                 self.assertIn("original owner", text)
+                self.assertIn("stopped owner", text)
+                self.assertIn("regression source", text)
+                self.assertIn("result and closeout", text)
+                self.assertIn("parent and child", text)
+                self.assertIn("earlier evidence gaps", text)
                 if workflow in ("bugs-and-chores", "issue-pipeline"):
                     self.assertLess(text.index("exact branch"), text.index("## Claim"))
 
